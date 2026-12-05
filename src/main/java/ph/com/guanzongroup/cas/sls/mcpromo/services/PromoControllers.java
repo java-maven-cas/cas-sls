@@ -1,7 +1,7 @@
 package ph.com.guanzongroup.cas.sls.mcpromo.services;
 
-import org.guanzon.appdriver.base.GRiderCAS;
-import org.guanzon.appdriver.base.LogWrapper;
+import ph.com.guanzongroup.appdriver.base.GRiderCAS;
+import ph.com.guanzongroup.appdriver.base.LogWrapper;
 import ph.com.guanzongroup.cas.sls.mcpromo.MCPromoSales;
 
 /**

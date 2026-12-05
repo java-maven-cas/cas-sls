@@ -5,7 +5,7 @@
  */
 package ph.com.guanzongroup.cas.sls.mcpromo.validator;
 
-import org.guanzon.appdriver.iface.GValidator;
+import ph.com.guanzongroup.appdriver.iface.GValidator;
 
 public class MCPromoSalesValidatorFactory {
 

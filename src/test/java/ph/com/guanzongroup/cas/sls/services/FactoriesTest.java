@@ -7,7 +7,7 @@ import static org.junit.Assert.assertSame;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
-import org.guanzon.appdriver.base.GRiderCAS;
+import ph.com.guanzongroup.appdriver.base.GRiderCAS;
 import org.junit.Test;
 import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoModels;

@@ -5,7 +5,7 @@
  */
 package ph.com.guanzongroup.cas.sls.validator;
 
-import org.guanzon.appdriver.iface.GValidator;
+import ph.com.guanzongroup.appdriver.iface.GValidator;
 import ph.com.guanzongroup.cas.sls.status.SalesInquiryStatic;
 
 /**

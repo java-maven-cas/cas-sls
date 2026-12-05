@@ -3,7 +3,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>ph.com.guanzongroup</groupId>
     <artifactId>cas-sls</artifactId>
-    <version>0.2-SNAPSHOT</version>
+    <version>0.3-SNAPSHOT</version>
     <packaging>jar</packaging>
     <name>cas-sls</name>
     <description>Sales (ph.com.guanzongroup.cas.sls): sales inquiry, reservation, bank application, giveaways, customer inquiry follow-up, salesman / sales agent, requirement sources and the MC promos, from cas-sales (cas-sales-t1, untouched), on cas-param, cas-clt, cas-invx and cas-invx-whse.</description>
@@ -30,30 +30,30 @@
 
     <dependencies>
         <dependency>
-            <groupId>org.guanzon</groupId>
+            <groupId>ph.com.guanzongroup</groupId>
             <artifactId>appdriver-agent</artifactId>
-            <version>0.2-SNAPSHOT</version>
+            <version>0.3-SNAPSHOT</version>
         </dependency>
         <dependency>
             <groupId>ph.com.guanzongroup</groupId>
             <artifactId>cas-param</artifactId>
-            <version>0.2-SNAPSHOT</version>
+            <version>0.3-SNAPSHOT</version>
         </dependency>
         <dependency>
             <groupId>ph.com.guanzongroup</groupId>
             <artifactId>cas-clt</artifactId>
-            <version>0.2-SNAPSHOT</version>
+            <version>0.3-SNAPSHOT</version>
         </dependency>
         <dependency>
             <groupId>ph.com.guanzongroup</groupId>
             <artifactId>cas-invx</artifactId>
-            <version>0.2-SNAPSHOT</version>
+            <version>0.3-SNAPSHOT</version>
         </dependency>
         <!-- promo print (ReportUtil) -->
         <dependency>
             <groupId>ph.com.guanzongroup</groupId>
             <artifactId>cas-invx-whse</artifactId>
-            <version>0.2-SNAPSHOT</version>
+            <version>0.3-SNAPSHOT</version>
         </dependency>
         <dependency>
             <groupId>net.sf.jasperreports</groupId>

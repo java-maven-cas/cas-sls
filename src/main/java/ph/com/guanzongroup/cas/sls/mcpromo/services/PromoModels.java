@@ -1,7 +1,7 @@
 package ph.com.guanzongroup.cas.sls.mcpromo.services;
 
-import org.guanzon.appdriver.agent.services.Model;
-import org.guanzon.appdriver.base.GRiderCAS;
+import ph.com.guanzongroup.appdriver.agent.services.Model;
+import ph.com.guanzongroup.appdriver.base.GRiderCAS;
 import ph.com.guanzongroup.cas.sls.mcpromo.model.Model_Sales_Promotion_Master;
 import ph.com.guanzongroup.cas.sls.mcpromo.model.Model_Sales_Promotion_Province;
 import ph.com.guanzongroup.cas.sls.mcpromo.model.Model_Sales_Promotion_Branch_Area;
