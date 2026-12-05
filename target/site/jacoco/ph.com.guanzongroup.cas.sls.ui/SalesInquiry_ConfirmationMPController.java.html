@@ -1,0 +1,1281 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SalesInquiry_ConfirmationMPController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-sls</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.sls.ui</a> &gt; <span class="el_source">SalesInquiry_ConfirmationMPController.java</span></div><h1>SalesInquiry_ConfirmationMPController.java</h1><pre class="source lang-java linenums">/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/javafx/FXMLController.java to edit this template
+ */
+package ph.com.guanzongroup.cas.sls.ui;
+
+import org.guanzon.appdriver.agent.screen.ScreenSignals;
+import org.guanzon.appdriver.agent.screen.ScreenFooter;
+import org.guanzon.appdriver.agent.screen.ScreenAccess;
+import org.guanzon.appdriver.agent.screen.ScreenInterface;
+import ph.com.guanzongroup.cas.sls.ui.model.ModelSalesInquiry_Main;
+import ph.com.guanzongroup.cas.sls.ui.model.ModelSalesInquiry_Detail;
+import ph.com.guanzongroup.cas.sls.ui.utility.CustomCommonUtil;
+import ph.com.guanzongroup.cas.sls.ui.utility.JFXUtil;
+import java.net.URL;
+import java.sql.SQLException;
+import java.time.LocalDate;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.ResourceBundle;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javafx.application.Platform;
+import javafx.beans.value.ChangeListener;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
+import javafx.scene.control.Button;
+import javafx.scene.control.DatePicker;
+import javafx.scene.control.Label;
+import javafx.scene.control.Pagination;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TablePosition;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextArea;
+import javafx.scene.control.TextField;
+import static javafx.scene.input.KeyCode.DOWN;
+import static javafx.scene.input.KeyCode.ENTER;
+import static javafx.scene.input.KeyCode.F3;
+import static javafx.scene.input.KeyCode.TAB;
+import static javafx.scene.input.KeyCode.UP;
+import javafx.scene.input.KeyEvent;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.HBox;
+import javafx.util.Duration;
+import org.guanzon.appdriver.agent.ShowMessageFX;
+import org.guanzon.appdriver.base.CommonUtils;
+import org.guanzon.appdriver.base.GRiderCAS;
+import org.guanzon.appdriver.base.GuanzonException;
+import org.guanzon.appdriver.base.MiscUtil;
+import org.guanzon.appdriver.base.SQLUtil;
+import org.guanzon.appdriver.constant.EditMode;
+import org.json.simple.JSONObject;
+import org.json.simple.parser.ParseException;
+import javafx.animation.PauseTransition;
+import java.text.SimpleDateFormat;
+import java.time.format.DateTimeFormatter;
+import java.util.concurrent.atomic.AtomicReference;
+import javafx.event.EventHandler;
+import javafx.scene.control.ComboBox;
+import ph.com.guanzongroup.cas.sls.ui.SalesScreenControllers;
+import ph.com.guanzongroup.cas.sls.status.SalesInquiryStatic;
+import org.guanzon.appdriver.constant.UserRight;
+
+/**
+ * FXML Controller class
+ *
+ * @author Team 2 : Arsiela &amp; Aldrich
+ */
+<span class="nc" id="L74">public class SalesInquiry_ConfirmationMPController implements Initializable, ScreenInterface {</span>
+
+    /** cas-app's &quot;close this tab&quot; (integsys used unloadForm). */
+    private Runnable poOnClose;
+
+    @Override
+    public void setOnClose(Runnable foOnClose) {
+<span class="nc" id="L81">        poOnClose = foOnClose;</span>
+<span class="nc" id="L82">    }</span>
+
+    /** Closes the screen: cas-app's tab, else the window it is in. */
+    private void closeScreen(javafx.scene.Node foNode) {
+<span class="nc bnc" id="L86" title="All 2 branches missed.">        if (poOnClose != null) {</span>
+<span class="nc" id="L87">            poOnClose.run();</span>
+<span class="nc bnc" id="L88" title="All 2 branches missed.">        } else if (foNode.getScene() != null) {</span>
+<span class="nc" id="L89">            ((javafx.stage.Stage) foNode.getScene().getWindow()).close();</span>
+        }
+<span class="nc" id="L91">    }</span>
+
+    private GRiderCAS oApp;
+    private JSONObject poJSON;
+    private static final int ROWS_PER_PAGE = 50;
+<span class="nc" id="L96">    int pnDetail = 0;</span>
+<span class="nc" id="L97">    int pnMain = 0;</span>
+<span class="nc" id="L98">    private final String pxeModuleName = JFXUtil.getFormattedClassTitle(this.getClass());</span>
+    static SalesScreenControllers poSalesInquiryController;
+    public int pnEditMode;
+<span class="nc" id="L101">    private String psIndustryId = &quot;&quot;;</span>
+<span class="nc" id="L102">    private String psCompanyId = &quot;&quot;;</span>
+<span class="nc" id="L103">    private String psCategoryId = &quot;&quot;;</span>
+<span class="nc" id="L104">    private String psSearchClientId = &quot;&quot;;</span>
+<span class="nc" id="L105">    private String psTransactionNo = &quot;&quot;;</span>
+<span class="nc" id="L106">    private boolean pbEntered = false;</span>
+
+<span class="nc" id="L108">    private ObservableList&lt;ModelSalesInquiry_Main&gt; main_data = FXCollections.observableArrayList();</span>
+<span class="nc" id="L109">    private ObservableList&lt;ModelSalesInquiry_Detail&gt; details_data = FXCollections.observableArrayList();</span>
+
+    private FilteredList&lt;ModelSalesInquiry_Main&gt; filteredData;
+    private FilteredList&lt;ModelSalesInquiry_Detail&gt; filteredDataDetail;
+
+<span class="nc" id="L114">    private final Map&lt;String, List&lt;String&gt;&gt; highlightedRowsMain = new HashMap&lt;&gt;();</span>
+
+<span class="nc" id="L116">    AtomicReference&lt;Object&gt; lastFocusedTextField = new AtomicReference&lt;&gt;();</span>
+<span class="nc" id="L117">    AtomicReference&lt;Object&gt; previousSearchedTextField = new AtomicReference&lt;&gt;();</span>
+<span class="nc" id="L118">    ObservableList&lt;String&gt; ClientType = ModelSalesInquiry_Detail.ClientType;</span>
+<span class="nc" id="L119">    ObservableList&lt;String&gt; PurchaseType = ModelSalesInquiry_Detail.PurchaseType;</span>
+    JFXUtil.ReloadableTableTask loadTableMain;
+    JFXUtil.ReloadableTableTask loadTableDetail;
+
+<span class="nc" id="L123">    private final JFXUtil.RowDragLock dragLock = new JFXUtil.RowDragLock(true);</span>
+
+    @FXML
+    private AnchorPane apMainAnchor, apBrowse, apButton, apMaster, apDetail;
+    @FXML
+    private TextField tfSearchClient, tfSearchReferenceNo, tfTransactionNo, tfBranch, tfSalesPerson, tfClient, tfAddress, tfContactNo, tfInquiryType, tfReferralAgent, tfBarcode, tfCategory, tfDescription, tfBrand, tfModel, tfColor, tfModelVariant, tfSellingPrice;
+    @FXML
+    private Label lblSource, lblStatus;
+    @FXML
+    private HBox hbButtons;
+    @FXML
+    private Button btnUpdate, btnSearch, btnSave, btnCancel, btnConfirm, btnVoid, btnHistory, btnRetrieve, btnClose;
+    @FXML
+    private DatePicker dpTransactionDate, dpTargetDate;
+    @FXML
+    private ComboBox cmbClientType, cmbPurchaseType;
+    @FXML
+    private TextArea taRemarks;
+    @FXML
+    private TableView tblViewTransDetails, tblViewMainList;
+    @FXML
+    private TableColumn tblRowNoDetail, tblBarcodeDetail, tblDescriptionDetail, tblRowNo, tblClient, tblDate, tblReferenceNo;
+    @FXML
+    private Pagination pgPagination;
+
+    @Override
+    public void initialize(URL location, ResourceBundle resources) {
+<span class="nc" id="L150">        poSalesInquiryController = new SalesScreenControllers(oApp, null);</span>
+<span class="nc" id="L151">        poJSON = new JSONObject();</span>
+<span class="nc" id="L152">        poJSON = poSalesInquiryController.SalesInquiry().InitTransaction(); // Initialize transaction</span>
+<span class="nc bnc" id="L153" title="All 2 branches missed.">        if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L154">            ShowMessageFX.Warning(null, pxeModuleName, (String) poJSON.get(&quot;message&quot;));</span>
+        }
+<span class="nc" id="L156">        initLoadTable();</span>
+<span class="nc" id="L157">        initTextFields();</span>
+<span class="nc" id="L158">        initDatePickers();</span>
+<span class="nc" id="L159">        initMainGrid();</span>
+<span class="nc" id="L160">        initDetailsGrid();</span>
+<span class="nc" id="L161">        initTableOnClick();</span>
+<span class="nc" id="L162">        clearTextFields();</span>
+<span class="nc" id="L163">        initComboBoxes();</span>
+<span class="nc" id="L164">        Platform.runLater(() -&gt; {</span>
+<span class="nc" id="L165">            poSalesInquiryController.SalesInquiry().Master().setIndustryId(psIndustryId);</span>
+<span class="nc" id="L166">            poSalesInquiryController.SalesInquiry().Master().setCompanyId(psCompanyId);</span>
+<span class="nc" id="L167">            poSalesInquiryController.SalesInquiry().Master().setCategoryCode(psCategoryId);</span>
+<span class="nc" id="L168">            poSalesInquiryController.SalesInquiry().setIndustryId(psIndustryId);</span>
+<span class="nc" id="L169">            poSalesInquiryController.SalesInquiry().setCompanyId(psCompanyId);</span>
+<span class="nc" id="L170">            poSalesInquiryController.SalesInquiry().setCategoryId(psCategoryId);</span>
+//            poSalesInquiryController.SalesInquiry().initFields();
+<span class="nc" id="L172">            poSalesInquiryController.SalesInquiry().setWithUI(true);</span>
+<span class="nc" id="L173">            loadRecordSearch();</span>
+<span class="nc" id="L174">            loadRecordMaster();</span>
+<span class="nc" id="L175">        });</span>
+
+<span class="nc" id="L177">        pgPagination.setPageCount(1);</span>
+
+<span class="nc" id="L179">        pnEditMode = EditMode.UNKNOWN;</span>
+<span class="nc" id="L180">        initButton(pnEditMode);</span>
+<span class="nc" id="L181">        JFXUtil.initKeyClickObject(apMainAnchor, lastFocusedTextField, previousSearchedTextField); // for btnSearch Reference</span>
+        //user access: hide the buttons of the actions this user may not use (keys as in SalesScreens)
+<span class="nc" id="L183">        ScreenAccess.of(oApp, this)</span>
+<span class="nc" id="L184">                .action(&quot;UPDATE&quot;, btnUpdate)</span>
+<span class="nc" id="L185">                .action(&quot;CONFIRM&quot;, btnConfirm)</span>
+<span class="nc" id="L186">                .action(&quot;VOID&quot;, btnVoid)</span>
+<span class="nc" id="L187">                .apply();</span>
+<span class="nc" id="L188">    }</span>
+
+    /** cas-app asks before closing the tab or switching while a transaction is new or being edited. */
+    @Override
+    public boolean hasUnsavedChanges() {
+<span class="nc bnc" id="L193" title="All 4 branches missed.">        return pnEditMode == EditMode.ADDNEW || pnEditMode == EditMode.UPDATE;</span>
+    }
+
+    @Override
+    public void setGRider(GRiderCAS foValue) {
+<span class="nc" id="L198">        oApp = foValue;</span>
+<span class="nc" id="L199">        JFXUtil.setApplicationDriver(foValue); //integsys' JFXUtil read GUI.oApp</span>
+<span class="nc" id="L200">    }</span>
+
+    @Override
+    public void setIndustryID(String fsValue) {
+<span class="nc" id="L204">        psIndustryId = fsValue;</span>
+<span class="nc" id="L205">    }</span>
+
+    @Override
+    public void setCompanyID(String fsValue) {
+<span class="nc" id="L209">        psCompanyId = fsValue;</span>
+<span class="nc" id="L210">    }</span>
+
+    @Override
+    public void setCategoryID(String fsValue) {
+<span class="nc" id="L214">        psCategoryId = fsValue;</span>
+<span class="nc" id="L215">    }</span>
+
+    @FXML
+    private void cmdButton_Click(ActionEvent event) {
+        try {
+<span class="nc" id="L220">            poJSON = new JSONObject();</span>
+<span class="nc" id="L221">            String tabText = &quot;&quot;;</span>
+
+<span class="nc" id="L223">            Object source = event.getSource();</span>
+<span class="nc bnc" id="L224" title="All 2 branches missed.">            if (source instanceof Button) {</span>
+<span class="nc" id="L225">                Button clickedButton = (Button) source;</span>
+<span class="nc" id="L226">                String lsButton = clickedButton.getId();</span>
+<span class="nc bnc" id="L227" title="All 10 branches missed.">                switch (lsButton) {</span>
+                    case &quot;btnClose&quot;:
+<span class="nc bnc" id="L229" title="All 2 branches missed.">                        if (ShowMessageFX.OkayCancel(null, &quot;Close Tab&quot;, &quot;Are you sure you want to close this Tab?&quot;) == true) {</span>
+<span class="nc" id="L230">                            closeScreen(apMainAnchor);</span>
+                        } else {
+<span class="nc" id="L232">                            return;</span>
+                        }
+                        break;
+                    case &quot;btnUpdate&quot;:
+<span class="nc" id="L236">                        poJSON = poSalesInquiryController.SalesInquiry().OpenTransaction(poSalesInquiryController.SalesInquiry().Master().getTransactionNo());</span>
+<span class="nc" id="L237">                        poJSON = poSalesInquiryController.SalesInquiry().UpdateTransaction();</span>
+<span class="nc bnc" id="L238" title="All 2 branches missed.">                        if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L239">                            ShowMessageFX.Warning(null, pxeModuleName, (String) poJSON.get(&quot;message&quot;));</span>
+<span class="nc" id="L240">                            return;</span>
+                        }
+<span class="nc" id="L242">                        pnEditMode = poSalesInquiryController.SalesInquiry().getEditMode();</span>
+<span class="nc" id="L243">                        break;</span>
+                    case &quot;btnSearch&quot;:
+<span class="nc" id="L245">                        JFXUtil.initiateBtnSearch(pxeModuleName, lastFocusedTextField, previousSearchedTextField, apBrowse, apMaster, apDetail);</span>
+<span class="nc" id="L246">                        break;</span>
+                    case &quot;btnCancel&quot;:
+<span class="nc bnc" id="L248" title="All 2 branches missed.">                        if (ShowMessageFX.OkayCancel(null, pxeModuleName, &quot;Do you want to disregard changes?&quot;) == true) {</span>
+<span class="nc" id="L249">                            JFXUtil.disableAllHighlightByColor(tblViewMainList, &quot;#A7C7E7&quot;, highlightedRowsMain);</span>
+<span class="nc" id="L250">                            break;</span>
+                        } else {
+<span class="nc" id="L252">                            return;</span>
+                        }
+                    case &quot;btnHistory&quot;:
+<span class="nc bnc" id="L255" title="All 4 branches missed.">                        if (pnEditMode != EditMode.READY &amp;&amp; pnEditMode != EditMode.UPDATE) {</span>
+<span class="nc" id="L256">                            ShowMessageFX.Warning(&quot;No transaction status history to load!&quot;, pxeModuleName, null);</span>
+<span class="nc" id="L257">                            return;</span>
+                        }
+
+                        try {
+<span class="nc" id="L261">                            poSalesInquiryController.SalesInquiry().ShowStatusHistory();</span>
+<span class="nc" id="L262">                            return;</span>
+<span class="nc" id="L263">                        } catch (NullPointerException npe) {</span>
+<span class="nc" id="L264">                            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(npe), npe);</span>
+<span class="nc" id="L265">                            ShowMessageFX.Error(&quot;No transaction status history to load!&quot;, pxeModuleName, null);</span>
+<span class="nc" id="L266">                        } catch (Exception ex) {</span>
+<span class="nc" id="L267">                            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
+<span class="nc" id="L268">                            ShowMessageFX.Error(MiscUtil.getException(ex), pxeModuleName, null);</span>
+<span class="nc" id="L269">                        }</span>
+<span class="nc" id="L270">                        break;</span>
+                    case &quot;btnRetrieve&quot;:
+<span class="nc" id="L272">                        retrieveSalesInquiry();</span>
+<span class="nc" id="L273">                        break;</span>
+                    case &quot;btnSave&quot;:
+                        //Validator
+<span class="nc" id="L276">                        poJSON = new JSONObject();</span>
+<span class="nc bnc" id="L277" title="All 2 branches missed.">                        if (ShowMessageFX.YesNo(null, &quot;Close Tab&quot;, &quot;Are you sure you want to save the transaction?&quot;) == true) {</span>
+<span class="nc" id="L278">                            poJSON = ScreenSignals.changed(poSalesInquiryController.SalesInquiry().SaveTransaction());</span>
+<span class="nc bnc" id="L279" title="All 2 branches missed.">                            if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L280">                                ShowMessageFX.Warning(null, pxeModuleName, (String) poJSON.get(&quot;message&quot;));</span>
+<span class="nc" id="L281">                                poSalesInquiryController.SalesInquiry().AddDetail();</span>
+<span class="nc" id="L282">                                return;</span>
+                            } else {
+<span class="nc" id="L284">                                ShowMessageFX.Information(null, pxeModuleName, (String) poJSON.get(&quot;message&quot;));</span>
+
+                                // Confirmation Prompt
+                                JSONObject loJSON;
+
+<span class="nc" id="L289">                                loJSON = poSalesInquiryController.SalesInquiry().OpenTransaction(psTransactionNo);</span>
+
+<span class="nc bnc" id="L291" title="All 2 branches missed.">                                if (&quot;success&quot;.equals(loJSON.get(&quot;result&quot;))) {</span>
+<span class="nc bnc" id="L292" title="All 2 branches missed.">                                    if (poSalesInquiryController.SalesInquiry().Master().getTransactionStatus().equals(SalesInquiryStatic.OPEN)) {</span>
+<span class="nc bnc" id="L293" title="All 2 branches missed.">                                        if (ShowMessageFX.YesNo(null, pxeModuleName, &quot;Do you want to confirm this transaction?&quot;)) {</span>
+<span class="nc" id="L294">                                            loJSON = ScreenSignals.changed(poSalesInquiryController.SalesInquiry().ConfirmTransaction(&quot;&quot;));</span>
+<span class="nc bnc" id="L295" title="All 2 branches missed.">                                            if (&quot;success&quot;.equals((String) loJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L296">                                                ShowMessageFX.Information((String) loJSON.get(&quot;message&quot;), pxeModuleName, null);</span>
+<span class="nc" id="L297">                                                JFXUtil.highlightByKey(tblViewMainList, String.valueOf(pnMain + 1), &quot;#C1E1C1&quot;, highlightedRowsMain);</span>
+                                            } else {
+<span class="nc" id="L299">                                                ShowMessageFX.Information((String) loJSON.get(&quot;message&quot;), pxeModuleName, null);</span>
+                                            }
+                                        }
+                                    }
+                                }
+<span class="nc" id="L304">                            }</span>
+                        } else {
+<span class="nc" id="L306">                            return;</span>
+                        }
+
+                        break;
+
+                    case &quot;btnConfirm&quot;:
+<span class="nc" id="L312">                        poJSON = new JSONObject();</span>
+<span class="nc bnc" id="L313" title="All 2 branches missed.">                        if (ShowMessageFX.YesNo(null, pxeModuleName, &quot;Are you sure you want to confirm transaction?&quot;) == true) {</span>
+<span class="nc" id="L314">                            poJSON = ScreenSignals.changed(poSalesInquiryController.SalesInquiry().ConfirmTransaction(&quot;&quot;));</span>
+<span class="nc bnc" id="L315" title="All 2 branches missed.">                            if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L316">                                ShowMessageFX.Warning(null, pxeModuleName, (String) poJSON.get(&quot;message&quot;));</span>
+<span class="nc" id="L317">                                return;</span>
+                            } else {
+<span class="nc" id="L319">                                ShowMessageFX.Information(null, pxeModuleName, (String) poJSON.get(&quot;message&quot;));</span>
+<span class="nc" id="L320">                                JFXUtil.disableAllHighlightByColor(tblViewMainList, &quot;#A7C7E7&quot;, highlightedRowsMain);</span>
+<span class="nc" id="L321">                                JFXUtil.highlightByKey(tblViewMainList, String.valueOf(pnMain + 1), &quot;#C1E1C1&quot;, highlightedRowsMain);</span>
+                            }
+                        } else {
+<span class="nc" id="L324">                            return;</span>
+                        }
+                        break;
+                    case &quot;btnVoid&quot;:
+<span class="nc" id="L328">                        poJSON = new JSONObject();</span>
+<span class="nc" id="L329">                        String lsStat = &quot;&quot;;</span>
+<span class="nc bnc" id="L330" title="All 3 branches missed.">                        switch (poSalesInquiryController.SalesInquiry().Master().getTransactionStatus()) {</span>
+                            case SalesInquiryStatic.OPEN:
+<span class="nc" id="L332">                                lsStat = &quot;void&quot;;</span>
+<span class="nc" id="L333">                                break;</span>
+                            case SalesInquiryStatic.CONFIRMED:
+<span class="nc" id="L335">                                lsStat = &quot;cancel&quot;;</span>
+                                break;
+                        }
+<span class="nc bnc" id="L338" title="All 2 branches missed.">                        if (ShowMessageFX.YesNo(null, pxeModuleName, &quot;Are you sure you want to &quot; + lsStat + &quot; transaction?&quot;) == true) {</span>
+<span class="nc bnc" id="L339" title="All 2 branches missed.">                            if (SalesInquiryStatic.CONFIRMED.equals(poSalesInquiryController.SalesInquiry().Master().getTransactionStatus())) {</span>
+<span class="nc" id="L340">                                poJSON = ScreenSignals.changed(poSalesInquiryController.SalesInquiry().CancelTransaction(&quot;&quot;));</span>
+                            } else {
+<span class="nc" id="L342">                                poJSON = ScreenSignals.changed(poSalesInquiryController.SalesInquiry().VoidTransaction(&quot;&quot;));</span>
+                            }
+<span class="nc bnc" id="L344" title="All 2 branches missed.">                            if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L345">                                ShowMessageFX.Warning(null, pxeModuleName, (String) poJSON.get(&quot;message&quot;));</span>
+<span class="nc" id="L346">                                return;</span>
+                            } else {
+<span class="nc" id="L348">                                ShowMessageFX.Information(null, pxeModuleName, (String) poJSON.get(&quot;message&quot;));</span>
+<span class="nc" id="L349">                                JFXUtil.disableAllHighlightByColor(tblViewMainList, &quot;#A7C7E7&quot;, highlightedRowsMain);</span>
+<span class="nc" id="L350">                                JFXUtil.highlightByKey(tblViewMainList, String.valueOf(pnMain + 1), &quot;#FAA0A0&quot;, highlightedRowsMain);</span>
+                            }
+                        } else {
+<span class="nc" id="L353">                            return;</span>
+                        }
+                        break;
+                    default:
+<span class="nc" id="L357">                        ShowMessageFX.Warning(null, pxeModuleName, &quot;Button with name &quot; + lsButton + &quot; not registered.&quot;);</span>
+                        break;
+                }
+
+<span class="nc bnc" id="L361" title="All 2 branches missed.">                if (JFXUtil.isObjectEqualTo(lsButton, &quot;btnSave&quot;, &quot;btnConfirm&quot;, &quot;btnReturn&quot;, &quot;btnVoid&quot;, &quot;btnCancel&quot;)) {</span>
+<span class="nc" id="L362">                    poSalesInquiryController.SalesInquiry().resetMaster();</span>
+<span class="nc" id="L363">                    poSalesInquiryController.SalesInquiry().Detail().clear();</span>
+<span class="nc" id="L364">                    pnEditMode = EditMode.UNKNOWN;</span>
+<span class="nc" id="L365">                    clearTextFields();</span>
+
+<span class="nc" id="L367">                    poSalesInquiryController.SalesInquiry().Master().setIndustryId(psIndustryId);</span>
+<span class="nc" id="L368">                    poSalesInquiryController.SalesInquiry().Master().setCompanyId(psCompanyId);</span>
+<span class="nc" id="L369">                    poSalesInquiryController.SalesInquiry().Master().setCategoryCode(psCategoryId);</span>
+//                    poSalesInquiryController.SalesInquiry().initFields();
+                }
+
+<span class="nc bnc" id="L373" title="All 2 branches missed.">                if (JFXUtil.isObjectEqualTo(lsButton, &quot;btnPrint&quot;, &quot;btnAddAttachment&quot;, &quot;btnRemoveAttachment&quot;,</span>
+                        &quot;btnArrowRight&quot;, &quot;btnArrowLeft&quot;, &quot;btnRetrieve&quot;)) {
+                } else {
+<span class="nc" id="L376">                    loadRecordMaster();</span>
+<span class="nc" id="L377">                    loadTableDetail.reload();</span>
+                }
+<span class="nc" id="L379">                initButton(pnEditMode);</span>
+<span class="nc bnc" id="L380" title="All 2 branches missed.">                if (lsButton.equals(&quot;btnUpdate&quot;)) {</span>
+<span class="nc bnc" id="L381" title="All 4 branches missed.">                    if (poSalesInquiryController.SalesInquiry().Detail(pnDetail).getStockId() == null || &quot;&quot;.equals(poSalesInquiryController.SalesInquiry().Detail(pnDetail).getStockId())) {</span>
+<span class="nc" id="L382">                        tfBarcode.requestFocus();</span>
+                    }
+                }
+            }
+<span class="nc" id="L386">        } catch (CloneNotSupportedException | SQLException | GuanzonException | ParseException ex) {</span>
+<span class="nc" id="L387">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
+<span class="nc" id="L388">            ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));</span>
+<span class="nc" id="L389">        }</span>
+<span class="nc" id="L390">    }</span>
+
+    public void retrieveSalesInquiry() {
+<span class="nc" id="L393">        poJSON = new JSONObject();</span>
+<span class="nc" id="L394">        poSalesInquiryController.SalesInquiry().setTransactionStatus(SalesInquiryStatic.OPEN + SalesInquiryStatic.CONFIRMED);</span>
+<span class="nc" id="L395">        poJSON = poSalesInquiryController.SalesInquiry().loadSalesInquiry(psIndustryId, tfSearchClient.getText(), tfSearchReferenceNo.getText());</span>
+<span class="nc bnc" id="L396" title="All 2 branches missed.">        if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L397">            ShowMessageFX.Warning(null, pxeModuleName, (String) poJSON.get(&quot;message&quot;));</span>
+        } else {
+<span class="nc" id="L399">            loadTableMain.reload();</span>
+        }
+<span class="nc" id="L401">    }</span>
+
+<span class="nc" id="L403">    ChangeListener&lt;Boolean&gt; txtArea_Focus = JFXUtil.FocusListener(TextArea.class,</span>
+            (lsID, lsValue) -&gt; {
+                /*Lost Focus*/
+<span class="nc" id="L406">                lsValue = lsValue.trim();</span>
+<span class="nc bnc" id="L407" title="All 2 branches missed.">                switch (lsID) {</span>
+                    case &quot;taRemarks&quot;://Remarks
+<span class="nc" id="L409">                        poJSON = poSalesInquiryController.SalesInquiry().Master().setRemarks(lsValue);</span>
+<span class="nc bnc" id="L410" title="All 2 branches missed.">                        if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L411">                            ShowMessageFX.Warning(null, pxeModuleName, (String) poJSON.get(&quot;message&quot;));</span>
+<span class="nc" id="L412">                            return;</span>
+                        }
+                        break;
+                }
+<span class="nc" id="L416">                loadRecordMaster();</span>
+<span class="nc" id="L417">            });</span>
+
+<span class="nc" id="L419">    ChangeListener&lt;Boolean&gt; txtDetail_Focus = JFXUtil.FocusListener(TextField.class,</span>
+            (lsID, lsValue) -&gt; {
+                /*Lost Focus*/
+<span class="nc bnc" id="L422" title="All 7 branches missed.">                switch (lsID) {</span>
+                    case &quot;tfCategory&quot;:
+                        //if value is blank then reset
+<span class="nc bnc" id="L425" title="All 2 branches missed.">                        if (lsValue.equals(&quot;&quot;)) {</span>
+<span class="nc bnc" id="L426" title="All 2 branches missed.">                            if (poSalesInquiryController.SalesInquiry().Detail(pnDetail).getCategory() != null</span>
+<span class="nc bnc" id="L427" title="All 2 branches missed.">                            &amp;&amp; !&quot;&quot;.equals(poSalesInquiryController.SalesInquiry().Detail(pnDetail).getCategory())) {</span>
+<span class="nc" id="L428">                                poSalesInquiryController.SalesInquiry().Detail(pnDetail).setBrandId(&quot;&quot;);</span>
+<span class="nc" id="L429">                                poJSON = poSalesInquiryController.SalesInquiry().Detail(pnDetail).setStockId(&quot;&quot;);</span>
+<span class="nc" id="L430">                                poJSON = poSalesInquiryController.SalesInquiry().Detail(pnDetail).setModelId(&quot;&quot;);</span>
+<span class="nc" id="L431">                                poJSON = poSalesInquiryController.SalesInquiry().Detail(pnDetail).setModelVarianId(&quot;&quot;);</span>
+<span class="nc" id="L432">                                poJSON = poSalesInquiryController.SalesInquiry().Detail(pnDetail).setColorId(&quot;&quot;);</span>
+                            }
+
+<span class="nc" id="L435">                            poJSON = poSalesInquiryController.SalesInquiry().Detail(pnDetail).setCategory(&quot;&quot;);</span>
+                        }
+                        break;
+                    case &quot;tfBrand&quot;:
+                        //if value is blank then reset
+<span class="nc bnc" id="L440" title="All 2 branches missed.">                        if (lsValue.equals(&quot;&quot;)) {</span>
+<span class="nc bnc" id="L441" title="All 2 branches missed.">                            if (poSalesInquiryController.SalesInquiry().Detail(pnDetail).getBrandId() != null</span>
+<span class="nc bnc" id="L442" title="All 2 branches missed.">                            &amp;&amp; !&quot;&quot;.equals(poSalesInquiryController.SalesInquiry().Detail(pnDetail).getBrandId())) {</span>
+<span class="nc" id="L443">                                poJSON = poSalesInquiryController.SalesInquiry().Detail(pnDetail).setStockId(&quot;&quot;);</span>
+<span class="nc" id="L444">                                poJSON = poSalesInquiryController.SalesInquiry().Detail(pnDetail).setModelId(&quot;&quot;);</span>
+<span class="nc" id="L445">                                poJSON = poSalesInquiryController.SalesInquiry().Detail(pnDetail).setModelVarianId(&quot;&quot;);</span>
+<span class="nc" id="L446">                                poJSON = poSalesInquiryController.SalesInquiry().Detail(pnDetail).setColorId(&quot;&quot;);</span>
+                            }
+<span class="nc" id="L448">                            poSalesInquiryController.SalesInquiry().Detail(pnDetail).setBrandId(&quot;&quot;);</span>
+                        }
+                        break;
+                    case &quot;tfModel&quot;:
+                        //if value is blank then reset
+<span class="nc bnc" id="L453" title="All 2 branches missed.">                        if (lsValue.equals(&quot;&quot;)) {</span>
+<span class="nc bnc" id="L454" title="All 2 branches missed.">                            if (poSalesInquiryController.SalesInquiry().Detail(pnDetail).getModelId() != null</span>
+<span class="nc bnc" id="L455" title="All 2 branches missed.">                            &amp;&amp; !&quot;&quot;.equals(poSalesInquiryController.SalesInquiry().Detail(pnDetail).getModelId())) {</span>
+<span class="nc" id="L456">                                poJSON = poSalesInquiryController.SalesInquiry().Detail(pnDetail).setStockId(&quot;&quot;);</span>
+<span class="nc" id="L457">                                poJSON = poSalesInquiryController.SalesInquiry().Detail(pnDetail).setModelVarianId(&quot;&quot;);</span>
+<span class="nc" id="L458">                                poJSON = poSalesInquiryController.SalesInquiry().Detail(pnDetail).setColorId(&quot;&quot;);</span>
+                            }
+<span class="nc" id="L460">                            poJSON = poSalesInquiryController.SalesInquiry().Detail(pnDetail).setModelId(&quot;&quot;);</span>
+                        }
+                        break;
+                    case &quot;tfColor&quot;:
+                        //if value is blank then reset
+<span class="nc bnc" id="L465" title="All 2 branches missed.">                        if (lsValue.equals(&quot;&quot;)) {</span>
+<span class="nc bnc" id="L466" title="All 2 branches missed.">                            if (poSalesInquiryController.SalesInquiry().Detail(pnDetail).getColorId() != null</span>
+<span class="nc bnc" id="L467" title="All 2 branches missed.">                            &amp;&amp; !&quot;&quot;.equals(poSalesInquiryController.SalesInquiry().Detail(pnDetail).getColorId())) {</span>
+<span class="nc" id="L468">                                poJSON = poSalesInquiryController.SalesInquiry().Detail(pnDetail).setStockId(&quot;&quot;);</span>
+                            }
+<span class="nc" id="L470">                            poJSON = poSalesInquiryController.SalesInquiry().Detail(pnDetail).setColorId(&quot;&quot;);</span>
+                        }
+                        break;
+                    case &quot;tfBarcode&quot;:
+                        //if value is blank then reset
+<span class="nc bnc" id="L475" title="All 2 branches missed.">                        if (lsValue.equals(&quot;&quot;)) {</span>
+<span class="nc bnc" id="L476" title="All 2 branches missed.">                            if (poSalesInquiryController.SalesInquiry().Detail(pnDetail).getStockId() != null</span>
+<span class="nc bnc" id="L477" title="All 2 branches missed.">                            &amp;&amp; !&quot;&quot;.equals(poSalesInquiryController.SalesInquiry().Detail(pnDetail).getStockId())) {</span>
+<span class="nc" id="L478">                                poJSON = poSalesInquiryController.SalesInquiry().Detail(pnDetail).setModelId(&quot;&quot;);</span>
+<span class="nc" id="L479">                                poJSON = poSalesInquiryController.SalesInquiry().Detail(pnDetail).setModelVarianId(&quot;&quot;);</span>
+<span class="nc" id="L480">                                poJSON = poSalesInquiryController.SalesInquiry().Detail(pnDetail).setColorId(&quot;&quot;);</span>
+                            }
+<span class="nc" id="L482">                            poJSON = poSalesInquiryController.SalesInquiry().Detail(pnDetail).setStockId(&quot;&quot;);</span>
+                        }
+                        break;
+                    case &quot;tfDescription&quot;:
+                        //if value is blank then reset
+<span class="nc bnc" id="L487" title="All 2 branches missed.">                        if (lsValue.equals(&quot;&quot;)) {</span>
+<span class="nc bnc" id="L488" title="All 2 branches missed.">                            if (poSalesInquiryController.SalesInquiry().Detail(pnDetail).getStockId() != null</span>
+<span class="nc bnc" id="L489" title="All 2 branches missed.">                            &amp;&amp; !&quot;&quot;.equals(poSalesInquiryController.SalesInquiry().Detail(pnDetail).getStockId())) {</span>
+<span class="nc" id="L490">                                poJSON = poSalesInquiryController.SalesInquiry().Detail(pnDetail).setModelId(&quot;&quot;);</span>
+<span class="nc" id="L491">                                poJSON = poSalesInquiryController.SalesInquiry().Detail(pnDetail).setModelVarianId(&quot;&quot;);</span>
+<span class="nc" id="L492">                                poJSON = poSalesInquiryController.SalesInquiry().Detail(pnDetail).setColorId(&quot;&quot;);</span>
+                            }
+                        }
+<span class="nc bnc" id="L495" title="All 2 branches missed.">                        if (pbEntered) {</span>
+<span class="nc" id="L496">                            moveNext(false, true);</span>
+<span class="nc" id="L497">                            pbEntered = false;</span>
+                        }
+                        break;
+                }
+<span class="nc" id="L501">                Platform.runLater(() -&gt; {</span>
+<span class="nc" id="L502">                    PauseTransition delay = new PauseTransition(Duration.seconds(0.50));</span>
+<span class="nc" id="L503">                    delay.setOnFinished(event -&gt; {</span>
+<span class="nc" id="L504">                        loadTableDetail.reload();</span>
+<span class="nc" id="L505">                    });</span>
+<span class="nc" id="L506">                    delay.play();</span>
+<span class="nc" id="L507">                });</span>
+<span class="nc" id="L508">            });</span>
+
+<span class="nc" id="L510">    ChangeListener&lt;Boolean&gt; txtMaster_Focus = JFXUtil.FocusListener(TextField.class,</span>
+            (lsID, lsValue) -&gt; {
+                /*Lost Focus*/
+<span class="nc bnc" id="L513" title="All 5 branches missed.">                switch (lsID) {</span>
+                    case &quot;tfSalesPerson&quot;:
+<span class="nc bnc" id="L515" title="All 2 branches missed.">                        if (lsValue.isEmpty()) {</span>
+<span class="nc" id="L516">                            poJSON = poSalesInquiryController.SalesInquiry().Master().setSalesMan(&quot;&quot;);</span>
+                        }
+                        break;
+                    case &quot;tfReferralAgent&quot;:
+<span class="nc bnc" id="L520" title="All 2 branches missed.">                        if (lsValue.isEmpty()) {</span>
+<span class="nc" id="L521">                            poJSON = poSalesInquiryController.SalesInquiry().Master().setAgentId(&quot;&quot;);</span>
+                        }
+                        break;
+                    case &quot;tfInquiryType&quot;:
+<span class="nc bnc" id="L525" title="All 2 branches missed.">                        if (lsValue.isEmpty()) {</span>
+<span class="nc" id="L526">                            poJSON = poSalesInquiryController.SalesInquiry().Master().setSourceCode(&quot;&quot;);</span>
+                        }
+                        break;
+                    case &quot;tfClient&quot;:
+<span class="nc bnc" id="L530" title="All 2 branches missed.">                        if (lsValue.isEmpty()) {</span>
+<span class="nc" id="L531">                            poJSON = poSalesInquiryController.SalesInquiry().Master().setClientId(&quot;&quot;);</span>
+<span class="nc" id="L532">                            poJSON = poSalesInquiryController.SalesInquiry().Master().setAddressId(&quot;&quot;);</span>
+<span class="nc" id="L533">                            poJSON = poSalesInquiryController.SalesInquiry().Master().setContactId(&quot;&quot;);</span>
+                        }
+                        break;
+                }
+<span class="nc" id="L537">                loadRecordMaster();</span>
+<span class="nc" id="L538">            });</span>
+
+<span class="nc" id="L540">    ChangeListener&lt;Boolean&gt; txtField_Focus = JFXUtil.FocusListener(TextField.class,</span>
+            (lsID, lsValue) -&gt; {
+                /*Lost Focus*/
+<span class="nc bnc" id="L543" title="All 2 branches missed.">                switch (lsID) {</span>
+                    case &quot;tfSearchClient&quot;:
+<span class="nc bnc" id="L545" title="All 2 branches missed.">                        if (lsValue.equals(&quot;&quot;)) {</span>
+<span class="nc" id="L546">                            psSearchClientId = &quot;&quot;;</span>
+                        }
+<span class="nc" id="L548">                        loadRecordSearch();</span>
+<span class="nc" id="L549">                        break;</span>
+                    case &quot;tfSearchReferenceNo&quot;:
+                        break;
+                }
+<span class="nc bnc" id="L553" title="All 2 branches missed.">                if (lsID.equals(&quot;tfSearchClient&quot;)</span>
+<span class="nc bnc" id="L554" title="All 2 branches missed.">                || lsID.equals(&quot;tfSearchReferenceNo&quot;)) {</span>
+<span class="nc" id="L555">                    loadRecordSearch();</span>
+                }
+<span class="nc" id="L557">            });</span>
+
+    public void moveNext(boolean isUp, boolean continueNext) {
+        try {
+<span class="nc bnc" id="L561" title="All 2 branches missed.">            if (continueNext) {</span>
+<span class="nc" id="L562">                apDetail.requestFocus();</span>
+<span class="nc bnc" id="L563" title="All 2 branches missed.">                pnDetail = isUp ? JFXUtil.moveToPreviousRow(tblViewTransDetails) : JFXUtil.moveToNextRow(tblViewTransDetails);</span>
+            }
+<span class="nc" id="L565">            loadRecordDetail();</span>
+<span class="nc bnc" id="L566" title="All 2 branches missed.">            if (JFXUtil.isObjectEqualTo(poSalesInquiryController.SalesInquiry().Detail(pnDetail).Category2().getCategoryId(), null, &quot;&quot;)) {</span>
+<span class="nc" id="L567">                tfCategory.requestFocus();</span>
+<span class="nc bnc" id="L568" title="All 2 branches missed.">            } else if (JFXUtil.isObjectEqualTo(poSalesInquiryController.SalesInquiry().Detail(pnDetail).Brand().getBrandId(), null, &quot;&quot;)) {</span>
+<span class="nc" id="L569">                tfBrand.requestFocus();</span>
+<span class="nc bnc" id="L570" title="All 2 branches missed.">            } else if (JFXUtil.isObjectEqualTo(poSalesInquiryController.SalesInquiry().Detail(pnDetail).Inventory().getBarCode(), null, &quot;&quot;)) {</span>
+<span class="nc" id="L571">                tfBarcode.requestFocus();</span>
+<span class="nc bnc" id="L572" title="All 2 branches missed.">            } else if (JFXUtil.isObjectEqualTo(poSalesInquiryController.SalesInquiry().Detail(pnDetail).Inventory().Model().getModelId(), null, &quot;&quot;)) {</span>
+<span class="nc" id="L573">                tfModel.requestFocus();</span>
+<span class="nc bnc" id="L574" title="All 2 branches missed.">            } else if (JFXUtil.isObjectEqualTo(poSalesInquiryController.SalesInquiry().Detail(pnDetail).Inventory().Color().getColorId(), null, &quot;&quot;)) {</span>
+<span class="nc" id="L575">                tfColor.requestFocus();</span>
+            } else {
+<span class="nc" id="L577">                tfCategory.requestFocus();</span>
+            }
+<span class="nc" id="L579">        } catch (SQLException | GuanzonException ex) {</span>
+<span class="nc" id="L580">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
+<span class="nc" id="L581">            ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));</span>
+<span class="nc" id="L582">        }</span>
+<span class="nc" id="L583">    }</span>
+
+    private void txtField_KeyPressed(KeyEvent event) {
+        try {
+<span class="nc" id="L587">            TextField txtField = (TextField) event.getSource();</span>
+<span class="nc" id="L588">            String lsID = (((TextField) event.getSource()).getId());</span>
+<span class="nc bnc" id="L589" title="All 2 branches missed.">            String lsValue = (txtField.getText() == null ? &quot;&quot; : txtField.getText());</span>
+<span class="nc" id="L590">            poJSON = new JSONObject();</span>
+<span class="nc" id="L591">            int lnRow = pnDetail;</span>
+
+<span class="nc" id="L593">            TableView&lt;?&gt; currentTable = tblViewTransDetails;</span>
+<span class="nc" id="L594">            TablePosition&lt;?, ?&gt; focusedCell = currentTable.getFocusModel().getFocusedCell();</span>
+<span class="nc bnc" id="L595" title="All 5 branches missed.">            switch (event.getCode()) {</span>
+                case TAB:
+                case ENTER:
+<span class="nc" id="L598">                    pbEntered = true;</span>
+<span class="nc" id="L599">                    CommonUtils.SetNextFocus(txtField);</span>
+<span class="nc" id="L600">                    event.consume();</span>
+<span class="nc" id="L601">                    break;</span>
+                case UP:
+<span class="nc bnc" id="L603" title="All 2 branches missed.">                    switch (lsID) {</span>
+                        case &quot;tfCategory&quot;:
+                        case &quot;tfBrand&quot;:
+                        case &quot;tfBarcode&quot;:
+<span class="nc" id="L607">                            moveNext(true, true);</span>
+<span class="nc" id="L608">                            event.consume();</span>
+                            break;
+                    }
+<span class="nc" id="L611">                    break;</span>
+                case DOWN:
+<span class="nc bnc" id="L613" title="All 2 branches missed.">                    switch (lsID) {</span>
+                        case &quot;tfCategory&quot;:
+                        case &quot;tfBrand&quot;:
+                        case &quot;tfBarcode&quot;:
+<span class="nc" id="L617">                            moveNext(false, true);</span>
+<span class="nc" id="L618">                            event.consume();</span>
+<span class="nc" id="L619">                            break;</span>
+                        default:
+                            break;
+                    }
+<span class="nc" id="L623">                    break;</span>
+                case F3:
+<span class="nc bnc" id="L625" title="All 13 branches missed.">                    switch (lsID) {</span>
+                        case &quot;tfSearchClient&quot;:
+<span class="nc" id="L627">                            poJSON = poSalesInquiryController.SalesInquiry().SearchClient(lsValue, false);</span>
+<span class="nc bnc" id="L628" title="All 2 branches missed.">                            if (&quot;error&quot;.equals(poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L629">                                ShowMessageFX.Warning(null, pxeModuleName, (String) poJSON.get(&quot;message&quot;));</span>
+<span class="nc" id="L630">                                tfSearchClient.setText(&quot;&quot;);</span>
+<span class="nc" id="L631">                                psSearchClientId = &quot;&quot;;</span>
+<span class="nc" id="L632">                                break;</span>
+                            }
+<span class="nc" id="L634">                            psSearchClientId = poSalesInquiryController.SalesInquiry().Master().getClientId();</span>
+<span class="nc" id="L635">                            loadRecordSearch();</span>
+<span class="nc" id="L636">                            retrieveSalesInquiry();</span>
+<span class="nc" id="L637">                            return;</span>
+                        case &quot;tfSearchReferenceNo&quot;:
+<span class="nc" id="L639">                            retrieveSalesInquiry();</span>
+<span class="nc" id="L640">                            return;</span>
+                        case &quot;tfClient&quot;:
+<span class="nc" id="L642">                            poJSON = poSalesInquiryController.SalesInquiry().SearchClient(lsValue, false);</span>
+<span class="nc bnc" id="L643" title="All 2 branches missed.">                            if (&quot;error&quot;.equals(poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L644">                                ShowMessageFX.Warning(null, pxeModuleName, (String) poJSON.get(&quot;message&quot;));</span>
+<span class="nc" id="L645">                                tfClient.setText(&quot;&quot;);</span>
+<span class="nc" id="L646">                                break;</span>
+                            }
+<span class="nc" id="L648">                            loadRecordMaster();</span>
+<span class="nc" id="L649">                            return;</span>
+                        case &quot;tfSalesPerson&quot;:
+<span class="nc" id="L651">                            poJSON = poSalesInquiryController.SalesInquiry().SearchSalesPerson(lsValue, false);</span>
+<span class="nc bnc" id="L652" title="All 2 branches missed.">                            if (&quot;error&quot;.equals(poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L653">                                ShowMessageFX.Warning(null, pxeModuleName, (String) poJSON.get(&quot;message&quot;));</span>
+<span class="nc" id="L654">                                txtField.setText(&quot;&quot;);</span>
+<span class="nc" id="L655">                                break;</span>
+                            } else {
+<span class="nc" id="L657">                                JFXUtil.textFieldMoveNext(tfInquiryType);</span>
+                            }
+<span class="nc" id="L659">                            loadRecordMaster();</span>
+<span class="nc" id="L660">                            return;</span>
+                        case &quot;tfReferralAgent&quot;:
+<span class="nc" id="L662">                            poJSON = poSalesInquiryController.SalesInquiry().SearchReferralAgent(lsValue, false);</span>
+<span class="nc bnc" id="L663" title="All 2 branches missed.">                            if (&quot;error&quot;.equals(poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L664">                                ShowMessageFX.Warning(null, pxeModuleName, (String) poJSON.get(&quot;message&quot;));</span>
+<span class="nc" id="L665">                                txtField.setText(&quot;&quot;);</span>
+<span class="nc" id="L666">                                break;</span>
+                            } else {
+<span class="nc" id="L668">                                JFXUtil.textFieldMoveNext(tfInquiryType);</span>
+                            }
+<span class="nc" id="L670">                            loadRecordMaster();</span>
+<span class="nc" id="L671">                            return;</span>
+                        case &quot;tfInquiryType&quot;:
+<span class="nc" id="L673">                            poJSON = poSalesInquiryController.SalesInquiry().SearchSource(lsValue, false);</span>
+<span class="nc bnc" id="L674" title="All 2 branches missed.">                            if (&quot;error&quot;.equals(poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L675">                                ShowMessageFX.Warning(null, pxeModuleName, (String) poJSON.get(&quot;message&quot;));</span>
+
+<span class="nc" id="L677">                                break;</span>
+                            } else {
+<span class="nc" id="L679">                                JFXUtil.textFieldMoveNext(tfClient);</span>
+                            }
+<span class="nc" id="L681">                            loadRecordMaster();</span>
+<span class="nc" id="L682">                            return;</span>
+                        case &quot;tfCategory&quot;:
+<span class="nc" id="L684">                            poJSON = poSalesInquiryController.SalesInquiry().SearchCategory(lsValue, false, pnDetail);</span>
+<span class="nc bnc" id="L685" title="All 2 branches missed.">                            if (&quot;error&quot;.equals(poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L686">                                ShowMessageFX.Warning(null, pxeModuleName, (String) poJSON.get(&quot;message&quot;));</span>
+<span class="nc" id="L687">                                txtField.setText(&quot;&quot;);</span>
+<span class="nc" id="L688">                                break;</span>
+                            } else {
+<span class="nc" id="L690">                                loadTableDetail.reload();</span>
+<span class="nc" id="L691">                                JFXUtil.textFieldMoveNext(tfBrand);</span>
+                            }
+<span class="nc" id="L693">                            loadRecordMaster();</span>
+<span class="nc" id="L694">                            return;</span>
+                        case &quot;tfBrand&quot;:
+<span class="nc" id="L696">                            poJSON = poSalesInquiryController.SalesInquiry().SearchBrand(lsValue, false, pnDetail);</span>
+<span class="nc bnc" id="L697" title="All 2 branches missed.">                            if (&quot;error&quot;.equals(poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L698">                                ShowMessageFX.Warning(null, pxeModuleName, (String) poJSON.get(&quot;message&quot;));</span>
+<span class="nc" id="L699">                                txtField.setText(&quot;&quot;);</span>
+<span class="nc" id="L700">                                break;</span>
+                            } else {
+<span class="nc" id="L702">                                loadTableDetail.reload();</span>
+<span class="nc" id="L703">                                JFXUtil.textFieldMoveNext(tfBarcode);</span>
+                            }
+<span class="nc" id="L705">                            loadRecordMaster();</span>
+<span class="nc" id="L706">                            return;</span>
+                        case &quot;tfBarcode&quot;:
+<span class="nc" id="L708">                            poJSON = poSalesInquiryController.SalesInquiry().SearchInventory(lsValue, true, pnDetail);</span>
+<span class="nc bnc" id="L709" title="All 2 branches missed.">                            if (&quot;error&quot;.equals(poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L710">                                ShowMessageFX.Warning(null, pxeModuleName, (String) poJSON.get(&quot;message&quot;));</span>
+<span class="nc" id="L711">                                txtField.setText(&quot;&quot;);</span>
+<span class="nc" id="L712">                                break;</span>
+                            } else {
+<span class="nc" id="L714">                                loadTableDetail.reload();</span>
+<span class="nc" id="L715">                                Platform.runLater(() -&gt; {</span>
+<span class="nc" id="L716">                                    PauseTransition delay = new PauseTransition(Duration.seconds(0.70));</span>
+<span class="nc" id="L717">                                    delay.setOnFinished(event1 -&gt; {</span>
+<span class="nc" id="L718">                                        moveNext(false, true);</span>
+<span class="nc" id="L719">                                    });</span>
+<span class="nc" id="L720">                                    delay.play();</span>
+<span class="nc" id="L721">                                });</span>
+                            }
+<span class="nc" id="L723">                            break;</span>
+                        case &quot;tfDescription&quot;:
+<span class="nc" id="L725">                            poJSON = poSalesInquiryController.SalesInquiry().SearchInventory(lsValue, false, pnDetail);</span>
+<span class="nc bnc" id="L726" title="All 2 branches missed.">                            if (&quot;error&quot;.equals(poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L727">                                ShowMessageFX.Warning(null, pxeModuleName, (String) poJSON.get(&quot;message&quot;));</span>
+<span class="nc" id="L728">                                txtField.setText(&quot;&quot;);</span>
+<span class="nc" id="L729">                                break;</span>
+                            } else {
+<span class="nc" id="L731">                                loadTableDetail.reload();</span>
+<span class="nc" id="L732">                                Platform.runLater(() -&gt; {</span>
+<span class="nc" id="L733">                                    PauseTransition delay = new PauseTransition(Duration.seconds(0.70));</span>
+<span class="nc" id="L734">                                    delay.setOnFinished(event1 -&gt; {</span>
+<span class="nc" id="L735">                                        moveNext(false, true);</span>
+<span class="nc" id="L736">                                    });</span>
+<span class="nc" id="L737">                                    delay.play();</span>
+<span class="nc" id="L738">                                });</span>
+                            }
+<span class="nc" id="L740">                            break;</span>
+                        case &quot;tfModel&quot;:
+<span class="nc" id="L742">                            poJSON = poSalesInquiryController.SalesInquiry().SearchModel(lsValue, false, pnDetail);</span>
+<span class="nc bnc" id="L743" title="All 2 branches missed.">                            if (&quot;error&quot;.equals(poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L744">                                ShowMessageFX.Warning(null, pxeModuleName, (String) poJSON.get(&quot;message&quot;));</span>
+<span class="nc" id="L745">                                txtField.setText(&quot;&quot;);</span>
+<span class="nc" id="L746">                                break;</span>
+                            } else {
+<span class="nc" id="L748">                                loadTableDetail.reload();</span>
+<span class="nc" id="L749">                                Platform.runLater(() -&gt; {</span>
+<span class="nc" id="L750">                                    PauseTransition delay = new PauseTransition(Duration.seconds(0.70));</span>
+<span class="nc" id="L751">                                    delay.setOnFinished(event1 -&gt; {</span>
+<span class="nc" id="L752">                                        moveNext(false, true);</span>
+<span class="nc" id="L753">                                    });</span>
+<span class="nc" id="L754">                                    delay.play();</span>
+<span class="nc" id="L755">                                });</span>
+                            }
+<span class="nc" id="L757">                            break;</span>
+                        case &quot;tfColor&quot;:
+<span class="nc" id="L759">                            poJSON = poSalesInquiryController.SalesInquiry().SearchColor(lsValue, true, pnDetail);</span>
+<span class="nc bnc" id="L760" title="All 2 branches missed.">                            if (&quot;error&quot;.equals(poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L761">                                ShowMessageFX.Warning(null, pxeModuleName, (String) poJSON.get(&quot;message&quot;));</span>
+<span class="nc" id="L762">                                txtField.setText(&quot;&quot;);</span>
+<span class="nc" id="L763">                                break;</span>
+                            } else {
+<span class="nc" id="L765">                                loadTableDetail.reload();</span>
+<span class="nc" id="L766">                                Platform.runLater(() -&gt; {</span>
+<span class="nc" id="L767">                                    PauseTransition delay = new PauseTransition(Duration.seconds(0.70));</span>
+<span class="nc" id="L768">                                    delay.setOnFinished(event1 -&gt; {</span>
+<span class="nc" id="L769">                                        moveNext(false, true);</span>
+<span class="nc" id="L770">                                    });</span>
+<span class="nc" id="L771">                                    delay.play();</span>
+<span class="nc" id="L772">                                });</span>
+                            }
+                            break;
+                    }
+<span class="nc" id="L776">                    break;</span>
+                default:
+                    break;
+            }
+<span class="nc" id="L780">        } catch (GuanzonException | SQLException ex) {</span>
+<span class="nc" id="L781">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
+<span class="nc" id="L782">            ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));</span>
+<span class="nc" id="L783">        } catch (Exception ex) {</span>
+<span class="nc" id="L784">          Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
+<span class="nc" id="L785">            ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));</span>
+<span class="nc" id="L786">        }</span>
+<span class="nc" id="L787">    }</span>
+
+<span class="nc" id="L789">    boolean pbSuccess = true;</span>
+
+    private void datepicker_Action(ActionEvent event) {
+<span class="nc" id="L792">        poJSON = new JSONObject();</span>
+<span class="nc" id="L793">        JFXUtil.setJSONSuccess(poJSON, &quot;success&quot;);</span>
+
+        try {
+<span class="nc" id="L796">            Object source = event.getSource();</span>
+<span class="nc bnc" id="L797" title="All 2 branches missed.">            if (source instanceof DatePicker) {</span>
+<span class="nc" id="L798">                DatePicker datePicker = (DatePicker) source;</span>
+<span class="nc" id="L799">                String inputText = datePicker.getEditor().getText();</span>
+<span class="nc" id="L800">                SimpleDateFormat sdfFormat = new SimpleDateFormat(SQLUtil.FORMAT_SHORT_DATE);</span>
+<span class="nc" id="L801">                LocalDate currentDate = null, selectedDate = null, receivingDate = null;</span>
+<span class="nc" id="L802">                String lsServerDate = &quot;&quot;, lsTransDate = &quot;&quot;, lsSelectedDate = &quot;&quot;, lsReceivingDate = &quot;&quot;;</span>
+
+<span class="nc" id="L804">                JFXUtil.JFXUtilDateResult ldtResult = JFXUtil.processDate(inputText, datePicker);</span>
+<span class="nc" id="L805">                poJSON = ldtResult.poJSON;</span>
+<span class="nc bnc" id="L806" title="All 2 branches missed.">                if (&quot;error&quot;.equals(poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L807">                    ShowMessageFX.Warning(null, pxeModuleName, (String) poJSON.get(&quot;message&quot;));</span>
+<span class="nc" id="L808">                    loadRecordMaster();</span>
+<span class="nc" id="L809">                    return;</span>
+                }
+<span class="nc bnc" id="L811" title="All 2 branches missed.">                if (JFXUtil.isObjectEqualTo(inputText, null, &quot;&quot;, &quot;01/01/1900&quot;)) {</span>
+<span class="nc" id="L812">                    return;</span>
+                }
+<span class="nc" id="L814">                selectedDate = ldtResult.selectedDate;</span>
+
+<span class="nc bnc" id="L816" title="All 2 branches missed.">                switch (datePicker.getId()) {</span>
+                    case &quot;dpTargetDate&quot;:
+<span class="nc bnc" id="L818" title="All 2 branches missed.">                        if (poSalesInquiryController.SalesInquiry().getEditMode() == EditMode.ADDNEW</span>
+<span class="nc bnc" id="L819" title="All 2 branches missed.">                                || poSalesInquiryController.SalesInquiry().getEditMode() == EditMode.UPDATE) {</span>
+<span class="nc" id="L820">                            lsServerDate = sdfFormat.format(oApp.getServerDate());</span>
+<span class="nc" id="L821">                            lsTransDate = sdfFormat.format(poSalesInquiryController.SalesInquiry().Master().getTransactionDate());</span>
+<span class="nc" id="L822">                            lsSelectedDate = sdfFormat.format(SQLUtil.toDate(JFXUtil.convertToIsoFormat(inputText), SQLUtil.FORMAT_SHORT_DATE));</span>
+<span class="nc" id="L823">                            currentDate = LocalDate.parse(lsTransDate, DateTimeFormatter.ofPattern(SQLUtil.FORMAT_SHORT_DATE));</span>
+<span class="nc" id="L824">                            selectedDate = LocalDate.parse(lsSelectedDate, DateTimeFormatter.ofPattern(SQLUtil.FORMAT_SHORT_DATE));</span>
+
+<span class="nc bnc" id="L826" title="All 2 branches missed.">                            if (selectedDate.isBefore(currentDate)) {</span>
+<span class="nc" id="L827">                                JFXUtil.setJSONError(poJSON, &quot;Target date cannot be before the transaction date.&quot;);</span>
+<span class="nc" id="L828">                                pbSuccess = false;</span>
+                            } else {
+<span class="nc" id="L830">                                poSalesInquiryController.SalesInquiry().Master().setTargetDate((SQLUtil.toDate(lsSelectedDate, SQLUtil.FORMAT_SHORT_DATE)));</span>
+                            }
+<span class="nc bnc" id="L832" title="All 2 branches missed.">                            if (pbSuccess) {</span>
+                            } else {
+<span class="nc bnc" id="L834" title="All 2 branches missed.">                                if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L835">                                    ShowMessageFX.Warning(null, pxeModuleName, (String) poJSON.get(&quot;message&quot;));</span>
+                                }
+                            }
+<span class="nc" id="L838">                            pbSuccess = false; //Set to false to prevent multiple message box: Conflict with server date vs transaction date validation</span>
+<span class="nc" id="L839">                            loadRecordMaster();</span>
+<span class="nc" id="L840">                            pbSuccess = true; //Set to original value</span>
+                        }
+                        break;
+                    default:
+                        break;
+                }
+            }
+<span class="nc" id="L847">        } catch (SQLException ex) {</span>
+<span class="nc" id="L848">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
+<span class="nc" id="L849">            ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));</span>
+<span class="nc" id="L850">        }</span>
+<span class="nc" id="L851">    }</span>
+
+    public void loadRecordSearch() {
+        try {
+<span class="nc" id="L855">            ScreenFooter.showCompany(lblSource, oApp, psCompanyId);</span>
+<span class="nc bnc" id="L856" title="All 2 branches missed.">            tfSearchClient.setText(psSearchClientId.equals(&quot;&quot;) ? &quot;&quot; : poSalesInquiryController.SalesInquiry().Master().Client().getCompanyName());</span>
+
+<span class="nc" id="L858">            tfSearchReferenceNo.setText(&quot;&quot;);</span>
+<span class="nc" id="L859">        } catch (SQLException | GuanzonException ex) {</span>
+<span class="nc" id="L860">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
+<span class="nc" id="L861">            ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));</span>
+<span class="nc" id="L862">        }</span>
+<span class="nc" id="L863">    }</span>
+
+    public void loadRecordDetail() {
+        try {
+<span class="nc bnc" id="L867" title="All 4 branches missed.">            if (pnDetail &lt; 0 || pnDetail &gt; poSalesInquiryController.SalesInquiry().getDetailCount() - 1) {</span>
+<span class="nc" id="L868">                return;</span>
+            }
+<span class="nc" id="L870">            tfCategory.setText(poSalesInquiryController.SalesInquiry().Detail(pnDetail).Category2().getDescription());</span>
+<span class="nc" id="L871">            poSalesInquiryController.SalesInquiry().Detail(pnDetail).Inventory().Category().getDescription();</span>
+
+<span class="nc" id="L873">            tfBrand.setText(poSalesInquiryController.SalesInquiry().Detail(pnDetail).Brand().getDescription());</span>
+
+<span class="nc" id="L875">            tfBarcode.setText(poSalesInquiryController.SalesInquiry().Detail(pnDetail).Inventory().getBarCode());</span>
+<span class="nc" id="L876">            tfDescription.setText(poSalesInquiryController.SalesInquiry().Detail(pnDetail).Inventory().getDescription());</span>
+
+<span class="nc" id="L878">            tfModel.setText(poSalesInquiryController.SalesInquiry().Detail(pnDetail).Model().getDescription());</span>
+<span class="nc" id="L879">            tfModelVariant.setText(poSalesInquiryController.SalesInquiry().Detail(pnDetail).ModelVariant().getDescription());</span>
+<span class="nc" id="L880">            tfColor.setText(poSalesInquiryController.SalesInquiry().Detail(pnDetail).Color().getDescription());</span>
+<span class="nc" id="L881">            tfSellingPrice.setText(CustomCommonUtil.setIntegerValueToDecimalFormat(poSalesInquiryController.SalesInquiry().Detail(pnDetail).Inventory().getSellingPrice(), true));</span>
+<span class="nc" id="L882">            JFXUtil.updateCaretPositions(apDetail);</span>
+<span class="nc" id="L883">        } catch (SQLException | GuanzonException ex) {</span>
+<span class="nc" id="L884">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
+<span class="nc" id="L885">            ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));</span>
+<span class="nc" id="L886">        }</span>
+<span class="nc" id="L887">    }</span>
+
+    public void loadRecordMaster() {
+<span class="nc bnc" id="L890" title="All 2 branches missed.">        boolean lbDisable = pnEditMode == EditMode.ADDNEW;</span>
+<span class="nc bnc" id="L891" title="All 2 branches missed.">        JFXUtil.setDisabled(!lbDisable, tfClient, cmbClientType);</span>
+
+        try {
+<span class="nc" id="L894">            Platform.runLater(() -&gt; {</span>
+<span class="nc bnc" id="L895" title="All 2 branches missed.">                String lsActive = pnEditMode == EditMode.UNKNOWN ? &quot;-1&quot; : poSalesInquiryController.SalesInquiry().Master().getTransactionStatus();</span>
+<span class="nc" id="L896">                lblStatus.setText(poSalesInquiryController.SalesInquiry().getInquiryStatus(lsActive).toUpperCase());</span>
+
+<span class="nc bnc" id="L898" title="All 3 branches missed.">                switch (poSalesInquiryController.SalesInquiry().Master().getTransactionStatus()) {</span>
+                    case SalesInquiryStatic.OPEN:
+<span class="nc" id="L900">                        btnVoid.setText(&quot;Void&quot;);</span>
+<span class="nc" id="L901">                        break;</span>
+                    case SalesInquiryStatic.CONFIRMED:
+<span class="nc" id="L903">                        btnVoid.setText(&quot;Cancel&quot;);</span>
+                        break;
+                }
+<span class="nc" id="L906">            });</span>
+
+            // Transaction Date
+<span class="nc" id="L909">            tfTransactionNo.setText(poSalesInquiryController.SalesInquiry().Master().getTransactionNo());</span>
+<span class="nc" id="L910">            String lsTransactionDate = CustomCommonUtil.formatDateToShortString(poSalesInquiryController.SalesInquiry().Master().getTransactionDate());</span>
+<span class="nc" id="L911">            dpTransactionDate.setValue(CustomCommonUtil.parseDateStringToLocalDate(lsTransactionDate, &quot;yyyy-MM-dd&quot;));</span>
+<span class="nc" id="L912">            String lsTargetDate = CustomCommonUtil.formatDateToShortString(poSalesInquiryController.SalesInquiry().Master().getTargetDate());</span>
+<span class="nc" id="L913">            dpTargetDate.setValue(CustomCommonUtil.parseDateStringToLocalDate(lsTargetDate, &quot;yyyy-MM-dd&quot;));</span>
+
+<span class="nc" id="L915">            tfBranch.setText(poSalesInquiryController.SalesInquiry().Master().Branch().getBranchName());</span>
+<span class="nc" id="L916">            tfSalesPerson.setText(poSalesInquiryController.SalesInquiry().Master().SalesPerson().getFullName());</span>
+<span class="nc" id="L917">            tfReferralAgent.setText(poSalesInquiryController.SalesInquiry().Master().ReferralAgent().getCompanyName());</span>
+
+<span class="nc" id="L919">            tfClient.setText(poSalesInquiryController.SalesInquiry().Master().Client().getCompanyName());</span>
+<span class="nc" id="L920">            tfAddress.setText(poSalesInquiryController.SalesInquiry().Master().ClientAddress().getAddress());</span>
+<span class="nc" id="L921">            tfContactNo.setText(poSalesInquiryController.SalesInquiry().Master().ClientMobile().getMobileNo());</span>
+<span class="nc" id="L922">            tfInquiryType.setText(poSalesInquiryController.SalesInquiry().Master().Source().getDescription());</span>
+
+<span class="nc" id="L924">            taRemarks.setText(poSalesInquiryController.SalesInquiry().Master().getRemarks());</span>
+
+<span class="nc bnc" id="L926" title="All 2 branches missed.">            if (pnEditMode != EditMode.UNKNOWN) {</span>
+<span class="nc" id="L927">                cmbPurchaseType.getSelectionModel().select(Integer.parseInt(poSalesInquiryController.SalesInquiry().Master().getPurchaseType()));</span>
+<span class="nc bnc" id="L928" title="All 4 branches missed.">                if (poSalesInquiryController.SalesInquiry().Master().getClientId() != null &amp;&amp; !&quot;&quot;.equals(poSalesInquiryController.SalesInquiry().Master().getClientId())) {</span>
+<span class="nc" id="L929">                    cmbClientType.getSelectionModel().select(Integer.parseInt(poSalesInquiryController.SalesInquiry().Master().Client().getClientType()));</span>
+                } else {
+<span class="nc" id="L931">                    cmbClientType.getSelectionModel().select(Integer.parseInt(poSalesInquiryController.SalesInquiry().Master().getClientType()));</span>
+                }
+            } else {
+<span class="nc" id="L934">                cmbPurchaseType.getSelectionModel().select(0);</span>
+<span class="nc" id="L935">                cmbClientType.getSelectionModel().select(0);</span>
+            }
+
+<span class="nc" id="L938">            JFXUtil.updateCaretPositions(apMaster);</span>
+<span class="nc" id="L939">        } catch (SQLException | GuanzonException ex) {</span>
+<span class="nc" id="L940">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
+<span class="nc" id="L941">            ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));</span>
+<span class="nc" id="L942">        }</span>
+<span class="nc" id="L943">    }</span>
+
+    public void loadTableDetailFromMain() {
+        try {
+<span class="nc" id="L947">            poJSON = new JSONObject();</span>
+
+<span class="nc" id="L949">            ModelSalesInquiry_Main selected = (ModelSalesInquiry_Main) tblViewMainList.getSelectionModel().getSelectedItem();</span>
+<span class="nc bnc" id="L950" title="All 2 branches missed.">            if (selected != null) {</span>
+<span class="nc" id="L951">                int pnRowMain = Integer.parseInt(selected.getIndex01()) - 1;</span>
+<span class="nc" id="L952">                pnMain = pnRowMain;</span>
+<span class="nc" id="L953">                JFXUtil.disableAllHighlightByColor(tblViewMainList, &quot;#A7C7E7&quot;, highlightedRowsMain);</span>
+<span class="nc" id="L954">                JFXUtil.highlightByKey(tblViewMainList, String.valueOf(pnRowMain + 1), &quot;#A7C7E7&quot;, highlightedRowsMain);</span>
+<span class="nc" id="L955">                psTransactionNo = poSalesInquiryController.SalesInquiry().SalesInquiryList(pnMain).getTransactionNo();</span>
+<span class="nc" id="L956">                poJSON = poSalesInquiryController.SalesInquiry().OpenTransaction(psTransactionNo);</span>
+<span class="nc bnc" id="L957" title="All 2 branches missed.">                if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L958">                    ShowMessageFX.Warning(null, pxeModuleName, (String) poJSON.get(&quot;message&quot;));</span>
+<span class="nc" id="L959">                    return;</span>
+                }
+            }
+<span class="nc" id="L962">            Platform.runLater(() -&gt; {</span>
+<span class="nc" id="L963">                loadTableDetail.reload();</span>
+<span class="nc" id="L964">            });</span>
+<span class="nc" id="L965">        } catch (CloneNotSupportedException | SQLException | GuanzonException ex) {</span>
+<span class="nc" id="L966">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
+<span class="nc" id="L967">            ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));</span>
+<span class="nc" id="L968">        }</span>
+<span class="nc" id="L969">    }</span>
+
+    public void initLoadTable() {
+<span class="nc" id="L972">        loadTableDetail = new JFXUtil.ReloadableTableTask(</span>
+                tblViewTransDetails,
+                details_data,
+                () -&gt; {
+<span class="nc" id="L976">                    pbEntered = false;</span>
+<span class="nc" id="L977">                    Platform.runLater(() -&gt; {</span>
+                        int lnCtr;
+<span class="nc" id="L979">                        details_data.clear();</span>
+                        try {
+<span class="nc bnc" id="L981" title="All 4 branches missed.">                            if (pnEditMode == EditMode.ADDNEW || pnEditMode == EditMode.UPDATE) {</span>
+<span class="nc" id="L982">                                poSalesInquiryController.SalesInquiry().loadDetail();</span>
+                            }
+<span class="nc" id="L984">                            poSalesInquiryController.SalesInquiry().sortPriority();</span>
+<span class="nc bnc" id="L985" title="All 2 branches missed.">                            for (lnCtr = 0; lnCtr &lt; poSalesInquiryController.SalesInquiry().getDetailCount(); lnCtr++) {</span>
+<span class="nc" id="L986">                                String lsBarcode = &quot;&quot;;</span>
+<span class="nc" id="L987">                                String lsBrand = &quot;&quot;;</span>
+<span class="nc" id="L988">                                String lsModel = &quot;&quot;;</span>
+<span class="nc" id="L989">                                String lsModelVariant = &quot;&quot;;</span>
+<span class="nc" id="L990">                                String lsColor = &quot;&quot;;</span>
+<span class="nc" id="L991">                                String lsDescription = &quot;&quot;;</span>
+<span class="nc bnc" id="L992" title="All 2 branches missed.">                                if (poSalesInquiryController.SalesInquiry().Detail(lnCtr).getStockId() != null</span>
+<span class="nc bnc" id="L993" title="All 2 branches missed.">                                        &amp;&amp; !&quot;&quot;.equals(poSalesInquiryController.SalesInquiry().Detail(lnCtr).getStockId())) {</span>
+<span class="nc" id="L994">                                    lsBarcode = poSalesInquiryController.SalesInquiry().Detail(lnCtr).Inventory().getBarCode();</span>
+                                    //lsDescription = poSalesInquiryController.SalesInquiry().Detail(lnCtr).Inventory().getDescription();
+                                }
+
+<span class="nc bnc" id="L998" title="All 2 branches missed.">                                if (poSalesInquiryController.SalesInquiry().Detail(lnCtr).Brand().getDescription() != null) {</span>
+<span class="nc" id="L999">                                    lsBrand = poSalesInquiryController.SalesInquiry().Detail(lnCtr).Brand().getDescription();</span>
+                                }
+<span class="nc bnc" id="L1001" title="All 2 branches missed.">                                if (poSalesInquiryController.SalesInquiry().Detail(lnCtr).Model().getDescription() != null) {</span>
+<span class="nc" id="L1002">                                    lsModel = &quot; &quot; + poSalesInquiryController.SalesInquiry().Detail(lnCtr).Model().getDescription();</span>
+                                }
+<span class="nc bnc" id="L1004" title="All 2 branches missed.">                                if (poSalesInquiryController.SalesInquiry().Detail(lnCtr).ModelVariant().getDescription() != null) {</span>
+<span class="nc" id="L1005">                                    lsModelVariant = &quot; &quot; + poSalesInquiryController.SalesInquiry().Detail(lnCtr).ModelVariant().getDescription();</span>
+                                }
+<span class="nc bnc" id="L1007" title="All 2 branches missed.">                                if (poSalesInquiryController.SalesInquiry().Detail(lnCtr).Color().getDescription() != null) {</span>
+<span class="nc" id="L1008">                                    lsColor = &quot; &quot; + poSalesInquiryController.SalesInquiry().Detail(lnCtr).Color().getDescription();</span>
+                                }
+
+<span class="nc" id="L1011">                                lsDescription = lsBrand</span>
+                                        + lsModel
+                                        + lsModelVariant
+                                        + lsColor;
+
+<span class="nc" id="L1016">                                details_data.add(</span>
+                                        new ModelSalesInquiry_Detail(
+<span class="nc" id="L1018">                                                String.valueOf(poSalesInquiryController.SalesInquiry().Detail(lnCtr).getPriority()),</span>
+<span class="nc" id="L1019">                                                String.valueOf(lsBarcode),</span>
+                                                lsDescription,
+<span class="nc" id="L1021">                                                String.valueOf(poSalesInquiryController.SalesInquiry().Detail(lnCtr).getStockId()),</span>
+<span class="nc" id="L1022">                                                String.valueOf(poSalesInquiryController.SalesInquiry().Detail(lnCtr).Model().getModelId()),</span>
+<span class="nc" id="L1023">                                                String.valueOf(poSalesInquiryController.SalesInquiry().Detail(lnCtr).Color().getColorId()), &quot;&quot;</span>
+                                        ));
+                            }
+
+<span class="nc bnc" id="L1027" title="All 2 branches missed.">                            if (pnDetail &lt; 0 || pnDetail</span>
+<span class="nc bnc" id="L1028" title="All 2 branches missed.">                                    &gt;= details_data.size()) {</span>
+<span class="nc bnc" id="L1029" title="All 2 branches missed.">                                if (!details_data.isEmpty()) {</span>
+                                    /* FOCUS ON FIRST ROW */
+<span class="nc" id="L1031">                                    JFXUtil.selectAndFocusRow(tblViewTransDetails, 0);</span>
+<span class="nc" id="L1032">                                    pnDetail = tblViewTransDetails.getSelectionModel().getSelectedIndex();</span>
+<span class="nc" id="L1033">                                    loadRecordDetail();</span>
+                                }
+                            } else {
+                                /* FOCUS ON THE ROW THAT pnRowDetail POINTS TO */
+<span class="nc" id="L1037">                                JFXUtil.selectAndFocusRow(tblViewTransDetails, pnDetail);</span>
+<span class="nc" id="L1038">                                loadRecordDetail();</span>
+                            }
+<span class="nc" id="L1040">                            loadRecordMaster();</span>
+<span class="nc" id="L1041">                        } catch (SQLException | GuanzonException | CloneNotSupportedException ex) {</span>
+<span class="nc" id="L1042">                            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
+<span class="nc" id="L1043">                            ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));</span>
+<span class="nc" id="L1044">                        }</span>
+<span class="nc" id="L1045">                    });</span>
+<span class="nc" id="L1046">                }</span>
+        );
+
+<span class="nc" id="L1049">        loadTableMain = new JFXUtil.ReloadableTableTask(</span>
+                tblViewMainList,
+                main_data,
+                () -&gt; {
+<span class="nc" id="L1053">                    Platform.runLater(() -&gt; {</span>
+<span class="nc" id="L1054">                        main_data.clear();</span>
+<span class="nc" id="L1055">                        JFXUtil.disableAllHighlight(tblViewMainList, highlightedRowsMain);</span>
+<span class="nc bnc" id="L1056" title="All 2 branches missed.">                        if (poSalesInquiryController.SalesInquiry().getSalesInquiryCount() &gt; 0) {</span>
+                            //pending
+                            //retreiving using column index
+<span class="nc bnc" id="L1059" title="All 2 branches missed.">                            for (int lnCtr = 0; lnCtr &lt;= poSalesInquiryController.SalesInquiry().getSalesInquiryCount() - 1; lnCtr++) {</span>
+                                try {
+<span class="nc" id="L1061">                                    main_data.add(new ModelSalesInquiry_Main(String.valueOf(lnCtr + 1),</span>
+<span class="nc" id="L1062">                                            String.valueOf(poSalesInquiryController.SalesInquiry().SalesInquiryList(lnCtr).Client().getCompanyName()),</span>
+<span class="nc" id="L1063">                                            String.valueOf(poSalesInquiryController.SalesInquiry().SalesInquiryList(lnCtr).getTransactionDate()),</span>
+<span class="nc" id="L1064">                                            String.valueOf(poSalesInquiryController.SalesInquiry().SalesInquiryList(lnCtr).getTransactionNo())</span>
+                                    ));
+<span class="nc" id="L1066">                                } catch (GuanzonException | SQLException ex) {</span>
+<span class="nc" id="L1067">                                    Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
+<span class="nc" id="L1068">                                    ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));</span>
+<span class="nc" id="L1069">                                }</span>
+
+<span class="nc bnc" id="L1071" title="All 2 branches missed.">                                if (poSalesInquiryController.SalesInquiry().SalesInquiryList(lnCtr).getTransactionStatus().equals(SalesInquiryStatic.CONFIRMED)) {</span>
+<span class="nc" id="L1072">                                    JFXUtil.highlightByKey(tblViewMainList, String.valueOf(lnCtr + 1), &quot;#C1E1C1&quot;, highlightedRowsMain);</span>
+                                }
+                            }
+                        }
+
+<span class="nc bnc" id="L1077" title="All 2 branches missed.">                        if (pnMain &lt; 0 || pnMain</span>
+<span class="nc bnc" id="L1078" title="All 2 branches missed.">                                &gt;= main_data.size()) {</span>
+<span class="nc bnc" id="L1079" title="All 2 branches missed.">                            if (!main_data.isEmpty()) {</span>
+                                /* FOCUS ON FIRST ROW */
+<span class="nc" id="L1081">                                JFXUtil.selectAndFocusRow(tblViewMainList, 0);</span>
+<span class="nc" id="L1082">                                pnMain = tblViewMainList.getSelectionModel().getSelectedIndex();</span>
+                            }
+                        } else {
+                            /* FOCUS ON THE ROW THAT pnRowDetail POINTS TO */
+<span class="nc" id="L1086">                            JFXUtil.selectAndFocusRow(tblViewMainList, pnMain);</span>
+                        }
+
+<span class="nc" id="L1089">                        JFXUtil.loadTab(pgPagination, main_data.size(), ROWS_PER_PAGE, tblViewMainList, filteredData);</span>
+<span class="nc" id="L1090">                    });</span>
+<span class="nc" id="L1091">                }</span>
+        );
+<span class="nc" id="L1093">    }</span>
+
+<span class="nc" id="L1095">    final EventHandler&lt;ActionEvent&gt; comboBoxActionListener = event -&gt; {</span>
+<span class="nc" id="L1096">        Object source = event.getSource();</span>
+        @SuppressWarnings(&quot;unchecked&quot;)
+<span class="nc" id="L1098">        ComboBox&lt;?&gt; cb = (ComboBox&lt;?&gt;) source;</span>
+<span class="nc" id="L1099">        String cbId = cb.getId();</span>
+<span class="nc" id="L1100">        int selectedIndex = cb.getSelectionModel().getSelectedIndex();</span>
+<span class="nc bnc" id="L1101" title="All 4 branches missed.">        switch (cbId) {</span>
+            case &quot;cmbClientType&quot;:
+                //if client type is changed then remove the client 
+<span class="nc bnc" id="L1104" title="All 4 branches missed.">                if (pnEditMode == EditMode.ADDNEW || pnEditMode == EditMode.UPDATE) {</span>
+<span class="nc bnc" id="L1105" title="All 2 branches missed.">                    if (!poSalesInquiryController.SalesInquiry().Master().getClientType().equals(selectedIndex)) {</span>
+<span class="nc" id="L1106">                        poSalesInquiryController.SalesInquiry().Master().setClientId(&quot;&quot;);</span>
+<span class="nc" id="L1107">                        poSalesInquiryController.SalesInquiry().Master().setAddressId(&quot;&quot;);</span>
+<span class="nc" id="L1108">                        poSalesInquiryController.SalesInquiry().Master().setContactId(&quot;&quot;);</span>
+                    }
+                }
+<span class="nc" id="L1111">                poSalesInquiryController.SalesInquiry().Master().setClientType(String.valueOf(selectedIndex));</span>
+<span class="nc" id="L1112">                break;</span>
+            case &quot;cmbPurchaseType&quot;:
+<span class="nc" id="L1114">                poSalesInquiryController.SalesInquiry().Master().setPurchaseType(String.valueOf(selectedIndex));</span>
+<span class="nc" id="L1115">                break;</span>
+            case &quot;cmbCategoryType&quot;:
+<span class="nc" id="L1117">                poSalesInquiryController.SalesInquiry().Master().setCategoryType(String.valueOf(selectedIndex));</span>
+<span class="nc" id="L1118">                break;</span>
+            default:
+                break;
+        }
+<span class="nc" id="L1122">        loadRecordMaster();</span>
+<span class="nc" id="L1123">    };</span>
+
+    private void initComboBoxes() {
+<span class="nc" id="L1126">        JFXUtil.setComboBoxItems(new JFXUtil.Pairs&lt;&gt;(ClientType, cmbClientType),</span>
+                new JFXUtil.Pairs&lt;&gt;(PurchaseType, cmbPurchaseType)
+        );
+<span class="nc" id="L1129">        JFXUtil.setComboBoxActionListener(comboBoxActionListener, cmbClientType, cmbPurchaseType);</span>
+<span class="nc" id="L1130">        JFXUtil.initComboBoxCellDesignColor(&quot;#FF8201&quot;, cmbClientType, cmbPurchaseType);</span>
+<span class="nc" id="L1131">    }</span>
+
+    public void initDatePickers() {
+<span class="nc" id="L1134">        JFXUtil.setDatePickerFormat(&quot;MM/dd/yyyy&quot;, dpTransactionDate, dpTargetDate);</span>
+<span class="nc" id="L1135">        JFXUtil.setActionListener(this::datepicker_Action, dpTransactionDate, dpTargetDate);</span>
+<span class="nc" id="L1136">    }</span>
+
+    public void initTextFields() {
+<span class="nc" id="L1139">        JFXUtil.setFocusListener(txtField_Focus, tfSearchClient, tfSearchReferenceNo);</span>
+<span class="nc" id="L1140">        JFXUtil.setFocusListener(txtArea_Focus, taRemarks);</span>
+<span class="nc" id="L1141">        JFXUtil.setFocusListener(txtMaster_Focus, tfClient, tfSalesPerson, tfReferralAgent, tfInquiryType);</span>
+<span class="nc" id="L1142">        JFXUtil.setFocusListener(txtDetail_Focus, tfCategory, tfBrand, tfBarcode, tfDescription, tfModel, tfColor);</span>
+
+<span class="nc" id="L1144">        JFXUtil.setKeyPressedListener(this::txtField_KeyPressed, apBrowse, apMaster, apDetail);</span>
+<span class="nc bnc" id="L1145" title="All 2 branches missed.">        JFXUtil.setDisabled(oApp.getUserLevel() &lt;= UserRight.ENCODER, tfSalesPerson);</span>
+<span class="nc" id="L1146">    }</span>
+
+    public void initTableOnClick() {
+<span class="nc" id="L1149">        tblViewTransDetails.setOnMouseClicked(event -&gt; {</span>
+<span class="nc bnc" id="L1150" title="All 2 branches missed.">            if (details_data.size() &gt; 0) {</span>
+<span class="nc bnc" id="L1151" title="All 2 branches missed.">                if (event.getClickCount() == 1) {</span>
+                    // Detect single click (or use another condition for double click)
+<span class="nc" id="L1153">                    pnDetail = tblViewTransDetails.getSelectionModel().getSelectedIndex();</span>
+<span class="nc" id="L1154">                    moveNext(false, false);</span>
+                }
+            }
+<span class="nc" id="L1157">        });</span>
+
+<span class="nc" id="L1159">        tblViewMainList.setOnMouseClicked(event -&gt; {</span>
+<span class="nc" id="L1160">            pnMain = tblViewMainList.getSelectionModel().getSelectedIndex();</span>
+<span class="nc bnc" id="L1161" title="All 2 branches missed.">            if (pnMain &gt;= 0) {</span>
+<span class="nc bnc" id="L1162" title="All 2 branches missed.">                if (event.getClickCount() == 2) {</span>
+<span class="nc" id="L1163">                    loadTableDetailFromMain();</span>
+<span class="nc" id="L1164">                    pnEditMode = poSalesInquiryController.SalesInquiry().getEditMode();</span>
+<span class="nc" id="L1165">                    initButton(pnEditMode);</span>
+                }
+            }
+<span class="nc" id="L1168">        });</span>
+
+<span class="nc" id="L1170">        tblViewTransDetails.addEventFilter(KeyEvent.KEY_PRESSED, this::tableKeyEvents);</span>
+<span class="nc" id="L1171">        JFXUtil.adjustColumnForScrollbar(tblViewTransDetails, tblViewMainList); // need to use computed-size in min-width of the column to work</span>
+<span class="nc" id="L1172">        JFXUtil.applyRowHighlighting(tblViewMainList, item -&gt; ((ModelSalesInquiry_Main) item).getIndex01(), highlightedRowsMain);</span>
+
+<span class="nc" id="L1174">        JFXUtil.enableRowDragAndDrop(tblViewTransDetails, item -&gt; ((ModelSalesInquiry_Detail) item).index01Property(),</span>
+<span class="nc" id="L1175">                item -&gt; ((ModelSalesInquiry_Detail) item).index03Property(),</span>
+<span class="nc" id="L1176">                item -&gt; ((ModelSalesInquiry_Detail) item).index04Property(), dragLock, index -&gt; {</span>
+<span class="nc bnc" id="L1177" title="All 2 branches missed.">                    for (ModelSalesInquiry_Detail d : details_data) {</span>
+<span class="nc" id="L1178">                        String brand = d.getIndex04();</span>
+<span class="nc" id="L1179">                        String model = d.getIndex05();</span>
+<span class="nc" id="L1180">                        String color = d.getIndex06();</span>
+<span class="nc" id="L1181">                        String priorityStr = d.getIndex01();</span>
+<span class="nc bnc" id="L1182" title="All 2 branches missed.">                        for (int i = 0, n = poSalesInquiryController.SalesInquiry().getDetailCount(); i &lt; n; i++) {</span>
+<span class="nc bnc" id="L1183" title="All 2 branches missed.">                            if (!brand.equals(poSalesInquiryController.SalesInquiry().Detail(i).getStockId())) {</span>
+<span class="nc" id="L1184">                                continue;</span>
+                            }
+                            try {
+                                /*System.out.println(d.getIndex02() +&quot; - &quot;+priorityStr);*/
+<span class="nc" id="L1188">                                poSalesInquiryController.SalesInquiry().Detail(i).setPriority(Integer.parseInt(priorityStr));</span>
+<span class="nc" id="L1189">                            } catch (NumberFormatException e) {</span>
+<span class="nc" id="L1190">                            }</span>
+<span class="nc" id="L1191">                            break;</span>
+                        }
+<span class="nc" id="L1193">                    }</span>
+<span class="nc" id="L1194">                    pnDetail = index;</span>
+<span class="nc" id="L1195">                    loadTableDetail.reload();</span>
+<span class="nc" id="L1196">                });</span>
+<span class="nc" id="L1197">    }</span>
+
+    private void initButton(int fnValue) {
+<span class="nc bnc" id="L1200" title="All 2 branches missed.">        boolean lbShow1 = (fnValue == EditMode.UPDATE);</span>
+<span class="nc bnc" id="L1201" title="All 2 branches missed.">        boolean lbShow3 = (fnValue == EditMode.READY);</span>
+<span class="nc bnc" id="L1202" title="All 4 branches missed.">        boolean lbShow4 = (fnValue == EditMode.UNKNOWN || fnValue == EditMode.READY);</span>
+<span class="nc" id="L1203">        dragLock.isEnabled = lbShow1; // for drag drop </span>
+        // Manage visibility and managed state of other buttons
+        //Update 
+<span class="nc" id="L1206">        JFXUtil.setButtonsVisibility(lbShow1, btnSearch, btnSave, btnCancel);</span>
+
+        //Ready
+<span class="nc" id="L1209">        JFXUtil.setButtonsVisibility(lbShow3, btnUpdate, btnHistory, btnConfirm, btnVoid);</span>
+
+        //Unkown || Ready
+<span class="nc bnc" id="L1212" title="All 2 branches missed.">        JFXUtil.setDisabled(!lbShow1, apMaster, apDetail);</span>
+<span class="nc" id="L1213">        JFXUtil.setButtonsVisibility(lbShow4, btnClose);</span>
+
+<span class="nc bnc" id="L1215" title="All 3 branches missed.">        switch (poSalesInquiryController.SalesInquiry().Master().getTransactionStatus()) {</span>
+            case SalesInquiryStatic.CONFIRMED:
+<span class="nc" id="L1217">                JFXUtil.setButtonsVisibility(false, btnConfirm);</span>
+<span class="nc bnc" id="L1218" title="All 2 branches missed.">                if (poSalesInquiryController.SalesInquiry().Master().isProcessed()) {</span>
+<span class="nc" id="L1219">                    JFXUtil.setButtonsVisibility(false, btnUpdate, btnVoid);</span>
+                }
+                break;
+            case SalesInquiryStatic.QUOTED:
+            case SalesInquiryStatic.SALE:
+            case SalesInquiryStatic.LOST:
+            case SalesInquiryStatic.VOID:
+            case SalesInquiryStatic.CANCELLED:
+<span class="nc" id="L1227">                JFXUtil.setButtonsVisibility(false, btnConfirm, btnUpdate, btnVoid);</span>
+                break;
+        }
+<span class="nc" id="L1230">    }</span>
+
+    public void initDetailsGrid() {
+<span class="nc" id="L1233">        JFXUtil.setColumnCenter(tblRowNoDetail);</span>
+<span class="nc" id="L1234">        JFXUtil.setColumnLeft(tblBarcodeDetail, tblDescriptionDetail);</span>
+<span class="nc" id="L1235">        JFXUtil.setColumnsIndexAndDisableReordering(tblViewTransDetails);</span>
+<span class="nc" id="L1236">        tblViewTransDetails.setItems(details_data);</span>
+<span class="nc" id="L1237">        tblViewTransDetails.autosize();</span>
+<span class="nc" id="L1238">    }</span>
+
+    public void initMainGrid() {
+<span class="nc" id="L1241">        JFXUtil.setColumnCenter(tblRowNo, tblDate, tblReferenceNo);</span>
+<span class="nc" id="L1242">        JFXUtil.setColumnLeft(tblClient);</span>
+<span class="nc" id="L1243">        JFXUtil.setColumnsIndexAndDisableReordering(tblViewMainList);</span>
+
+<span class="nc" id="L1245">        filteredData = new FilteredList&lt;&gt;(main_data, b -&gt; true);</span>
+<span class="nc" id="L1246">        tblViewMainList.setItems(filteredData);</span>
+<span class="nc" id="L1247">    }</span>
+
+    private void tableKeyEvents(KeyEvent event) {
+<span class="nc bnc" id="L1250" title="All 2 branches missed.">        if (details_data.size() &gt; 0) {</span>
+<span class="nc" id="L1251">            TableView&lt;?&gt; currentTable = (TableView&lt;?&gt;) event.getSource();</span>
+<span class="nc" id="L1252">            TablePosition&lt;?, ?&gt; focusedCell = currentTable.getFocusModel().getFocusedCell();</span>
+<span class="nc bnc" id="L1253" title="All 2 branches missed.">            switch (currentTable.getId()) {</span>
+                case &quot;tblViewTransDetails&quot;:
+<span class="nc bnc" id="L1255" title="All 2 branches missed.">                    if (focusedCell != null) {</span>
+<span class="nc bnc" id="L1256" title="All 3 branches missed.">                        switch (event.getCode()) {</span>
+                            case TAB:
+                            case DOWN:
+<span class="nc" id="L1259">                                pnDetail = JFXUtil.moveToNextRow(currentTable);</span>
+<span class="nc" id="L1260">                                break;</span>
+                            case UP:
+<span class="nc" id="L1262">                                pnDetail = JFXUtil.moveToPreviousRow(currentTable);</span>
+<span class="nc" id="L1263">                                break;</span>
+                            default:
+                                break;
+                        }
+<span class="nc" id="L1267">                        loadRecordDetail();</span>
+<span class="nc" id="L1268">                        event.consume();</span>
+                    }
+                    break;
+            }
+        }
+<span class="nc" id="L1273">    }</span>
+
+    public void clearTextFields() {
+<span class="nc" id="L1276">        psSearchClientId = &quot;&quot;;</span>
+<span class="nc" id="L1277">        JFXUtil.setValueToNull(previousSearchedTextField, lastFocusedTextField);</span>
+<span class="nc" id="L1278">        JFXUtil.clearTextFields(apMaster, apDetail, apBrowse);</span>
+<span class="nc" id="L1279">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

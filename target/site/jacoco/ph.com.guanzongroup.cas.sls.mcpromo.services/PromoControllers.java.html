@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PromoControllers.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-sls</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.sls.mcpromo.services</a> &gt; <span class="el_source">PromoControllers.java</span></div><h1>PromoControllers.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.sls.mcpromo.services;
+
+import org.guanzon.appdriver.base.GRiderCAS;
+import org.guanzon.appdriver.base.LogWrapper;
+import ph.com.guanzongroup.cas.sls.mcpromo.MCPromoSales;
+
+/**
+ * Creates the MC promo controller, set up as cas-sales' PromoControllers did.
+ * Each call gives a new controller (the old factory kept one per factory).
+ */
+public class PromoControllers {
+
+    private final GRiderCAS poGRider;
+    private final LogWrapper poLogWrapper;
+
+<span class="fc" id="L16">    public PromoControllers(GRiderCAS applicationDriver, LogWrapper logWrapper) {</span>
+<span class="fc" id="L17">        poGRider = applicationDriver;</span>
+<span class="fc" id="L18">        poLogWrapper = logWrapper;</span>
+<span class="fc" id="L19">    }</span>
+
+    public MCPromoSales MCPromoSales() {
+<span class="pc bpc" id="L22" title="1 of 2 branches missed.">        if (poGRider == null) {</span>
+<span class="pc bpc" id="L23" title="1 of 2 branches missed.">            if (poLogWrapper != null) {</span>
+<span class="nc" id="L24">                poLogWrapper.severe(&quot;PromoControllers.MCPromoSales: Application driver is not set.&quot;);</span>
+            }
+<span class="fc" id="L26">            return null;</span>
+        }
+<span class="nc" id="L28">        MCPromoSales loController = new MCPromoSales();</span>
+<span class="nc" id="L29">        loController.setApplicationDriver(poGRider);</span>
+<span class="nc" id="L30">        loController.setBranchCode(poGRider.getBranchCode());</span>
+<span class="nc" id="L31">        loController.setVerifyEntryNo(false);</span>
+<span class="nc" id="L32">        loController.setWithParent(false);</span>
+<span class="nc" id="L33">        loController.setLogWrapper(poLogWrapper);</span>
+<span class="nc" id="L34">        return loController;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

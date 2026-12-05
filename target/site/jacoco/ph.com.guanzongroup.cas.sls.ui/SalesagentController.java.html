@@ -1,0 +1,570 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SalesagentController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-sls</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.sls.ui</a> &gt; <span class="el_source">SalesagentController.java</span></div><h1>SalesagentController.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.sls.ui;
+
+import org.guanzon.appdriver.agent.screen.ScreenFooter;
+import org.guanzon.appdriver.agent.screen.ScreenAccess;
+import org.guanzon.appdriver.agent.screen.ScreenSignals;
+import org.guanzon.appdriver.agent.screen.ScreenInterface;
+import de.jensd.fx.glyphs.fontawesome.FontAwesomeIconView;
+import java.net.URL;
+import java.sql.SQLException;
+import java.util.ResourceBundle;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javafx.beans.property.ReadOnlyBooleanPropertyBase;
+import javafx.beans.value.ChangeListener;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
+import javafx.scene.control.*;
+
+import static javafx.scene.input.KeyCode.DOWN;
+import static javafx.scene.input.KeyCode.UP;
+import javafx.scene.input.KeyEvent;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.HBox;
+import org.guanzon.appdriver.agent.ShowDialogFX;
+import org.guanzon.appdriver.agent.ShowMessageFX;
+import org.guanzon.appdriver.base.*;
+import org.guanzon.appdriver.constant.EditMode;
+import ph.com.guanzongroup.cas.param.controller.UnitConversion;
+import ph.com.guanzongroup.cas.param.services.ParamControllers;
+import org.json.simple.JSONObject;
+import org.json.simple.parser.ParseException;
+import ph.com.guanzongroup.cas.sls.SalesAgent;
+import ph.com.guanzongroup.cas.sls.ui.SalesScreenControllers;
+import ph.com.guanzongroup.cas.sls.ui.model.ModelListParameter;
+import ph.com.guanzongroup.cas.sls.ui.utility.CustomCommonUtil;
+import ph.com.guanzongroup.cas.sls.ui.utility.JFXUtil;
+
+/**
+ * FXML Controller class
+ *
+ * @author Maynard / Arsiela
+ */
+<span class="nc" id="L47">public class SalesagentController implements Initializable, ScreenInterface {</span>
+
+    /** cas-app's &quot;close this tab&quot; (integsys used unloadForm). */
+    private Runnable poOnClose;
+
+    @Override
+    public void setOnClose(Runnable foOnClose) {
+<span class="nc" id="L54">        poOnClose = foOnClose;</span>
+<span class="nc" id="L55">    }</span>
+
+    /** Closes the screen: cas-app's tab, else the window it is in. */
+    private void closeScreen(javafx.scene.Node foNode) {
+<span class="nc bnc" id="L59" title="All 2 branches missed.">        if (poOnClose != null) {</span>
+<span class="nc" id="L60">            poOnClose.run();</span>
+<span class="nc bnc" id="L61" title="All 2 branches missed.">        } else if (foNode.getScene() != null) {</span>
+<span class="nc" id="L62">            ((javafx.stage.Stage) foNode.getScene().getWindow()).close();</span>
+        }
+<span class="nc" id="L64">    }</span>
+
+<span class="nc" id="L66">    private final String pxeModuleName = &quot;Sales Agent&quot;;</span>
+    private GRiderCAS oApp;
+    private SalesScreenControllers oTrans;
+    private JSONObject poJSON;
+    private int pnEditMode;
+    private int pnListRow;
+
+<span class="nc" id="L73">    private ObservableList&lt;ModelListParameter&gt; ListData = FXCollections.observableArrayList();</span>
+
+    @FXML
+    private AnchorPane ChildAnchorPane, apMaster, apSearchMaster,AnchorInputs;
+    @FXML
+    private HBox hbButtons;
+    @FXML
+    private Button btnBrowse,
+            btnNew,
+            btnSave,
+            btnUpdate,
+            btnConfirm,
+            btnVoid,
+            btnCancel,
+            btnHistory,
+            btnDeactivate,
+            btnClose,
+            btnAddAgent;
+    @FXML
+    private FontAwesomeIconView faActivate;
+    @FXML
+    private Label lblStatus;
+    @FXML
+    private TableColumn tblClientId, tblSalesAgent;
+    @FXML
+    private TextField tfSalesAgent, tfProfession, tfCompany, tfPosition, tfSearchSalesAgent,tfSalesAgentAddress,tfEmail,
+            tfContact,tfSocMed,tfAccounts,tfClientID;
+
+    @Override
+    public void initialize(URL location, ResourceBundle resources) {
+<span class="nc" id="L103">        clearFields();</span>
+<span class="nc" id="L104">        initializeObject();</span>
+<span class="nc" id="L105">        pnEditMode = oTrans.SalesAgent().getEditMode();</span>
+<span class="nc" id="L106">        initButton(pnEditMode);</span>
+<span class="nc" id="L107">        initTextFields();</span>
+<span class="nc" id="L108">        ClickButton();</span>
+
+<span class="nc" id="L110">        ClickButton();</span>
+//        loadTableDetail();
+        //user access: hide the buttons of the actions this user may not use (keys as in SalesScreens)
+<span class="nc" id="L113">        ScreenAccess.of(oApp, this)</span>
+<span class="nc" id="L114">                .action(&quot;NEW&quot;, btnNew)</span>
+<span class="nc" id="L115">                .action(&quot;UPDATE&quot;, btnUpdate)</span>
+<span class="nc" id="L116">                .action(&quot;CONFIRM&quot;, btnConfirm)</span>
+<span class="nc" id="L117">                .action(&quot;VOID&quot;, btnVoid)</span>
+<span class="nc" id="L118">                .action(&quot;DEACTIVATE&quot;, btnDeactivate)</span>
+<span class="nc" id="L119">                .apply();</span>
+<span class="nc" id="L120">    }</span>
+
+    /** cas-app asks before closing the tab or switching while a transaction is new or being edited. */
+    @Override
+    public boolean hasUnsavedChanges() {
+<span class="nc bnc" id="L125" title="All 4 branches missed.">        return pnEditMode == EditMode.ADDNEW || pnEditMode == EditMode.UPDATE;</span>
+    }
+
+    @Override
+    public void setGRider(GRiderCAS foValue) {
+<span class="nc" id="L130">        oApp = foValue;</span>
+<span class="nc" id="L131">        JFXUtil.setApplicationDriver(foValue); //integsys' JFXUtil read GUI.oApp</span>
+<span class="nc" id="L132">    }</span>
+
+    @Override
+    public void setIndustryID(String fsValue) {
+<span class="nc" id="L136">    }</span>
+
+    @Override
+    public void setCompanyID(String fsValue) {
+<span class="nc" id="L140">    }</span>
+
+    @Override
+    public void setCategoryID(String fsValue) {
+<span class="nc" id="L144">    }</span>
+
+    private void initializeObject() {
+<span class="nc" id="L147">        LogWrapper logwrapr = new LogWrapper(&quot;CAS&quot;, System.getProperty(&quot;sys.default.path.temp&quot;) + &quot;cas-error.log&quot;);</span>
+<span class="nc" id="L148">        oTrans = new SalesScreenControllers(oApp, logwrapr);</span>
+<span class="nc" id="L149">        oTrans.SalesAgent().setRecordStatus(&quot;0134&quot;);</span>
+<span class="nc" id="L150">    }</span>
+    private void handleButtonAction(ActionEvent event) {
+<span class="nc" id="L152">        Object source = event.getSource();</span>
+
+<span class="nc bnc" id="L154" title="All 2 branches missed.">        if (source instanceof Button) {</span>
+            try {
+<span class="nc" id="L156">                Button clickedButton = (Button) source;</span>
+<span class="nc bnc" id="L157" title="All 12 branches missed.">                switch (clickedButton.getId()) {</span>
+                    case &quot;btnClose&quot;:
+<span class="nc bnc" id="L159" title="All 2 branches missed.">                        if (ShowMessageFX.OkayCancel(null, &quot;Close Tab&quot;, &quot;Are you sure you want to close this Tab?&quot;) == true) {</span>
+<span class="nc" id="L160">                            closeScreen(ChildAnchorPane);</span>
+                        } else {
+<span class="nc" id="L162">                            return;</span>
+                        }
+                        break;
+                    case &quot;btnNew&quot;:
+
+<span class="nc" id="L167">                        clearFields();</span>
+<span class="nc" id="L168">                        tfSalesAgent.requestFocus();</span>
+                        JSONObject poJSON;
+                        try {
+<span class="nc" id="L171">                            poJSON = oTrans.SalesAgent().newRecord();</span>
+
+<span class="nc" id="L173">                            pnEditMode = EditMode.READY;</span>
+<span class="nc bnc" id="L174" title="All 2 branches missed.">                            if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L175">                                pnEditMode = EditMode.ADDNEW;</span>
+<span class="nc" id="L176">                                initButton(pnEditMode);</span>
+<span class="nc" id="L177">                                initTabAnchor();</span>
+<span class="nc" id="L178">                                loadRecord();</span>
+                            } else {
+<span class="nc" id="L180">                                ShowMessageFX.Information((String) poJSON.get(&quot;message&quot;), &quot;Computerized Acounting System&quot;, pxeModuleName);</span>
+<span class="nc" id="L181">                                initTabAnchor();</span>
+                            }
+<span class="nc" id="L183">                        } catch (SQLException | GuanzonException ex) {</span>
+<span class="nc" id="L184">                            Logger.getLogger(SalesagentController.class.getName()).log(Level.SEVERE, null, ex);</span>
+<span class="nc" id="L185">                        }</span>
+
+<span class="nc" id="L187">                        break;</span>
+
+                    case &quot;btnBrowse&quot;:
+<span class="nc bnc" id="L190" title="All 2 branches missed.">                        String lsValue = (tfSearchSalesAgent.getText() == null) ? &quot;&quot; : tfSearchSalesAgent.getText();</span>
+
+                        try {
+<span class="nc" id="L193">                            poJSON = oTrans.SalesAgent().searchRecord(lsValue, false);</span>
+
+<span class="nc bnc" id="L195" title="All 2 branches missed.">                            if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L196">                                ShowMessageFX.Information((String) poJSON.get(&quot;message&quot;), &quot;Computerized Acounting System&quot;, pxeModuleName);</span>
+<span class="nc" id="L197">                                tfSearchSalesAgent.clear();</span>
+<span class="nc" id="L198">                                break;</span>
+                            }
+<span class="nc" id="L200">                            clearFields();</span>
+<span class="nc" id="L201">                            pnEditMode = EditMode.READY;</span>
+<span class="nc" id="L202">                            loadRecord();</span>
+<span class="nc" id="L203">                            initTabAnchor();</span>
+<span class="nc" id="L204">                            initButton(pnEditMode);</span>
+<span class="nc" id="L205">                        } catch (SQLException | GuanzonException ex) {</span>
+<span class="nc" id="L206">                            Logger.getLogger(SalesagentController.class.getName()).log(Level.SEVERE, null, ex);</span>
+<span class="nc" id="L207">                        }</span>
+
+<span class="nc" id="L209">                        break;</span>
+                    case &quot;btnUpdate&quot;:
+
+<span class="nc" id="L212">                        poJSON = oTrans.SalesAgent().updateRecord();</span>
+<span class="nc bnc" id="L213" title="All 2 branches missed.">                        if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L214">                            ShowMessageFX.Warning((String) poJSON.get(&quot;message&quot;), pxeModuleName, null);</span>
+<span class="nc" id="L215">                            return;</span>
+                        }
+<span class="nc" id="L217">                        pnEditMode = oTrans.SalesAgent().getEditMode();</span>
+<span class="nc" id="L218">                        initButton(pnEditMode);</span>
+<span class="nc" id="L219">                        initTabAnchor();</span>
+<span class="nc" id="L220">                        break;</span>
+                    case &quot;btnSave&quot;:
+<span class="nc" id="L222">                        String clientID = oTrans.SalesAgent().getModel().getClientId();</span>
+<span class="nc" id="L223">                        oTrans.SalesAgent().getModel().setModifyingId(oApp.getUserID());</span>
+<span class="nc" id="L224">                        oTrans.SalesAgent().getModel().setModifiedDate(oApp.getServerDate());</span>
+<span class="nc" id="L225">                        JSONObject saveResult = ScreenSignals.changed(oTrans.SalesAgent().saveRecord());</span>
+<span class="nc bnc" id="L226" title="All 2 branches missed.">                        if (&quot;success&quot;.equals((String) saveResult.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L227">                            ShowMessageFX.Information((String) saveResult.get(&quot;message&quot;), &quot;Computerized Acounting System&quot;, pxeModuleName);</span>
+<span class="nc bnc" id="L228" title="All 2 branches missed.">                            if(ShowMessageFX.YesNo(&quot;Do you want to activate this record?&quot;,pxeModuleName, null) == true){</span>
+<span class="nc" id="L229">                                oTrans.SalesAgent().openRecord(clientID);</span>
+<span class="nc" id="L230">                                poJSON = ScreenSignals.changed(oTrans.SalesAgent().ActivateRecord(&quot;&quot;));</span>
+<span class="nc bnc" id="L231" title="All 2 branches missed.">                                if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L232">                                    ShowMessageFX.Warning((String) poJSON.get(&quot;message&quot;), &quot;Computerized Acounting System&quot;, pxeModuleName);</span>
+<span class="nc" id="L233">                                    return;</span>
+                                }
+<span class="nc" id="L235">                                ShowMessageFX.Information((String) poJSON.get(&quot;message&quot;), &quot;Computerized Acounting System&quot;, pxeModuleName);</span>
+                            }
+<span class="nc" id="L237">                            pnEditMode = EditMode.UNKNOWN;</span>
+<span class="nc" id="L238">                            initButton(pnEditMode);</span>
+<span class="nc" id="L239">                            clearFields();</span>
+                        } else {
+<span class="nc" id="L241">                            ShowMessageFX.Warning((String) saveResult.get(&quot;message&quot;), &quot;Computerized Acounting System&quot;, pxeModuleName);</span>
+                        }
+
+<span class="nc" id="L244">                        break;</span>
+                    case &quot;btnCancel&quot;:
+<span class="nc bnc" id="L246" title="All 2 branches missed.">                        if (ShowMessageFX.YesNo(&quot;Do you really want to cancel this record? \nAny data collected will not be kept.&quot;, &quot;Computerized Acounting System&quot;, pxeModuleName)) {</span>
+<span class="nc" id="L247">                            clearFields();</span>
+<span class="nc" id="L248">                            initializeObject();</span>
+<span class="nc" id="L249">                            pnEditMode = EditMode.UNKNOWN;</span>
+<span class="nc" id="L250">                            initButton(pnEditMode);</span>
+<span class="nc" id="L251">                            initTabAnchor();</span>
+                        }
+                        break;
+                    case &quot;btnDeactivate&quot; :
+<span class="nc bnc" id="L255" title="All 2 branches missed.">                        if(!ShowMessageFX.YesNo(&quot;Are you sure you want to deactivate this record?&quot;,pxeModuleName,null)){</span>
+<span class="nc" id="L256">                            return;</span>
+                        }
+<span class="nc" id="L258">                        poJSON = oTrans.SalesAgent().DeActivateRecord(&quot;&quot;);</span>
+<span class="nc bnc" id="L259" title="All 2 branches missed.">                        if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L260">                            ShowMessageFX.Warning((String) poJSON.get(&quot;message&quot;), &quot;Computerized Acounting System&quot;, pxeModuleName);</span>
+<span class="nc" id="L261">                            return;</span>
+                        }
+<span class="nc" id="L263">                        ShowMessageFX.Information((String) poJSON.get(&quot;message&quot;), &quot;Computerized Acounting System&quot;, pxeModuleName);</span>
+<span class="nc" id="L264">                        pnEditMode = EditMode.UNKNOWN;</span>
+<span class="nc" id="L265">                        initButton(pnEditMode);</span>
+<span class="nc" id="L266">                        clearFields();</span>
+<span class="nc" id="L267">                        break;</span>
+                    case &quot;btnVoid&quot; :
+<span class="nc bnc" id="L269" title="All 2 branches missed.">                        if(!ShowMessageFX.YesNo(&quot;Are you sure you want to Disapprove this record?&quot;,pxeModuleName,null)){</span>
+<span class="nc" id="L270">                            return;</span>
+                        }
+<span class="nc" id="L272">                        poJSON = oTrans.SalesAgent().DisapproveRecord(&quot;&quot;);</span>
+<span class="nc bnc" id="L273" title="All 2 branches missed.">                        if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L274">                            ShowMessageFX.Warning((String) poJSON.get(&quot;message&quot;), &quot;Computerized Acounting System&quot;, pxeModuleName);</span>
+<span class="nc" id="L275">                            return;</span>
+                        }
+<span class="nc" id="L277">                        ShowMessageFX.Information((String) poJSON.get(&quot;message&quot;), &quot;Computerized Acounting System&quot;, pxeModuleName);</span>
+<span class="nc" id="L278">                        pnEditMode = EditMode.UNKNOWN;</span>
+<span class="nc" id="L279">                        initButton(pnEditMode);</span>
+<span class="nc" id="L280">                        clearFields();</span>
+<span class="nc" id="L281">                        break;</span>
+                    case &quot;btnConfirm&quot; :
+<span class="nc bnc" id="L283" title="All 2 branches missed.">                        if(!ShowMessageFX.YesNo(&quot;Are you sure you want to activate this record?&quot;,pxeModuleName,null)){</span>
+<span class="nc" id="L284">                            return;</span>
+                        }
+<span class="nc" id="L286">                        poJSON = ScreenSignals.changed(oTrans.SalesAgent().ActivateRecord(&quot;&quot;));</span>
+<span class="nc bnc" id="L287" title="All 2 branches missed.">                        if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L288">                            ShowMessageFX.Warning((String) poJSON.get(&quot;message&quot;), &quot;Computerized Acounting System&quot;, pxeModuleName);</span>
+<span class="nc" id="L289">                            return;</span>
+                        }
+<span class="nc" id="L291">                        ShowMessageFX.Information((String) poJSON.get(&quot;message&quot;), &quot;Computerized Acounting System&quot;, pxeModuleName);</span>
+<span class="nc" id="L292">                        pnEditMode = EditMode.UNKNOWN;</span>
+<span class="nc" id="L293">                        initButton(pnEditMode);</span>
+<span class="nc" id="L294">                        clearFields();</span>
+<span class="nc" id="L295">                        break;</span>
+                    case &quot;btnHistory&quot; :
+<span class="nc bnc" id="L297" title="All 2 branches missed.">                        if (oTrans.SalesAgent().getModel().getClientId() == null) {</span>
+<span class="nc" id="L298">                            ShowMessageFX.Error(&quot;Unable to proceed. No record is currently loaded.&quot;, pxeModuleName, null);</span>
+<span class="nc" id="L299">                            return;</span>
+                        }
+<span class="nc" id="L301">                        oTrans.SalesAgent().ShowStatusHistory();</span>
+<span class="nc" id="L302">                        break;</span>
+
+                    case &quot;btnAddAgent&quot; :
+<span class="nc" id="L305">                        oTrans.SalesAgent().addAgent();</span>
+<span class="nc" id="L306">                        loadRecord();</span>
+                        break;
+                }
+<span class="nc" id="L309">            } catch (SQLException | GuanzonException | CloneNotSupportedException ex) {</span>
+<span class="nc" id="L310">                Logger.getLogger(SalesagentController.class.getName()).log(Level.SEVERE, null, ex);</span>
+<span class="nc" id="L311">                ShowMessageFX.Error(ex.getMessage(), pxeModuleName, null);</span>
+                try {
+<span class="nc bnc" id="L313" title="All 2 branches missed.">                    if (oApp != null) {</span>
+<span class="nc" id="L314">                        oApp.rollbackTrans(); // 🔥 force rollback</span>
+                    }
+<span class="nc" id="L316">                } catch (SQLException ex1) {</span>
+<span class="nc" id="L317">                    Logger.getLogger(SalesagentController.class.getName()).log(Level.SEVERE, null, ex1);</span>
+<span class="nc" id="L318">                }</span>
+<span class="nc" id="L319">            } catch (Exception e) {</span>
+<span class="nc" id="L320">                throw new RuntimeException(e);</span>
+<span class="nc" id="L321">            }</span>
+        }
+<span class="nc" id="L323">    }</span>
+    private void initTabAnchor() {
+<span class="nc bnc" id="L325" title="All 2 branches missed.">        if (AnchorInputs == null) {</span>
+<span class="nc" id="L326">            return;</span>
+        }
+
+<span class="nc bnc" id="L329" title="All 4 branches missed.">        boolean isEditable = (pnEditMode == EditMode.ADDNEW || pnEditMode == EditMode.UPDATE);</span>
+<span class="nc bnc" id="L330" title="All 2 branches missed.">        AnchorInputs.setDisable(!isEditable);</span>
+<span class="nc" id="L331">    }</span>
+    private void ClickButton() {
+<span class="nc" id="L333">        btnBrowse.setOnAction(this::handleButtonAction);</span>
+<span class="nc" id="L334">        btnNew.setOnAction(this::handleButtonAction);</span>
+<span class="nc" id="L335">        btnSave.setOnAction(this::handleButtonAction);</span>
+<span class="nc" id="L336">        btnUpdate.setOnAction(this::handleButtonAction);</span>
+<span class="nc" id="L337">        btnCancel.setOnAction(this::handleButtonAction);</span>
+<span class="nc" id="L338">        btnDeactivate.setOnAction(this::handleButtonAction);</span>
+<span class="nc" id="L339">        btnClose.setOnAction(this::handleButtonAction);</span>
+<span class="nc" id="L340">        btnHistory.setOnAction(this::handleButtonAction);</span>
+<span class="nc" id="L341">        btnConfirm.setOnAction(this::handleButtonAction);</span>
+<span class="nc" id="L342">        btnAddAgent.setOnAction(this::handleButtonAction);</span>
+<span class="nc" id="L343">        btnVoid.setOnAction(this::handleButtonAction);</span>
+<span class="nc" id="L344">    }</span>
+
+    private void initButton(int fnValue) {
+
+<span class="nc" id="L348">        CustomCommonUtil.setVisible(false, btnBrowse,</span>
+                btnNew, btnSave,btnUpdate,btnConfirm,btnVoid,btnCancel,btnDeactivate,btnHistory,btnClose);
+<span class="nc" id="L350">        CustomCommonUtil.setManaged(false, btnBrowse,</span>
+                btnNew, btnSave,btnUpdate,btnConfirm,btnVoid,btnCancel,btnDeactivate,btnHistory,btnClose);
+<span class="nc" id="L352">        apMaster.setDisable(true);</span>
+<span class="nc bnc" id="L353" title="All 4 branches missed.">        switch (fnValue){</span>
+            case EditMode.ADDNEW :
+            case EditMode.UPDATE :
+<span class="nc" id="L356">                CustomCommonUtil.setVisible(true,</span>
+                        btnSave,btnCancel,btnClose);
+<span class="nc" id="L358">                CustomCommonUtil.setManaged(true,</span>
+                        btnSave,btnCancel,btnClose);
+<span class="nc" id="L360">                apMaster.setDisable(false);</span>
+<span class="nc" id="L361">                break;</span>
+            case EditMode.READY:
+<span class="nc bnc" id="L363" title="All 5 branches missed.">                switch (oTrans.SalesAgent().getModel().getRecordStatus()) {</span>
+                    case SalesAgent.SalesAgentConstants.OPEN:
+<span class="nc" id="L365">                        CustomCommonUtil.setVisible(true,</span>
+                                btnBrowse, btnNew, btnUpdate, btnConfirm, btnVoid,btnHistory,btnClose);
+<span class="nc" id="L367">                        CustomCommonUtil.setManaged(true,</span>
+                                btnBrowse, btnNew, btnUpdate, btnConfirm, btnVoid,btnHistory,btnClose);
+<span class="nc" id="L369">                        break;</span>
+                    case SalesAgent.SalesAgentConstants.ACTIVE:
+<span class="nc" id="L371">                        CustomCommonUtil.setVisible(true,</span>
+                                btnBrowse, btnNew, btnDeactivate,btnHistory,btnClose);
+<span class="nc" id="L373">                        CustomCommonUtil.setManaged(true,</span>
+                                btnBrowse, btnNew, btnDeactivate,btnHistory,btnClose);
+<span class="nc" id="L375">                        break;</span>
+                    case SalesAgent.SalesAgentConstants.INACTIVE:
+<span class="nc" id="L377">                        CustomCommonUtil.setVisible(true,</span>
+                                btnBrowse, btnNew,btnConfirm,btnHistory,btnClose);
+<span class="nc" id="L379">                        CustomCommonUtil.setManaged(true,</span>
+                                btnBrowse, btnNew,btnConfirm,btnHistory,btnClose);
+<span class="nc" id="L381">                        break;</span>
+                    case SalesAgent.SalesAgentConstants.DISAPPROVE:
+<span class="nc" id="L383">                        CustomCommonUtil.setVisible(true,</span>
+                                btnBrowse, btnNew,btnHistory,btnClose);
+<span class="nc" id="L385">                        CustomCommonUtil.setManaged(true,</span>
+                                btnBrowse, btnNew,btnHistory,btnClose);
+                        break;
+                }
+<span class="nc" id="L389">                break;</span>
+            case EditMode.UNKNOWN:
+<span class="nc" id="L391">                CustomCommonUtil.setVisible(true,</span>
+                        btnBrowse,
+                        btnNew,
+                        btnClose);
+<span class="nc" id="L395">                CustomCommonUtil.setManaged(true,</span>
+                        btnBrowse,
+                        btnNew,
+                        btnClose);
+        }
+<span class="nc" id="L400">    }</span>
+
+    private void initTextFields() {
+        /*textFields FOCUSED PROPERTY*/
+<span class="nc" id="L404">        JFXUtil.setFocusListener(txtField_Focus, tfSalesAgent, tfProfession, tfCompany, tfPosition);</span>
+        /*textFields KeyPressed PROPERTY*/
+<span class="nc" id="L406">        JFXUtil.setKeyPressedListener(this::txtField_KeyPressed, apMaster, apSearchMaster);</span>
+//        JFXUtil.disableArrowNavigation(tblList);
+<span class="nc" id="L408">    }</span>
+
+    private void txtField_KeyPressed(KeyEvent event) {
+        try {
+<span class="nc" id="L412">            TextField textField = (TextField) event.getSource();</span>
+<span class="nc" id="L413">            String lsTextField = textField.getId();</span>
+<span class="nc" id="L414">            String lsValue = textField.getText();</span>
+<span class="nc bnc" id="L415" title="All 2 branches missed.">            switch (event.getCode()) {</span>
+                case F3:
+<span class="nc bnc" id="L417" title="All 3 branches missed.">                    switch (lsTextField) {</span>
+                        case &quot;tfSearchSalesAgent&quot;:
+                            /*Browse Primary*/
+<span class="nc" id="L420">                            poJSON = oTrans.SalesAgent().searchRecord(lsValue, false);</span>
+<span class="nc bnc" id="L421" title="All 2 branches missed.">                            if (&quot;error&quot;.equalsIgnoreCase(poJSON.get(&quot;result&quot;).toString())) {</span>
+<span class="nc" id="L422">                                ShowMessageFX.Warning((String) poJSON.get(&quot;message&quot;), pxeModuleName, null);</span>
+<span class="nc" id="L423">                                tfSearchSalesAgent.requestFocus();</span>
+                            } else {
+<span class="nc" id="L425">                                loadRecord();</span>
+                            }
+<span class="nc" id="L427">                            break;</span>
+                        case &quot;tfSalesAgent&quot;:
+                            /*search employee*/
+<span class="nc" id="L430">                            poJSON = oTrans.SalesAgent().SearchClient(lsValue, false);</span>
+<span class="nc bnc" id="L431" title="All 2 branches missed.">                            if (&quot;error&quot;.equalsIgnoreCase(poJSON.get(&quot;result&quot;).toString())) {</span>
+<span class="nc" id="L432">                                ShowMessageFX.Warning((String) poJSON.get(&quot;message&quot;), pxeModuleName, null);</span>
+<span class="nc" id="L433">                                tfSalesAgent.requestFocus();</span>
+                            } else {
+<span class="nc" id="L435">                                loadRecord();</span>
+                            }
+                            break;
+                    }
+            }
+<span class="nc bnc" id="L440" title="All 4 branches missed.">            switch (event.getCode()) {</span>
+                case ENTER:
+<span class="nc" id="L442">                    CommonUtils.SetNextFocus(textField);</span>
+                case DOWN:
+<span class="nc" id="L444">                    CommonUtils.SetNextFocus(textField);</span>
+<span class="nc" id="L445">                    break;</span>
+                case UP:
+<span class="nc" id="L447">                    CommonUtils.SetPreviousFocus(textField);</span>
+            }
+<span class="nc" id="L449">        } catch (SQLException | GuanzonException ex) {</span>
+<span class="nc" id="L450">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
+<span class="nc" id="L451">        }</span>
+<span class="nc" id="L452">    }</span>
+
+<span class="nc" id="L454">    final ChangeListener&lt;? super Boolean&gt; txtField_Focus = (o, ov, nv) -&gt; {</span>
+<span class="nc" id="L455">        TextField txtField = (TextField) ((ReadOnlyBooleanPropertyBase) o).getBean();</span>
+<span class="nc" id="L456">        String lsTextField = txtField.getId();</span>
+<span class="nc" id="L457">        String lsValue = txtField.getText();</span>
+
+<span class="nc bnc" id="L459" title="All 2 branches missed.">        if (lsValue == null) {</span>
+<span class="nc" id="L460">            return;</span>
+        }
+
+<span class="nc bnc" id="L463" title="All 2 branches missed.">        if (!nv) {</span>
+            /*Lost Focus*/
+<span class="nc bnc" id="L465" title="All 5 branches missed.">            switch (lsTextField) {</span>
+                case &quot;tfSalesAgent&quot;:
+<span class="nc bnc" id="L467" title="All 2 branches missed.">                    if (lsValue.isEmpty()) {</span>
+<span class="nc" id="L468">                        poJSON = oTrans.SalesAgent().getModel().setClientId(&quot;&quot;);</span>
+<span class="nc bnc" id="L469" title="All 2 branches missed.">                        if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L470">                            ShowMessageFX.Warning((String) poJSON.get(&quot;message&quot;), pxeModuleName, null);</span>
+<span class="nc" id="L471">                            return;</span>
+                        }
+                    }
+                    break;
+                case &quot;tfProfession&quot;:
+<span class="nc" id="L476">                    poJSON = oTrans.SalesAgent().getModel().setProfession(lsValue);</span>
+<span class="nc bnc" id="L477" title="All 2 branches missed.">                    if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L478">                        ShowMessageFX.Warning((String) poJSON.get(&quot;message&quot;), pxeModuleName, null);</span>
+<span class="nc" id="L479">                        return;</span>
+                    }
+                    break;
+                case &quot;tfCompany&quot;:
+<span class="nc" id="L483">                    poJSON = oTrans.SalesAgent().getModel().setCompany(lsValue);</span>
+<span class="nc bnc" id="L484" title="All 2 branches missed.">                    if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L485">                        ShowMessageFX.Warning((String) poJSON.get(&quot;message&quot;), pxeModuleName, null);</span>
+<span class="nc" id="L486">                        return;</span>
+                    }
+                    break;
+                case &quot;tfPosition&quot;:
+<span class="nc" id="L490">                    poJSON = oTrans.SalesAgent().getModel().setPosition(lsValue);</span>
+<span class="nc bnc" id="L491" title="All 2 branches missed.">                    if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L492">                        ShowMessageFX.Warning((String) poJSON.get(&quot;message&quot;), pxeModuleName, null);</span>
+<span class="nc" id="L493">                        return;</span>
+                    }
+<span class="nc" id="L495">                    break;</span>
+            }
+        } else {
+<span class="nc" id="L498">            txtField.selectAll();</span>
+        }
+<span class="nc" id="L500">    };</span>
+
+    private void loadRecord() {
+        try {
+<span class="nc bnc" id="L504" title="All 2 branches missed.">            boolean lbDisable = pnEditMode == EditMode.ADDNEW;</span>
+<span class="nc bnc" id="L505" title="All 2 branches missed.">            JFXUtil.setDisabled(!lbDisable, tfSalesAgent);</span>
+
+<span class="nc bnc" id="L507" title="All 5 branches missed.">            switch (oTrans.SalesAgent().getModel().getRecordStatus()) {</span>
+                case &quot;1&quot;:
+
+<span class="nc" id="L510">                    lblStatus.setText(&quot;ACTIVE&quot;);</span>
+<span class="nc" id="L511">                    break;</span>
+                case &quot;0&quot;:
+
+<span class="nc" id="L514">                    lblStatus.setText(&quot;OPEN&quot;);</span>
+<span class="nc" id="L515">                    break;</span>
+                case &quot;3&quot;:
+<span class="nc" id="L517">                    lblStatus.setText(&quot;INACTIVE&quot;);</span>
+<span class="nc" id="L518">                    break;</span>
+                case &quot;4&quot;:
+<span class="nc" id="L520">                    lblStatus.setText(&quot;DISAPPROVE&quot;);</span>
+                    break;
+            }
+<span class="nc" id="L523">            tfClientID.setText(oTrans.SalesAgent().getModel().Client().getClientId());</span>
+<span class="nc" id="L524">            tfSalesAgent.setText(oTrans.SalesAgent().getModel().Client().getCompanyName());</span>
+<span class="nc" id="L525">            poJSON = oTrans.SalesAgent().getClientSummary(oTrans.SalesAgent().getModel().Client().getClientId());</span>
+<span class="nc bnc" id="L526" title="All 2 branches missed.">            if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+//                ShowMessageFX.Information((String) poJSON.get(&quot;message&quot;), &quot;Computerized Acounting System&quot;, pxeModuleName);
+<span class="nc" id="L528">                return;</span>
+            }
+
+<span class="nc" id="L531">            tfSalesAgentAddress.setText(poJSON.get(&quot;address&quot;).toString());</span>
+<span class="nc" id="L532">            tfEmail.setText(poJSON.get(&quot;email&quot;).toString());</span>
+<span class="nc" id="L533">            tfContact.setText(poJSON.get(&quot;mobile&quot;).toString());</span>
+
+<span class="nc bnc" id="L535" title="All 5 branches missed.">            switch (poJSON.get(&quot;soctype&quot;).toString()) {</span>
+                case &quot;0&quot;:
+<span class="nc" id="L537">                    tfSocMed.setText(&quot;Facebook&quot;);</span>
+<span class="nc" id="L538">                    break;</span>
+                case &quot;1&quot;:
+<span class="nc" id="L540">                    tfSocMed.setText(&quot;Instagram&quot;);</span>
+<span class="nc" id="L541">                    break;</span>
+                case &quot;2&quot;:
+<span class="nc" id="L543">                    tfSocMed.setText(&quot;X&quot;);</span>
+<span class="nc" id="L544">                    break;</span>
+                case &quot;3&quot;:
+<span class="nc" id="L546">                    tfSocMed.setText(&quot;Others&quot;);</span>
+<span class="nc" id="L547">                    break;</span>
+                default:
+<span class="nc" id="L549">                    tfSocMed.clear();</span>
+                    break;
+            }
+<span class="nc" id="L552">            tfAccounts.setText(poJSON.get(&quot;acct&quot;).toString());</span>
+<span class="nc" id="L553">            tfProfession.setText(oTrans.SalesAgent().getModel().getProfession());</span>
+<span class="nc" id="L554">            tfCompany.setText(oTrans.SalesAgent().getModel().getCompany());</span>
+<span class="nc" id="L555">            tfPosition.setText(oTrans.SalesAgent().getModel().getPosition());</span>
+<span class="nc" id="L556">        } catch (SQLException | GuanzonException ex) {</span>
+<span class="nc" id="L557">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
+<span class="nc" id="L558">        }</span>
+
+<span class="nc" id="L560">    }</span>
+
+    private void clearFields() {
+<span class="nc" id="L563">        lblStatus.setText(&quot;UNKNOWN&quot;);</span>
+<span class="nc" id="L564">        JFXUtil.clearTextFields(apMaster);</span>
+<span class="nc" id="L565">    }</span>
+
+
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

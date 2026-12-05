@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>APStatusController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-sls</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.sls.ui.child</a> &gt; <span class="el_source">APStatusController.java</span></div><h1>APStatusController.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.sls.ui.child;
+
+import org.guanzon.appdriver.agent.screen.ScreenInterface;
+import de.jensd.fx.glyphs.fontawesome.FontAwesomeIconView;
+import java.net.URL;
+import java.util.ResourceBundle;
+import java.util.function.Consumer;
+import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.layout.AnchorPane;
+
+<span class="nc" id="L14">public class APStatusController implements Initializable {</span>
+
+    @FXML
+    private AnchorPane apMainAnchor;
+    @FXML
+    private Label lblDisplay;
+    @FXML
+    private Button btnAction;
+    @FXML
+    private FontAwesomeIconView iconAction;
+
+<span class="nc" id="L25">    private boolean pbIsAddNew = true;   // true = trash/delete behavior</span>
+<span class="nc" id="L26">    private boolean pbIsActive = true;   // meaningful only when pbIsAddNew == false</span>
+<span class="nc" id="L27">    private boolean pbSelected = false;</span>
+
+    private Runnable poOnRemove;
+    private Consumer&lt;Boolean&gt; poOnToggleActive;
+    private Runnable poOnSelect;
+
+    @Override
+    public void initialize(URL url, ResourceBundle rb) {
+        // Same base look as APList chips
+<span class="nc bnc" id="L36" title="All 2 branches missed.">        if (!apMainAnchor.getStyleClass().contains(&quot;chip-container&quot;)) {</span>
+<span class="nc" id="L37">            apMainAnchor.getStyleClass().add(&quot;chip-container&quot;);</span>
+        }
+
+<span class="nc" id="L40">        btnAction.setOnAction(e -&gt; {</span>
+<span class="nc" id="L41">            e.consume();</span>
+<span class="nc" id="L42">            handleAction();</span>
+<span class="nc" id="L43">        });</span>
+
+<span class="nc" id="L45">        apMainAnchor.setOnMouseClicked(e -&gt; {</span>
+<span class="nc bnc" id="L46" title="All 2 branches missed.">            setSelected(!pbSelected);</span>
+<span class="nc bnc" id="L47" title="All 2 branches missed.">            if (poOnSelect != null) {</span>
+<span class="nc" id="L48">                poOnSelect.run();</span>
+            }
+<span class="nc" id="L50">        });</span>
+<span class="nc" id="L51">    }</span>
+
+    public void setDisplayText(String text) {
+<span class="nc" id="L54">        lblDisplay.setText(text);</span>
+<span class="nc" id="L55">    }</span>
+
+    public void setMode(boolean isAddNew) {
+<span class="nc" id="L58">        this.pbIsAddNew = isAddNew;</span>
+<span class="nc" id="L59">        refreshIcon();</span>
+<span class="nc" id="L60">        refreshHighlight();</span>
+<span class="nc" id="L61">    }</span>
+
+    public void setActive(boolean isActive) {
+<span class="nc" id="L64">        this.pbIsActive = isActive;</span>
+<span class="nc" id="L65">        refreshIcon();</span>
+<span class="nc" id="L66">        refreshHighlight();</span>
+<span class="nc" id="L67">    }</span>
+
+    private void refreshIcon() {
+<span class="nc bnc" id="L70" title="All 2 branches missed.">        if (pbIsAddNew) {</span>
+<span class="nc" id="L71">            iconAction.setGlyphName(&quot;TRASH&quot;);</span>
+        } else {
+<span class="nc bnc" id="L73" title="All 2 branches missed.">            iconAction.setGlyphName(pbIsActive ? &quot;CHECK&quot; : &quot;CLOSE&quot;);</span>
+        }
+<span class="nc" id="L75">    }</span>
+
+    private void refreshHighlight() {
+<span class="nc" id="L78">        apMainAnchor.setStyle(&quot;&quot;); // never use inline styles</span>
+<span class="nc bnc" id="L79" title="All 4 branches missed.">        if (!pbIsAddNew &amp;&amp; !pbIsActive) {</span>
+<span class="nc bnc" id="L80" title="All 2 branches missed.">            if (!apMainAnchor.getStyleClass().contains(&quot;chip-inactive&quot;)) {</span>
+<span class="nc" id="L81">                apMainAnchor.getStyleClass().add(&quot;chip-inactive&quot;);</span>
+            }
+        } else {
+<span class="nc" id="L84">            apMainAnchor.getStyleClass().remove(&quot;chip-inactive&quot;);</span>
+        }
+<span class="nc" id="L86">    }</span>
+
+    private void handleAction() {
+<span class="nc bnc" id="L89" title="All 2 branches missed.">        if (pbIsAddNew) {</span>
+<span class="nc bnc" id="L90" title="All 2 branches missed.">            if (poOnRemove != null) {</span>
+<span class="nc" id="L91">                poOnRemove.run();</span>
+            }
+        } else {
+<span class="nc bnc" id="L94" title="All 2 branches missed.">            boolean lbNewState = !pbIsActive;</span>
+<span class="nc" id="L95">            setActive(lbNewState);</span>
+<span class="nc bnc" id="L96" title="All 2 branches missed.">            if (poOnToggleActive != null) {</span>
+<span class="nc" id="L97">                poOnToggleActive.accept(lbNewState);</span>
+            }
+        }
+<span class="nc" id="L100">    }</span>
+
+    public void setOnRemove(Runnable action) {
+<span class="nc" id="L103">        this.poOnRemove = action;</span>
+<span class="nc" id="L104">    }</span>
+
+    public void setOnToggleActive(Consumer&lt;Boolean&gt; action) {
+<span class="nc" id="L107">        this.poOnToggleActive = action;</span>
+<span class="nc" id="L108">    }</span>
+
+    public void setOnSelect(Runnable action) {
+<span class="nc" id="L111">        this.poOnSelect = action;</span>
+<span class="nc" id="L112">    }</span>
+
+    public void setSelected(boolean selected) {
+<span class="nc" id="L115">        this.pbSelected = selected;</span>
+<span class="nc bnc" id="L116" title="All 2 branches missed.">        if (selected) {</span>
+<span class="nc bnc" id="L117" title="All 2 branches missed.">            if (!apMainAnchor.getStyleClass().contains(&quot;chip-selected&quot;)) {</span>
+<span class="nc" id="L118">                apMainAnchor.getStyleClass().add(&quot;chip-selected&quot;);</span>
+            }
+        } else {
+<span class="nc" id="L121">            apMainAnchor.getStyleClass().remove(&quot;chip-selected&quot;);</span>
+        }
+<span class="nc" id="L123">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

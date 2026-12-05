@@ -1,0 +1,1691 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SalesReservation.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-sls</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.sls</a> &gt; <span class="el_source">SalesReservation.java</span></div><h1>SalesReservation.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.sls;
+
+import org.guanzon.appdriver.agent.ShowDialogFX;
+import org.guanzon.appdriver.agent.ShowMessageFX;
+import org.guanzon.appdriver.agent.services.Model;
+import org.guanzon.appdriver.agent.services.Transaction;
+import org.guanzon.appdriver.base.GuanzonException;
+import org.guanzon.appdriver.base.MiscUtil;
+import org.guanzon.appdriver.base.SQLUtil;
+import org.guanzon.appdriver.constant.EditMode;
+import org.guanzon.appdriver.constant.RecordStatus;
+import org.guanzon.appdriver.constant.UserRight;
+import org.guanzon.appdriver.iface.GValidator;
+import ph.com.guanzongroup.cas.clt.controller.Client_Master;
+import ph.com.guanzongroup.cas.clt.services.ClientControllers;
+import ph.com.guanzongroup.cas.invx.Inventory;
+import ph.com.guanzongroup.cas.invx.services.InvControllers;
+import ph.com.guanzongroup.cas.param.controller.Branch;
+import ph.com.guanzongroup.cas.param.controller.Brand;
+import ph.com.guanzongroup.cas.param.services.ParamControllers;
+import org.json.simple.JSONArray;
+import org.json.simple.JSONObject;
+import org.json.simple.parser.ParseException;
+import ph.com.guanzongroup.cas.sls.constant.Sales_Reservation_Static;
+import ph.com.guanzongroup.cas.sls.model.Model_Sales_Inquiry_Detail;
+import ph.com.guanzongroup.cas.sls.model.Model_Sales_Inquiry_Master;
+import ph.com.guanzongroup.cas.sls.model.Model_Sales_Reservation_Detail;
+import ph.com.guanzongroup.cas.sls.model.Model_Sales_Reservation_Master;
+import ph.com.guanzongroup.cas.sls.services.SalesControllers;
+import ph.com.guanzongroup.cas.sls.services.SalesModels;
+import ph.com.guanzongroup.cas.sls.validator.Sales_Reservation_Validator_Factory;
+
+import javax.sql.rowset.CachedRowSet;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Objects;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+import org.guanzon.appdriver.base.CommonUtils;
+import org.guanzon.appdriver.constant.ClientType;
+import ph.com.guanzongroup.cas.clt.ui.ClientGUI;
+
+<span class="nc" id="L50">public class SalesReservation extends Transaction {</span>
+
+    List&lt;Model_Sales_Reservation_Master&gt; poSalesReservationMaster;
+
+    List&lt;Model&gt; paDetailRemoved;
+    SalesInquiry salesInquiry;
+    Model_Sales_Inquiry_Master modelSalesInquiryMaster;
+
+    public JSONObject InitTransaction() throws SQLException, GuanzonException {
+<span class="nc" id="L59">        SOURCE_CODE = &quot;srsv&quot;;</span>
+
+<span class="nc" id="L61">        poMaster = new SalesModels(poGRider).Sales_Reservation_Master();</span>
+<span class="nc" id="L62">        poDetail = new SalesModels(poGRider).Sales_Reservation_Detail();</span>
+<span class="nc" id="L63">        salesInquiry = new SalesControllers(poGRider, logwrapr).SalesInquiry();</span>
+<span class="nc" id="L64">        SalesModels model = new SalesModels(poGRider);</span>
+<span class="nc" id="L65">        modelSalesInquiryMaster = model.SalesInquiryMaster();</span>
+<span class="nc" id="L66">        paDetail = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L67">        pbWithUI = true;</span>
+<span class="nc" id="L68">        return initialize();</span>
+    }
+<span class="nc" id="L70">    private String psIndustryId = &quot;&quot;;</span>
+<span class="nc" id="L71">    private String psCompanyId = &quot;&quot;;</span>
+<span class="nc" id="L72">    private String psCategoryCd = &quot;&quot;;</span>
+
+    @Override
+    public JSONObject initFields() {
+        //Put initial model values here/
+<span class="nc" id="L77">        poJSON = new JSONObject();</span>
+        try {
+<span class="nc" id="L79">            poJSON = new JSONObject();</span>
+<span class="nc" id="L80">            Master().setBranchCode(poGRider.getBranchCode());</span>
+<span class="nc" id="L81">            Master().setIndustryID(psIndustryId);</span>
+<span class="nc" id="L82">            Master().setCompanyID(psCompanyId);</span>
+<span class="nc" id="L83">            Master().setCategoryCode(psCategoryCd);</span>
+<span class="nc" id="L84">            Master().setTransactionDate(poGRider.getServerDate());</span>
+<span class="nc" id="L85">            Master().setTransactionStatus(Sales_Reservation_Static.OPEN);</span>
+
+<span class="nc" id="L87">        } catch (SQLException ex) {</span>
+<span class="nc" id="L88">            Logger.getLogger(SalesReservation.class</span>
+<span class="nc" id="L89">                    .getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
+<span class="nc" id="L90">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L91">            poJSON.put(&quot;message&quot;, MiscUtil.getException(ex));</span>
+<span class="nc" id="L92">            return poJSON;</span>
+<span class="nc" id="L93">        }</span>
+<span class="nc" id="L94">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L95">        return poJSON;</span>
+    }
+
+    public void setIndustryID(String industryID) {
+<span class="nc" id="L99">        psIndustryId = industryID;</span>
+<span class="nc" id="L100">    }</span>
+
+    public void setCompanyID(String companyID) {
+<span class="nc" id="L103">        psCompanyId = companyID;</span>
+<span class="nc" id="L104">    }</span>
+
+    public void setCategoryCd(String categoryCD) {
+<span class="nc" id="L107">        psCategoryCd = categoryCD;</span>
+<span class="nc" id="L108">    }</span>
+
+    public JSONObject NewTransaction() throws CloneNotSupportedException {
+<span class="nc" id="L111">        return newTransaction();</span>
+    }
+
+    public JSONObject SaveTransaction() throws SQLException, GuanzonException, CloneNotSupportedException {
+<span class="nc" id="L115">        return saveTransaction();</span>
+    }
+
+    public JSONObject OpenTransaction(String transactionNo) throws CloneNotSupportedException, SQLException, GuanzonException {
+<span class="nc" id="L119">        resetMaster();</span>
+<span class="nc" id="L120">        resetOthers();</span>
+<span class="nc" id="L121">        Detail().clear();</span>
+<span class="nc" id="L122">        return openTransaction(transactionNo);</span>
+    }
+
+    public JSONObject UpdateTransaction() {
+<span class="nc" id="L126">        return updateTransaction();</span>
+    }
+
+//    public JSONObject CancelTransaction(String remarks) throws ParseException, SQLException, CloneNotSupportedException, GuanzonException {
+//        poJSON = new JSONObject();
+//
+//        String lsStatus = Sales_Reservation_Static.CANCELLED;
+//        boolean lbConfirm = true;
+//
+//        if (getEditMode() != EditMode.READY) {
+//            poJSON.put(&quot;result&quot;, &quot;error&quot;);
+//            poJSON.put(&quot;message&quot;, &quot;No transacton was loaded.&quot;);
+//            return poJSON;
+//        }
+//
+//        if (lsStatus.equals((String) poMaster.getValue(&quot;cTranStat&quot;))) {
+//            poJSON.put(&quot;result&quot;, &quot;error&quot;);
+//            poJSON.put(&quot;message&quot;, &quot;Transaction was already cancelled.&quot;);
+//            return poJSON;
+//        }
+//
+//        //validator
+//        poJSON = isEntryOkay(Sales_Reservation_Static.CANCELLED);
+//        if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {
+//            return poJSON;
+//        }
+//
+//        if (poGRider.getUserLevel() &lt;= UserRight.ENCODER) {
+//            poJSON = ShowDialogFX.getUserApproval(poGRider);
+//            if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {
+//                return poJSON;
+//            } else {
+//                if (Integer.parseInt(poJSON.get(&quot;nUserLevl&quot;).toString()) &lt;= UserRight.ENCODER) {
+//                    poJSON.put(&quot;result&quot;, &quot;error&quot;);
+//                    poJSON.put(&quot;message&quot;, &quot;User is not an authorized approving officer..&quot;);
+//                    return poJSON;
+//                }
+//                setApproving((String) poJSON.get(&quot;sUserIDxx&quot;));
+//            }
+//        }
+////        poJSON = setValueToOthers(lsStatus);
+////        if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {
+////            return poJSON;
+////        }
+//        //check  the user level again then if he/she allow to approve
+//        poGRider.beginTrans(&quot;UPDATE STATUS&quot;, &quot;CancelTransaction&quot;, SOURCE_CODE, Master().getTransactionNo());
+//
+//        poJSON = statusChange(poMaster.getTable(), (String) poMaster.getValue(&quot;sTransNox&quot;), remarks, lsStatus, !lbConfirm, true);
+//        if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {
+//            poGRider.rollbackTrans();
+//            return poJSON;
+//        }
+////        poJSON = saveUpdates(PurchaseOrderStatus.CONFIRMED);
+////        if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {
+////            poGRider.rollbackTrans();
+////            return poJSON;
+////        }
+//
+//        poGRider.commitTrans();
+//
+//        poJSON = new JSONObject();
+//        poJSON.put(&quot;result&quot;, &quot;success&quot;);
+//
+//        if (lbConfirm) {
+//            poJSON.put(&quot;message&quot;, &quot;Transaction cancelled successfully.&quot;);
+//        } else {
+//            poJSON.put(&quot;message&quot;, &quot;Transaction cancelled request submitted successfully.&quot;);
+//        }
+//
+//        return poJSON;
+//    }
+
+    public JSONObject VoidTransaction(String remarks) throws ParseException, SQLException, CloneNotSupportedException, GuanzonException {
+<span class="nc" id="L199">        poJSON = new JSONObject();</span>
+
+<span class="nc" id="L201">        String lsStatus = Sales_Reservation_Static.VOID;</span>
+<span class="nc" id="L202">        boolean lbConfirm = true;</span>
+<span class="nc" id="L203">        String source = Master().getSourceNo();</span>
+
+<span class="nc bnc" id="L205" title="All 2 branches missed.">        if (getEditMode() != EditMode.READY) {</span>
+<span class="nc" id="L206">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L207">            poJSON.put(&quot;message&quot;, &quot;No transacton was loaded.&quot;);</span>
+<span class="nc" id="L208">            return poJSON;</span>
+        }
+
+<span class="nc bnc" id="L211" title="All 2 branches missed.">        if (lsStatus.equals((String) poMaster.getValue(&quot;cTranStat&quot;))) {</span>
+<span class="nc" id="L212">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L213">            poJSON.put(&quot;message&quot;, &quot;Transaction was already voided.&quot;);</span>
+<span class="nc" id="L214">            return poJSON;</span>
+        }
+
+        //validator
+<span class="nc" id="L218">        poJSON = isEntryOkay(Sales_Reservation_Static.VOID);</span>
+<span class="nc bnc" id="L219" title="All 2 branches missed.">        if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L220">            return poJSON;</span>
+        }
+
+<span class="nc bnc" id="L223" title="All 2 branches missed.">        if (poGRider.getUserLevel() &lt;= UserRight.ENCODER) {</span>
+<span class="nc" id="L224">            poJSON = ShowDialogFX.getUserApproval(poGRider);</span>
+<span class="nc bnc" id="L225" title="All 2 branches missed.">            if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L226">                return poJSON;</span>
+            } else {
+<span class="nc bnc" id="L228" title="All 2 branches missed.">                if (Integer.parseInt(poJSON.get(&quot;nUserLevl&quot;).toString()) &lt;= UserRight.ENCODER) {</span>
+<span class="nc" id="L229">                    poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L230">                    poJSON.put(&quot;message&quot;, &quot;User is not an authorized approving officer..&quot;);</span>
+<span class="nc" id="L231">                    return poJSON;</span>
+                }
+<span class="nc" id="L233">                setApproving((String) poJSON.get(&quot;sUserIDxx&quot;));</span>
+            }
+        }
+//        if (!source.isEmpty()) {
+//            poJSON = setProcessSource(Sales_Reservation_Static.Source.source_inquiry, Master().getSourceNo());
+//            if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {
+//                return poJSON;
+//            }
+//        }
+
+        //check  the user level again then if he/she allow to approve
+<span class="nc" id="L244">        poGRider.beginTrans(&quot;UPDATE STATUS&quot;, &quot;VoidTransaction&quot;, SOURCE_CODE, Master().getTransactionNo());</span>
+
+<span class="nc bnc" id="L246" title="All 2 branches missed.">        poJSON = statusChange(poMaster.getTable(), (String) poMaster.getValue(&quot;sTransNox&quot;), remarks, lsStatus, !lbConfirm, true);</span>
+<span class="nc bnc" id="L247" title="All 2 branches missed.">        if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L248">            poGRider.rollbackTrans();</span>
+<span class="nc" id="L249">            return poJSON;</span>
+        }
+<span class="nc bnc" id="L251" title="All 2 branches missed.">        if (!source.isEmpty()) {</span>
+//            poJSON = setProcessSource(Sales_Reservation_Static.Source.source_inquiry, Sales_Reservation_Static.CONFIRMED);
+<span class="nc" id="L253">            poJSON = setProcessSource(Sales_Reservation_Static.Source.source_inquiry, Master().getSourceNo());</span>
+<span class="nc bnc" id="L254" title="All 2 branches missed.">            if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L255">                poGRider.rollbackTrans();</span>
+<span class="nc" id="L256">                return poJSON;</span>
+            }
+        }
+
+<span class="nc" id="L260">        poGRider.commitTrans();</span>
+
+<span class="nc" id="L262">        poJSON = new JSONObject();</span>
+<span class="nc" id="L263">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+
+<span class="nc bnc" id="L265" title="All 2 branches missed.">        if (lbConfirm) {</span>
+<span class="nc" id="L266">            poJSON.put(&quot;message&quot;, &quot;Transaction cancelled successfully.&quot;);</span>
+        } else {
+<span class="nc" id="L268">            poJSON.put(&quot;message&quot;, &quot;Transaction cancelled request submitted successfully.&quot;);</span>
+        }
+
+<span class="nc" id="L271">        return poJSON;</span>
+    }
+
+    public JSONObject ConfirmTransaction(String remarks) throws ParseException, SQLException, CloneNotSupportedException, GuanzonException {
+<span class="nc" id="L275">        poJSON = new JSONObject();</span>
+
+<span class="nc" id="L277">        String lsStatus = Sales_Reservation_Static.CONFIRMED;</span>
+<span class="nc" id="L278">        boolean lbConfirm = true;</span>
+<span class="nc" id="L279">        String source = Master().getSourceNo();</span>
+
+<span class="nc bnc" id="L281" title="All 2 branches missed.">        if (getEditMode() != EditMode.READY) {</span>
+<span class="nc" id="L282">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L283">            poJSON.put(&quot;message&quot;, &quot;No transacton was loaded.&quot;);</span>
+<span class="nc" id="L284">            return poJSON;</span>
+        }
+
+<span class="nc bnc" id="L287" title="All 2 branches missed.">        if (lsStatus.equals((String) poMaster.getValue(&quot;cTranStat&quot;))) {</span>
+<span class="nc" id="L288">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L289">            poJSON.put(&quot;message&quot;, &quot;Transaction was already confirmed.&quot;);</span>
+<span class="nc" id="L290">            return poJSON;</span>
+        }
+
+        //validator
+<span class="nc" id="L294">        poJSON = isEntryOkay(Sales_Reservation_Static.CONFIRMED);</span>
+<span class="nc bnc" id="L295" title="All 2 branches missed.">        if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L296">            return poJSON;</span>
+        }
+
+<span class="nc bnc" id="L299" title="All 2 branches missed.">        if (pbWithUI){</span>
+<span class="nc bnc" id="L300" title="All 2 branches missed.">            if (poGRider.getUserLevel() &lt;= UserRight.ENCODER) {</span>
+<span class="nc" id="L301">                poJSON = ShowDialogFX.getUserApproval(poGRider);</span>
+<span class="nc bnc" id="L302" title="All 2 branches missed.">                if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L303">                    return poJSON;</span>
+                } else {
+<span class="nc bnc" id="L305" title="All 2 branches missed.">                    if (Integer.parseInt(poJSON.get(&quot;nUserLevl&quot;).toString()) &lt;= UserRight.ENCODER) {</span>
+<span class="nc" id="L306">                        poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L307">                        poJSON.put(&quot;message&quot;, &quot;User is not an authorized approving officer..&quot;);</span>
+<span class="nc" id="L308">                        return poJSON;</span>
+                    }
+<span class="nc" id="L310">                    setApproving((String) poJSON.get(&quot;sUserIDxx&quot;));</span>
+                }
+            }
+        }
+//        if (!source.isEmpty()) {
+//            poJSON = setProcessSource(Sales_Reservation_Static.Source.source_inquiry, Master().getSourceNo());
+//            if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {
+//                return poJSON;
+//            }
+//        }
+        //check  the user level again then if he/she allow to approve
+<span class="nc" id="L321">        poGRider.beginTrans(&quot;UPDATE STATUS&quot;, &quot;ConfirmTransaction&quot;, SOURCE_CODE, Master().getTransactionNo());</span>
+
+<span class="nc bnc" id="L323" title="All 2 branches missed.">        poJSON = statusChange(poMaster.getTable(), (String) poMaster.getValue(&quot;sTransNox&quot;), remarks, lsStatus, !lbConfirm, true);</span>
+<span class="nc bnc" id="L324" title="All 2 branches missed.">        if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L325">            poGRider.rollbackTrans();</span>
+<span class="nc" id="L326">            return poJSON;</span>
+        }
+
+//        if (!source.isEmpty()) {
+//            salesInquiry.getEditMode();
+//            poJSON = saveProcessSource(Sales_Reservation_Static.Source.source_inquiry, Sales_Reservation_Static.CONFIRMED);
+//            if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {
+//                poGRider.rollbackTrans();
+//                return poJSON;
+//            }
+//        }
+<span class="nc" id="L337">        poGRider.commitTrans();</span>
+
+<span class="nc" id="L339">        poJSON = new JSONObject();</span>
+<span class="nc" id="L340">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+
+<span class="nc bnc" id="L342" title="All 2 branches missed.">        if (lbConfirm) {</span>
+<span class="nc" id="L343">            poJSON.put(&quot;message&quot;, &quot;Transaction confirmed successfully.&quot;);</span>
+        } else {
+<span class="nc" id="L345">            poJSON.put(&quot;message&quot;, &quot;Transaction confirmation request submitted successfully.&quot;);</span>
+        }
+
+<span class="nc" id="L348">        return poJSON;</span>
+    }
+
+//    public JSONObject PaidTransaction(String remarks) throws ParseException, SQLException, CloneNotSupportedException, GuanzonException {
+//        poJSON = new JSONObject();
+//
+//        String lsStatus = Sales_Reservation_Static.PAID;
+//        boolean lbConfirm = true;
+//
+//        if (getEditMode() != EditMode.READY) {
+//            poJSON.put(&quot;result&quot;, &quot;error&quot;);
+//            poJSON.put(&quot;message&quot;, &quot;No transaction was loaded.&quot;);
+//            return poJSON;
+//        }
+//
+//        if (lsStatus.equals((String) poMaster.getValue(&quot;cTranStat&quot;))) {
+//            poJSON.put(&quot;result&quot;, &quot;error&quot;);
+//            poJSON.put(&quot;message&quot;, &quot;Transaction was already confirmed.&quot;);
+//            return poJSON;
+//        }
+//
+//        //validator
+//        poJSON = isEntryOkay(Sales_Reservation_Static.PAID);
+//        if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {
+//            return poJSON;
+//        }
+//
+//        if (poGRider.getUserLevel() &lt;= UserRight.ENCODER) {
+//            poJSON = ShowDialogFX.getUserApproval(poGRider);
+//            if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {
+//                return poJSON;
+//            } else {
+//                if (Integer.parseInt(poJSON.get(&quot;nUserLevl&quot;).toString()) &lt;= UserRight.ENCODER) {
+//                    poJSON.put(&quot;result&quot;, &quot;error&quot;);
+//                    poJSON.put(&quot;message&quot;, &quot;User is not an authorized approving officer..&quot;);
+//                    return poJSON;
+//                }
+//                setApproving((String) poJSON.get(&quot;sUserIDxx&quot;));
+//            }
+//        }
+////        poJSON = setValueToOthers(lsStatus);
+////        if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {
+////            return poJSON;
+////        }
+//        //check  the user level again then if he/she allow to approve
+//        poGRider.beginTrans(&quot;UPDATE STATUS&quot;, &quot;PaidTransaction&quot;, SOURCE_CODE, Master().getTransactionNo());
+//
+//        poJSON = statusChange(poMaster.getTable(), (String) poMaster.getValue(&quot;sTransNox&quot;), remarks, lsStatus, !lbConfirm, true);
+//        if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {
+//            poGRider.rollbackTrans();
+//            return poJSON;
+//        }
+////        poJSON = saveUpdates(PurchaseOrderStatus.CONFIRMED);
+////        if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {
+////            poGRider.rollbackTrans();
+////            return poJSON;
+////        }
+//
+//        poGRider.commitTrans();
+//
+//        poJSON = new JSONObject();
+//        poJSON.put(&quot;result&quot;, &quot;success&quot;);
+//
+//        if (lbConfirm) {
+//            poJSON.put(&quot;message&quot;, &quot;Transaction Paid successfully.&quot;);
+//        } else {
+//            poJSON.put(&quot;message&quot;, &quot;Transaction Paid request submitted successfully.&quot;);
+//        }
+//
+//        return poJSON;
+//    }
+
+    public JSONObject AddDetail() throws CloneNotSupportedException {
+<span class="nc bnc" id="L421" title="All 2 branches missed.">        if (Detail(getDetailCount() - 1).getStockID().isEmpty()) {</span>
+<span class="nc" id="L422">            poJSON = new JSONObject();</span>
+<span class="nc" id="L423">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L424">            poJSON.put(&quot;message&quot;, &quot;Last row has empty item.&quot;);</span>
+<span class="nc" id="L425">            return poJSON;</span>
+        }
+
+<span class="nc" id="L428">        return addDetail();</span>
+    }
+
+
+    /*Search Master References*/
+    public JSONObject SearchBranch(String value, boolean byCode) throws ExceptionInInitializerError, SQLException, GuanzonException {
+<span class="nc" id="L434">        Branch object = new ParamControllers(poGRider, logwrapr).Branch();</span>
+<span class="nc" id="L435">        object.setRecordStatus(&quot;1&quot;);</span>
+
+<span class="nc bnc" id="L437" title="All 2 branches missed.">        if(!pbWithUI){</span>
+<span class="nc" id="L438">            poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L439">            poJSON.put(&quot;message&quot;, &quot;withUI&quot;);</span>
+<span class="nc" id="L440">            return poJSON;</span>
+        }
+<span class="nc" id="L442">        poJSON = object.searchRecord(value, byCode);</span>
+
+<span class="nc bnc" id="L444" title="All 2 branches missed.">        if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L445">            Master().setBranchCode(object.getModel().getBranchCode());</span>
+        }
+
+<span class="nc" id="L448">        return poJSON;</span>
+    }
+
+   public JSONObject SearchClient(String value, boolean byCode)
+            throws SQLException,
+            GuanzonException,
+            Exception {
+<span class="nc" id="L455">        poJSON = new JSONObject();</span>
+
+<span class="nc" id="L457">        JSONObject loResult = new JSONObject();</span>
+<span class="nc" id="L458">        String lsClientId = Master().getClientID();</span>
+<span class="nc bnc" id="L459" title="All 4 branches missed.">        lsClientId = (lsClientId == null || lsClientId.isEmpty()) ? &quot;&quot; : lsClientId;</span>
+
+        //initialize Client GUI
+<span class="nc" id="L462">        ClientGUI loClient = new ClientGUI();</span>
+
+<span class="nc" id="L464">        loClient.setGRider(poGRider);</span>
+<span class="nc" id="L465">        loClient.setLogWrapper(null);</span>
+<span class="nc" id="L466">        loClient.setClientType(&quot;0&quot;);</span>
+<span class="nc" id="L467">        loClient.setCategoryCode(Master().getCategoryCode());</span>
+        //searchRecord(fsValue,fbByCode) will run make sure to set client and bycode
+        //bycode true client id
+        //bycode false company
+        //set search by code
+<span class="nc" id="L472">        loClient.setByCode(false);</span>
+<span class="nc" id="L473">        poJSON = loClient.searchRecord(value, byCode);</span>
+<span class="nc bnc" id="L474" title="All 2 branches missed.">        if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L475">            loClient.setClientId((String) poJSON.get(&quot;clientId&quot;));</span>
+            //Load Client of Existing 
+
+            //load record
+<span class="nc" id="L479">            CommonUtils.showModal(loClient);</span>
+        } else {
+<span class="nc" id="L481">            poJSON = new JSONObject();</span>
+            //Maynard 2026-10-07
+<span class="nc" id="L483">            poJSON = addClient();</span>
+<span class="nc bnc" id="L484" title="All 2 branches missed.">            if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L485">                return poJSON;</span>
+            }
+
+        }
+
+        //load if button
+<span class="nc bnc" id="L491" title="All 2 branches missed.">        if (!loClient.isCancelled()) {</span>
+<span class="nc" id="L492">            Master().setClientID(loClient.getClientId());</span>
+<span class="nc" id="L493">            Master().setAddressID(Master().Client_Address().getAddressId()); //TODO</span>
+        }
+
+
+<span class="nc" id="L497">        return poJSON;</span>
+    }
+
+   public JSONObject addClient() throws SQLException, GuanzonException, Exception {
+        //initialize new json for result
+<span class="nc" id="L502">        JSONObject loResult = new JSONObject();</span>
+
+<span class="nc" id="L504">        String lsClientId = Master().getClientID();</span>
+<span class="nc bnc" id="L505" title="All 4 branches missed.">        lsClientId = (lsClientId == null || lsClientId.isEmpty()) ? &quot;&quot; : lsClientId;</span>
+
+        //initialize Client GUI
+<span class="nc" id="L508">        ClientGUI loClient = new ClientGUI();</span>
+
+<span class="nc" id="L510">        loClient.setGRider(poGRider);</span>
+<span class="nc" id="L511">        loClient.setLogWrapper(null);</span>
+
+<span class="nc" id="L513">        loClient.setClientType(&quot;1&quot;);</span>
+
+        //searchRecord(fsValue,fbByCode) will run make sure to set client and bycode
+        //bycode true client id
+        //bycode false company
+        //set search by code
+<span class="nc" id="L519">        loClient.setByCode(false);</span>
+
+        //set cilent empty, to create a new record
+        //Arsiela - 05-22-2026 - Load Client of Create new Client
+<span class="nc" id="L523">        loClient.setClientId(lsClientId);</span>
+
+        //load record
+<span class="nc" id="L526">        CommonUtils.showModal(loClient);</span>
+
+        //load if button
+<span class="nc bnc" id="L529" title="All 2 branches missed.">        if (!loClient.isCancelled()) {</span>
+<span class="nc" id="L530">            lsClientId = loClient.getClient().getModel().getClientId();</span>
+//            //check existing record of client id to other supplier accreditation records
+//            loResult = checkDuplicateAgent(lsClientId); //Moved script to method by Arsiela 05-23-2026 09:19 AM
+//            if (&quot;error&quot;.equals((String) loResult.get(&quot;result&quot;))) {
+//                return loResult;
+//            }
+
+            //set company id for supplier accreditation
+<span class="nc bnc" id="L538" title="All 2 branches missed.">            Master().setClientID(lsClientId != null ? lsClientId : &quot;&quot;);</span>
+<span class="nc" id="L539">            Master().setAddressID(Master().Client_Address().getAddressId()); //TODO</span>
+
+        }
+<span class="nc" id="L542">        loResult.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L543">        return loResult;</span>
+    }
+
+    public JSONObject SearchBrand(String value, boolean byCode, int row) throws ExceptionInInitializerError, SQLException, GuanzonException {
+<span class="nc" id="L547">        Brand brand = new ParamControllers(poGRider, logwrapr).Brand();</span>
+<span class="nc" id="L548">        brand.getModel().setRecordStatus(RecordStatus.ACTIVE);</span>
+
+<span class="nc bnc" id="L550" title="All 2 branches missed.">        if(!pbWithUI){</span>
+<span class="nc" id="L551">            poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L552">            poJSON.put(&quot;message&quot;, &quot;withUI&quot;);</span>
+<span class="nc" id="L553">            return poJSON;</span>
+        }
+<span class="nc" id="L555">        poJSON = brand.searchRecord(value, byCode, Master().getIndustryID());</span>
+
+<span class="nc bnc" id="L557" title="All 2 branches missed.">        if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L558">            Detail(row).setBrandId(brand.getModel().getBrandId());</span>
+        }
+
+<span class="nc" id="L561">        return poJSON;</span>
+    }
+
+    public JSONObject SearchModel(String value, boolean byCode, int row)
+            throws SQLException, GuanzonException, NullPointerException, CloneNotSupportedException {
+<span class="nc" id="L566">        Inventory object = new InvControllers(poGRider, logwrapr).Inventory();</span>
+<span class="nc" id="L567">        object.getModel().setRecordStatus(RecordStatus.ACTIVE);</span>
+<span class="nc" id="L568">        object.setRecordStatus(RecordStatus.ACTIVE);</span>
+<span class="nc bnc" id="L569" title="All 4 branches missed.">        String brand = (Detail(row).getBrandId() != null &amp;&amp; !Detail(row).getBrandId().isEmpty()) ? Detail(row).getBrandId() : null;</span>
+<span class="nc bnc" id="L570" title="All 2 branches missed.">        String industry = Master().getIndustryID().isEmpty() ? null : Master().getIndustryID();</span>
+<span class="nc" id="L571">        String category = Master().getCategoryCode();</span>
+<span class="nc bnc" id="L572" title="All 2 branches missed.">        if(!pbWithUI){</span>
+<span class="nc" id="L573">            poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L574">            poJSON.put(&quot;message&quot;, &quot;withUI&quot;);</span>
+<span class="nc" id="L575">            return poJSON;</span>
+        }
+<span class="nc" id="L577">        poJSON = object.searchRecord(</span>
+                value,
+                byCode,
+                null,
+                brand,
+                industry,
+                category
+        );
+
+<span class="nc bnc" id="L586" title="All 2 branches missed.">        if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc bnc" id="L587" title="All 2 branches missed.">            for (int lnRow = 0; lnRow &lt;= getDetailCount() - 1; lnRow++) {</span>
+<span class="nc bnc" id="L588" title="All 2 branches missed.">                if (lnRow != row) {</span>
+<span class="nc bnc" id="L589" title="All 4 branches missed.">                    if ((Detail(lnRow).getStockID().equals(&quot;&quot;) || Detail(lnRow).getStockID() == null)</span>
+<span class="nc bnc" id="L590" title="All 2 branches missed.">                            || (Detail(lnRow).getStockID().equals(object.getModel().getStockId()))) {</span>
+<span class="nc" id="L591">                        poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L592">                        poJSON.put(&quot;message&quot;, &quot;Barcode: &quot; + object.getModel().getDescription() + &quot; already exist in table at row &quot; + (lnRow + 1) + &quot;.&quot;);</span>
+<span class="nc" id="L593">                        poJSON.put(&quot;tableRow&quot;, lnRow);</span>
+<span class="nc" id="L594">                        return poJSON;</span>
+                    }
+                }
+            }
+
+<span class="nc" id="L599">            Detail(row).setStockID(object.getModel().getStockId());</span>
+<span class="nc" id="L600">            Detail(row).setUnitPrice(object.getModel().getCost().doubleValue());</span>
+<span class="nc bnc" id="L601" title="All 2 branches missed.">            if (row == getDetailCount() - 1) {</span>
+<span class="nc" id="L602">                AddDetail();</span>
+            }
+        }
+<span class="nc" id="L605">        return poJSON;</span>
+    }
+
+    public JSONObject SearchBarcode(String value, boolean byCode, int row)
+            throws ExceptionInInitializerError, SQLException, GuanzonException, CloneNotSupportedException, NullPointerException {
+
+<span class="nc" id="L611">        Inventory object = new InvControllers(poGRider, logwrapr).Inventory();</span>
+<span class="nc" id="L612">        object.setRecordStatus(RecordStatus.ACTIVE);</span>
+
+<span class="nc bnc" id="L614" title="All 4 branches missed.">        String brand = (Detail(row).getBrandId() != null &amp;&amp; !Detail(row).getBrandId().isEmpty()) ? Detail(row).getBrandId() : null;</span>
+<span class="nc bnc" id="L615" title="All 2 branches missed.">        String industry = Master().getIndustryID().isEmpty() ? null : Master().getIndustryID();</span>
+<span class="nc" id="L616">        String category = Master().getCategoryCode();</span>
+<span class="nc bnc" id="L617" title="All 2 branches missed.">        if(!pbWithUI){</span>
+<span class="nc" id="L618">            poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L619">            poJSON.put(&quot;message&quot;, &quot;withUI&quot;);</span>
+<span class="nc" id="L620">            return poJSON;</span>
+        }
+<span class="nc" id="L622">        poJSON = object.searchRecord(</span>
+                value,
+                byCode,
+                null,
+                brand,
+                industry,
+                category
+        );
+
+<span class="nc bnc" id="L631" title="All 2 branches missed.">        if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+//            for (int lnRow = 0; lnRow &lt;= getDetailCount() - 1; lnRow++) {
+//                if (lnRow != row) {
+//                    if ((Detail(lnRow).getStockID().equals(&quot;&quot;) || Detail(lnRow).getStockID() == null)
+//                            || (Detail(lnRow).getStockID().equals(object.getModel().getStockId()))) {
+//                        poJSON.put(&quot;result&quot;, &quot;error&quot;);
+//                        poJSON.put(&quot;message&quot;, &quot;Barcode: &quot; + object.getModel().getDescription() + &quot; already exist in table at row &quot; + (lnRow + 1) + &quot;.&quot;);
+//                        poJSON.put(&quot;tableRow&quot;, lnRow);
+//                        return poJSON;
+//                    }
+//                }
+//            }
+
+<span class="nc" id="L644">            Detail(row).setStockID(object.getModel().getStockId());</span>
+<span class="nc" id="L645">            Detail(row).setUnitPrice(object.getModel().getCost().doubleValue());</span>
+<span class="nc bnc" id="L646" title="All 2 branches missed.">            if (row == getDetailCount() - 1) {</span>
+<span class="nc" id="L647">                AddDetail();</span>
+            }
+        }
+<span class="nc" id="L650">        return poJSON;</span>
+    }
+
+    public JSONObject SearchDescription(String value, boolean byCode, int row)
+            throws ExceptionInInitializerError, SQLException, GuanzonException, CloneNotSupportedException, NullPointerException {
+
+<span class="nc" id="L656">        Inventory object = new InvControllers(poGRider, logwrapr).Inventory();</span>
+<span class="nc" id="L657">        object.setRecordStatus(RecordStatus.ACTIVE);</span>
+
+<span class="nc bnc" id="L659" title="All 4 branches missed.">        String brand = (Detail(row).getBrandId() != null &amp;&amp; !Detail(row).getBrandId().isEmpty()) ? Detail(row).getBrandId() : null;</span>
+<span class="nc bnc" id="L660" title="All 2 branches missed.">        String industry = Master().getIndustryID().isEmpty() ? null : Master().getIndustryID();</span>
+<span class="nc" id="L661">        String category = Master().getCategoryCode();</span>
+<span class="nc bnc" id="L662" title="All 2 branches missed.">        if(!pbWithUI){</span>
+<span class="nc" id="L663">            poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L664">            poJSON.put(&quot;message&quot;, &quot;withUI&quot;);</span>
+<span class="nc" id="L665">            return poJSON;</span>
+        }
+<span class="nc" id="L667">        poJSON = object.searchRecord(</span>
+                value,
+                byCode,
+                null,
+                brand,
+                industry,
+                category
+        );
+
+<span class="nc bnc" id="L676" title="All 2 branches missed.">        if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc bnc" id="L677" title="All 2 branches missed.">            for (int lnRow = 0; lnRow &lt;= getDetailCount() - 1; lnRow++) {</span>
+<span class="nc bnc" id="L678" title="All 2 branches missed.">                if (lnRow != row) {</span>
+<span class="nc bnc" id="L679" title="All 4 branches missed.">                    if ((Detail(lnRow).getStockID().equals(&quot;&quot;) || Detail(lnRow).getStockID() == null)</span>
+<span class="nc bnc" id="L680" title="All 2 branches missed.">                            || (Detail(lnRow).getStockID().equals(object.getModel().getStockId()))) {</span>
+<span class="nc" id="L681">                        poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L682">                        poJSON.put(&quot;message&quot;, &quot;Barcode: &quot; + object.getModel().getDescription() + &quot; already exist in table at row &quot; + (lnRow + 1) + &quot;.&quot;);</span>
+<span class="nc" id="L683">                        poJSON.put(&quot;tableRow&quot;, lnRow);</span>
+<span class="nc" id="L684">                        return poJSON;</span>
+                    }
+                }
+            }
+
+<span class="nc" id="L689">            Detail(row).setStockID(object.getModel().getStockId());</span>
+<span class="nc" id="L690">            Detail(row).setUnitPrice(object.getModel().getCost().doubleValue());</span>
+<span class="nc bnc" id="L691" title="All 2 branches missed.">            if (row == getDetailCount() - 1) {</span>
+<span class="nc" id="L692">                AddDetail();</span>
+            }
+        }
+<span class="nc" id="L695">        return poJSON;</span>
+    }
+
+    public JSONObject SearchInventory(String value, int row, String Banks, boolean byCode) throws ExceptionInInitializerError, SQLException, GuanzonException {
+<span class="nc" id="L699">        Inventory object = new InvControllers(poGRider, logwrapr).Inventory();</span>
+<span class="nc" id="L700">        object.setRecordStatus(&quot;1&quot;);</span>
+
+<span class="nc bnc" id="L702" title="All 2 branches missed.">        if(!pbWithUI){</span>
+<span class="nc" id="L703">            poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L704">            poJSON.put(&quot;message&quot;, &quot;withUI&quot;);</span>
+<span class="nc" id="L705">            return poJSON;</span>
+        }
+<span class="nc" id="L707">        poJSON = object.searchRecord(value, byCode);</span>
+
+<span class="nc bnc" id="L709" title="All 2 branches missed.">        if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L710">            Detail(row).setStockID(object.getModel().getStockId());</span>
+<span class="nc" id="L711">            Detail(row).setUnitPrice(object.getModel().getCost().doubleValue());</span>
+<span class="nc" id="L712">            Detail(row).setClassify(&quot;F&quot;);</span>
+
+        }
+
+<span class="nc" id="L716">        return poJSON;</span>
+    }
+
+    @Override
+    public void initSQL() {
+<span class="nc" id="L721">        SQL_BROWSE = &quot;SELECT &quot;</span>
+                + &quot; a.sTransNox, &quot;
+                + &quot; a.dTransact, &quot;
+                + &quot; c.sBranchNm, &quot;
+                + &quot; a.sClientID, &quot;
+                + &quot; d.sCompnyNm &quot;
+                + &quot; FROM Sales_Reservation_Master a &quot;
+                + &quot; LEFT JOIN Branch c ON LEFT(a.sTransNox, 4) = c.sBranchCd &quot;
+                + &quot; LEFT JOIN Client_Master d ON a.sClientID = d.sClientID &quot;
+                + &quot; LEFT JOIN Client_Address e ON d.sClientID = e.sClientID &quot;
+                + &quot; LEFT JOIN Client_Mobile f ON d.sClientID = f.sClientID &quot;
+                + &quot;, Sales_Reservation_Detail b &quot;;
+<span class="nc" id="L733">    }</span>
+
+    public JSONObject SearchTransaction(String fsValue) throws CloneNotSupportedException, SQLException, GuanzonException {
+<span class="nc" id="L736">        poJSON = new JSONObject();</span>
+<span class="nc" id="L737">        String lsTransStat = &quot;&quot;;</span>
+<span class="nc" id="L738">        String lsBranch = &quot;&quot;;</span>
+<span class="nc bnc" id="L739" title="All 2 branches missed.">        if (psTranStat.length() &gt; 1) {</span>
+<span class="nc bnc" id="L740" title="All 2 branches missed.">            for (int lnCtr = 0; lnCtr &lt;= psTranStat.length() - 1; lnCtr++) {</span>
+<span class="nc" id="L741">                lsTransStat += &quot;, &quot; + SQLUtil.toSQL(Character.toString(psTranStat.charAt(lnCtr)));</span>
+            }
+<span class="nc" id="L743">            lsTransStat = &quot; AND a.cTranStat IN (&quot; + lsTransStat.substring(2) + &quot;)&quot;;</span>
+        } else {
+<span class="nc" id="L745">            lsTransStat = &quot; AND a.cTranStat = &quot; + SQLUtil.toSQL(psTranStat);</span>
+        }
+
+<span class="nc" id="L748">        initSQL();</span>
+<span class="nc" id="L749">        String lsFilterCondition = String.join(&quot; AND &quot;, &quot;a.sIndstCdx = &quot; + SQLUtil.toSQL(Master().getIndustryID()),</span>
+<span class="nc" id="L750">                &quot; a.sCompnyID = &quot; + SQLUtil.toSQL(Master().getCompanyID()),</span>
+<span class="nc" id="L751">                &quot; a.sCategrCd LIKE &quot; + SQLUtil.toSQL(&quot;%&quot; + Master().getCategoryCode()));</span>
+
+<span class="nc" id="L753">        String lsSQL = MiscUtil.addCondition(SQL_BROWSE, lsFilterCondition);</span>
+
+<span class="nc bnc" id="L755" title="All 2 branches missed.">        if (!fsValue.isEmpty()) {</span>
+<span class="nc bnc" id="L756" title="All 2 branches missed.">            if (Master().getClientID() == null) {</span>
+<span class="nc" id="L757">                lsSQL = lsSQL + &quot; AND d.sCompnyNm LIKE &quot; + SQLUtil.toSQL(&quot;%&quot; + fsValue + &quot;%&quot;);</span>
+            } else {
+<span class="nc" id="L759">                lsSQL = lsSQL + &quot; AND a.sClientID = &quot; + SQLUtil.toSQL(Master().getClientID());</span>
+            }
+        } else {
+<span class="nc" id="L762">            lsSQL = lsSQL + &quot; AND d.sCompnyNm LIKE &quot; + SQLUtil.toSQL(&quot;%&quot; + fsValue + &quot;%&quot;);</span>
+        }
+
+<span class="nc bnc" id="L765" title="All 2 branches missed.">        if (!psTranStat.isEmpty()) {</span>
+<span class="nc" id="L766">            lsSQL = lsSQL + lsTransStat;</span>
+        }
+<span class="nc bnc" id="L768" title="All 4 branches missed.">        if (!poGRider.isMainOffice() || !poGRider.isWarehouse()) {</span>
+<span class="nc" id="L769">            lsSQL = lsSQL + &quot; AND a.sBranchCd LIKE &quot; + SQLUtil.toSQL(poGRider.getBranchCode());</span>
+        }
+
+<span class="nc" id="L772">        lsSQL = lsSQL + &quot; GROUP BY a.sTransNox&quot;;</span>
+<span class="nc bnc" id="L773" title="All 2 branches missed.">        if(!pbWithUI){</span>
+<span class="nc" id="L774">            poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L775">            poJSON.put(&quot;message&quot;, &quot;withUI&quot;);</span>
+<span class="nc" id="L776">            return poJSON;</span>
+        }
+<span class="nc" id="L778">        poJSON = ShowDialogFX.Browse(poGRider,</span>
+                lsSQL,
+                fsValue,
+                &quot;Transaction Date»Transaction No»Customer Name»Branch&quot;,
+                &quot;a.dTransact»a.sTransNox»d.sCompnyNm»c.sBranchNm&quot;,
+                &quot;a.dTransact»a.sTransNox»d.sCompnyNm»ecsBranchNm&quot;,
+                1);
+
+<span class="nc bnc" id="L786" title="All 2 branches missed.">        if (poJSON != null) {</span>
+<span class="nc" id="L787">            return OpenTransaction((String) poJSON.get(&quot;sTransNox&quot;));</span>
+        } else {
+<span class="nc" id="L789">            poJSON = new JSONObject();</span>
+<span class="nc" id="L790">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L791">            poJSON.put(&quot;message&quot;, &quot;No record loaded.&quot;);</span>
+<span class="nc" id="L792">            return poJSON;</span>
+        }
+    }
+
+    public JSONObject SearchTransactionbyFilter(String fsValue, boolean fsByCode) throws CloneNotSupportedException, SQLException, GuanzonException {
+<span class="nc" id="L797">        poJSON = new JSONObject();</span>
+<span class="nc" id="L798">        String lsTransStat = &quot;&quot;;</span>
+<span class="nc" id="L799">        String lsBranch = &quot;&quot;;</span>
+<span class="nc bnc" id="L800" title="All 2 branches missed.">        if (psTranStat.length() &gt; 1) {</span>
+<span class="nc bnc" id="L801" title="All 2 branches missed.">            for (int lnCtr = 0; lnCtr &lt;= psTranStat.length() - 1; lnCtr++) {</span>
+<span class="nc" id="L802">                lsTransStat += &quot;, &quot; + SQLUtil.toSQL(Character.toString(psTranStat.charAt(lnCtr)));</span>
+            }
+<span class="nc" id="L804">            lsTransStat = &quot; AND a.cTranStat IN (&quot; + lsTransStat.substring(2) + &quot;)&quot;;</span>
+        } else {
+<span class="nc" id="L806">            lsTransStat = &quot; AND a.cTranStat = &quot; + SQLUtil.toSQL(psTranStat);</span>
+        }
+
+<span class="nc" id="L809">        initSQL();</span>
+<span class="nc" id="L810">        String lsFilterCondition = String.join(&quot; AND &quot;, &quot;a.sIndstCdx = &quot; + SQLUtil.toSQL(Master().getIndustryID()),</span>
+<span class="nc" id="L811">                &quot; a.sCompnyID = &quot; + SQLUtil.toSQL(Master().getCompanyID()),</span>
+<span class="nc" id="L812">                &quot; a.sCategrCd LIKE &quot; + SQLUtil.toSQL(&quot;%&quot; + Master().getCategoryCode()));</span>
+
+<span class="nc" id="L814">        String lsSQL = MiscUtil.addCondition(SQL_BROWSE, lsFilterCondition);</span>
+
+<span class="nc bnc" id="L816" title="All 2 branches missed.">        if (fsByCode) {</span>
+<span class="nc bnc" id="L817" title="All 2 branches missed.">            if (!fsValue.isEmpty()) {</span>
+<span class="nc" id="L818">                lsSQL = lsSQL + &quot; AND a.sTransNox = &quot; + SQLUtil.toSQL(fsValue);</span>
+            } else {
+<span class="nc" id="L820">                lsSQL = lsSQL + &quot;  AND a.sTransNox LIKE '%' &quot;;</span>
+            }
+        } else {
+<span class="nc bnc" id="L823" title="All 2 branches missed.">            if (!fsValue.isEmpty()) {</span>
+<span class="nc" id="L824">                lsSQL = lsSQL + &quot; AND d.sCompnyNm LIKE &quot; + SQLUtil.toSQL(&quot;%&quot; + fsValue);</span>
+            } else {
+<span class="nc" id="L826">                lsSQL = lsSQL + &quot; AND d.sCompnyNm LIKE '%'&quot;;</span>
+            }
+        }
+
+<span class="nc bnc" id="L830" title="All 2 branches missed.">        if (!psTranStat.isEmpty()) {</span>
+<span class="nc" id="L831">            lsSQL = lsSQL + lsTransStat;</span>
+        }
+<span class="nc bnc" id="L833" title="All 4 branches missed.">        if (!poGRider.isMainOffice() || !poGRider.isWarehouse()) {</span>
+<span class="nc" id="L834">            lsSQL = lsSQL + &quot; AND a.sBranchCd LIKE &quot; + SQLUtil.toSQL(poGRider.getBranchCode());</span>
+        }
+
+<span class="nc" id="L837">        lsSQL = lsSQL + &quot; GROUP BY a.sTransNox&quot;;</span>
+<span class="nc bnc" id="L838" title="All 2 branches missed.">        if(!pbWithUI){</span>
+<span class="nc" id="L839">            poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L840">            poJSON.put(&quot;message&quot;, &quot;withUI&quot;);</span>
+<span class="nc" id="L841">            return poJSON;</span>
+        }
+<span class="nc bnc" id="L843" title="All 2 branches missed.">        poJSON = ShowDialogFX.Browse(poGRider,</span>
+                lsSQL,
+                fsValue,
+                &quot;Transaction Date»Transaction No»Customer Name»Branch&quot;,
+                &quot;a.dTransact»a.sTransNox»d.sCompnyNm»c.sBranchNm&quot;,
+                &quot;a.dTransact»a.sTransNox»d.sCompnyNm»ecsBranchNm&quot;,
+                fsByCode ? 1 : 2);
+
+<span class="nc bnc" id="L851" title="All 2 branches missed.">        if (poJSON != null) {</span>
+<span class="nc" id="L852">            return OpenTransaction((String) poJSON.get(&quot;sTransNox&quot;));</span>
+        } else {
+<span class="nc" id="L854">            poJSON = new JSONObject();</span>
+<span class="nc" id="L855">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L856">            poJSON.put(&quot;message&quot;, &quot;No record loaded.&quot;);</span>
+<span class="nc" id="L857">            return poJSON;</span>
+        }
+    }
+
+    /*End - Search Master References*/
+    @Override
+    public String getSourceCode() {
+<span class="nc" id="L864">        return SOURCE_CODE;</span>
+    }
+
+    @Override
+    public Model_Sales_Reservation_Master Master() {
+<span class="nc" id="L869">        return (Model_Sales_Reservation_Master) poMaster;</span>
+    }
+
+    @Override
+    public Model_Sales_Reservation_Detail Detail(int row) {
+<span class="nc" id="L874">        return (Model_Sales_Reservation_Detail) paDetail.get(row);</span>
+    }
+
+    @Override
+    public JSONObject willSave() throws SQLException, GuanzonException, CloneNotSupportedException {
+
+<span class="nc bnc" id="L880" title="All 2 branches missed.">        if (paDetailRemoved == null) {</span>
+<span class="nc" id="L881">            paDetailRemoved = new ArrayList&lt;&gt;();</span>
+        }
+
+<span class="nc" id="L884">        Iterator&lt;Model&gt; detail = Detail().iterator();</span>
+<span class="nc bnc" id="L885" title="All 2 branches missed.">        while (detail.hasNext()) {</span>
+<span class="nc" id="L886">            Model item = detail.next();</span>
+<span class="nc" id="L887">            Object quantityObj = item.getValue(&quot;nQuantity&quot;);</span>
+
+<span class="nc bnc" id="L889" title="All 2 branches missed.">            if (quantityObj != null) {</span>
+<span class="nc" id="L890">                double quantity = ((Number) quantityObj).doubleValue();</span>
+<span class="nc bnc" id="L891" title="All 2 branches missed.">                if (quantity &lt;= 0.00) {</span>
+<span class="nc bnc" id="L892" title="All 3 branches missed.">                    switch (getEditMode()) {</span>
+                        case EditMode.ADDNEW:
+<span class="nc" id="L894">                            detail.remove();</span>
+<span class="nc" id="L895">                            break;</span>
+                        case EditMode.UPDATE:
+<span class="nc" id="L897">                            paDetailRemoved.add(item);</span>
+<span class="nc" id="L898">                            item.setValue(&quot;cReversex&quot;, &quot;0&quot;);</span>
+<span class="nc" id="L899">                            break;</span>
+                        default:
+<span class="nc" id="L901">                            throw new AssertionError();</span>
+                    }
+                }
+<span class="nc" id="L904">            } else {</span>
+<span class="nc" id="L905">                paDetailRemoved.add(item); // track removed</span>
+<span class="nc" id="L906">                detail.remove();</span>
+            }
+<span class="nc" id="L908">        }</span>
+
+        // Re-number remaining details
+<span class="nc bnc" id="L911" title="All 2 branches missed.">        for (int lnCtr = 0; lnCtr &lt; getDetailCount(); lnCtr++) {</span>
+<span class="nc" id="L912">            Detail(lnCtr).setTransactionNo(Master().getTransactionNo());</span>
+<span class="nc" id="L913">            Detail(lnCtr).setEntryNo(lnCtr + 1);</span>
+<span class="nc" id="L914">            Detail(lnCtr).setModifiedDate(poGRider.getServerDate());</span>
+        }
+
+<span class="nc" id="L917">        Master().setModifiedDate(poGRider.getServerDate());</span>
+<span class="nc" id="L918">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L919">        return poJSON;</span>
+    }
+
+    @Override
+    public JSONObject save() {
+        /*Put saving business rules here*/
+<span class="nc" id="L925">        return isEntryOkay(Sales_Reservation_Static.OPEN);</span>
+    }
+
+    @Override
+    public JSONObject saveOthers() {
+<span class="nc" id="L930">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L931">        return poJSON;</span>
+    }
+
+    @Override
+    public void saveComplete() {
+        /*This procedure was called when saving was complete*/
+<span class="nc" id="L937">    }</span>
+
+    public JSONObject validateDetails() {
+<span class="nc" id="L940">        poJSON = new JSONObject();</span>
+<span class="nc" id="L941">        int detailCount = getDetailCount();</span>
+
+<span class="nc bnc" id="L943" title="All 2 branches missed.">        if (detailCount == 0) {</span>
+<span class="nc" id="L944">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L945">            poJSON.put(&quot;message&quot;, &quot;Reservation cannot be saved without any detail. Please add an item.&quot;);</span>
+<span class="nc" id="L946">            return poJSON;</span>
+        }
+
+<span class="nc" id="L949">        boolean allZeroQty = true;</span>
+        double quantity;
+<span class="nc bnc" id="L951" title="All 2 branches missed.">        for (int i = 0; i &lt; detailCount; i++) {</span>
+            // Directly use Detail(i) since we are inside the same class
+<span class="nc" id="L953">            quantity = Detail(i).getQuantity();</span>
+<span class="nc bnc" id="L954" title="All 2 branches missed.">            if (detailCount == 1) {</span>
+
+<span class="nc" id="L956">                String notes = Detail(i).getNotes();</span>
+<span class="nc" id="L957">                String stock = Detail(i).getStockID();</span>
+
+                // Check for invalid quantity
+<span class="nc bnc" id="L960" title="All 2 branches missed.">                if (quantity &lt;= Sales_Reservation_Static.DefaultValues.default_zero_quantity_double) {</span>
+<span class="nc" id="L961">                    poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L962">                    poJSON.put(&quot;message&quot;, &quot;Reservation cannot be saved. Please verify the quantity.&quot;);</span>
+<span class="nc" id="L963">                    return poJSON;</span>
+                }
+
+<span class="nc bnc" id="L966" title="All 4 branches missed.">                if (stock == null || stock.isEmpty()) // Check for missing notes</span>
+                {
+<span class="nc bnc" id="L968" title="All 4 branches missed.">                    if (notes == null || notes.trim().isEmpty()) {</span>
+<span class="nc" id="L969">                        poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L970">                        poJSON.put(&quot;message&quot;, &quot;Reservation cannot be saved. Notes are required.&quot;);</span>
+<span class="nc" id="L971">                        return poJSON;</span>
+                    }
+                }
+            }
+<span class="nc bnc" id="L975" title="All 2 branches missed.">            if (Detail(i).getQuantity() &gt; 0) {</span>
+<span class="nc" id="L976">                allZeroQty = false; // at least one valid quantity</span>
+            }
+        }
+
+<span class="nc bnc" id="L980" title="All 2 branches missed.">        if (allZeroQty) {</span>
+<span class="nc" id="L981">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L982">            poJSON.put(&quot;message&quot;, &quot;Reservation cannot be saved with all details having zero quantity.&quot;);</span>
+<span class="nc" id="L983">            return poJSON;</span>
+        }
+
+<span class="nc" id="L986">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L987">        return poJSON;</span>
+    }
+
+    @Override
+    protected JSONObject isEntryOkay(String status) {
+<span class="nc" id="L992">        GValidator loValidator = Sales_Reservation_Validator_Factory.make(Master().getIndustryID());</span>
+
+<span class="nc" id="L994">        loValidator.setApplicationDriver(poGRider);</span>
+<span class="nc" id="L995">        loValidator.setTransactionStatus(status);</span>
+<span class="nc" id="L996">        loValidator.setMaster(Master());</span>
+
+<span class="nc" id="L998">        poJSON = loValidator.validate();</span>
+<span class="nc" id="L999">        return poJSON;</span>
+    }
+
+    public JSONObject getUnifiedSource(String ClientID) throws SQLException, GuanzonException {
+<span class="nc" id="L1003">        StringBuilder lsSQL = new StringBuilder(&quot;SELECT * FROM (&quot;);</span>
+<span class="nc" id="L1004">        boolean hasCondition = false;</span>
+
+<span class="nc bnc" id="L1006" title="All 2 branches missed.">        if (hasCondition) {</span>
+<span class="nc" id="L1007">            lsSQL.append(&quot; UNION ALL &quot;);</span>
+        }
+<span class="nc" id="L1009">        lsSQL.append(</span>
+                &quot;SELECT &quot;
+                + &quot; a.sTransNox, &quot;
+                + &quot; a.dTransact, &quot;
+                + &quot; 'Inquiry' AS source, &quot;
+                + &quot; a.sIndstCdx AS Industry, &quot;
+                + &quot; a.sCompnyID AS Company, &quot;
+                + &quot; a.sCategrCd AS Category &quot;
+                + &quot; FROM Sales_Inquiry_Master a &quot;
+                + &quot; WHERE a.cTranStat = '&quot; + Sales_Reservation_Static.CONFIRMED + &quot;' &quot;
+                + &quot; AND a.cProcessd = '&quot; + Sales_Reservation_Static.OPEN + &quot;' &quot;
+<span class="nc" id="L1020">                + &quot; AND a.sIndstCdx = '&quot; + Master().getIndustryID() + &quot;' &quot;</span>
+<span class="nc" id="L1021">                + &quot; AND a.sCompnyID = '&quot; + Master().getCompanyID() + &quot;'&quot;</span>
+<span class="nc" id="L1022">                + &quot; AND a.sCategrCd = '&quot; + Master().getCategoryCode() + &quot;'&quot;</span>
+<span class="nc bnc" id="L1023" title="All 4 branches missed.">                + &quot; AND a.sClientID LIKE '&quot; + (Master().getClientID() == null || Master().getClientID().isEmpty() ? &quot;%&quot; : Master().getClientID()) + &quot;'&quot;</span>
+        );
+<span class="nc" id="L1025">        hasCondition = true;</span>
+
+<span class="nc bnc" id="L1027" title="All 2 branches missed.">        if (hasCondition) {</span>
+<span class="nc" id="L1028">            lsSQL.append(&quot; UNION ALL &quot;);</span>
+        }
+<span class="nc" id="L1030">        lsSQL.append(</span>
+                &quot;SELECT &quot;
+                + &quot; b.sTransNox, &quot;
+                + &quot; b.dTransact, &quot;
+                + &quot; 'Quotation' AS source, &quot;
+                + &quot; b.sIndstCdx AS Industry, &quot;
+                + &quot; b.sCompnyID AS Company, &quot;
+                + &quot; b.sCategrCd AS Category &quot;
+                + &quot; FROM Sales_Quotation_Master b &quot;
+                + &quot; WHERE b.cTranStat = '&quot; + Sales_Reservation_Static.CONFIRMED + &quot;' &quot;
+                + &quot; AND b.sIndstCdx = '&quot; + psIndustryId + &quot;' &quot;
+<span class="nc" id="L1041">                + &quot; AND b.sCompnyID = '&quot; + Master().getCompanyID() + &quot;'&quot;</span>
+<span class="nc" id="L1042">                + &quot; AND b.sCategrCd = '&quot; + Master().getCategoryCode() + &quot;'&quot;</span>
+<span class="nc bnc" id="L1043" title="All 4 branches missed.">                + &quot; AND b.sClientID LIKE '&quot; + (Master().getClientID() == null || Master().getClientID().isEmpty() ? &quot;%&quot; : Master().getClientID()) + &quot;'&quot;</span>
+        );
+<span class="nc" id="L1045">        hasCondition = true;</span>
+
+<span class="nc" id="L1047">        lsSQL.append(&quot;) AS CombinedResults ORDER BY dTransact ASC&quot;);</span>
+
+
+<span class="nc" id="L1050">        ResultSet loRS = poGRider.executeQuery(lsSQL.toString());</span>
+<span class="nc" id="L1051">        JSONArray dataArray = new JSONArray();</span>
+<span class="nc" id="L1052">        JSONObject loJSON = new JSONObject();</span>
+
+<span class="nc bnc" id="L1054" title="All 2 branches missed.">        if (loRS == null) {</span>
+<span class="nc" id="L1055">            loJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L1056">            loJSON.put(&quot;message&quot;, &quot;Query execution failed.&quot;);</span>
+<span class="nc" id="L1057">            return loJSON;</span>
+        }
+
+        try {
+<span class="nc" id="L1061">            int lnctr = 0;</span>
+
+<span class="nc bnc" id="L1063" title="All 2 branches missed.">            while (loRS.next()) {</span>
+<span class="nc" id="L1064">                JSONObject record = new JSONObject();</span>
+<span class="nc" id="L1065">                record.put(&quot;sTransNox&quot;, loRS.getString(&quot;sTransNox&quot;));</span>
+<span class="nc" id="L1066">                record.put(&quot;dTransact&quot;, loRS.getDate(&quot;dTransact&quot;));</span>
+<span class="nc" id="L1067">                record.put(&quot;source&quot;, loRS.getString(&quot;source&quot;));</span>
+
+<span class="nc" id="L1069">                dataArray.add(record);</span>
+<span class="nc" id="L1070">                lnctr++;</span>
+<span class="nc" id="L1071">            }</span>
+
+<span class="nc bnc" id="L1073" title="All 2 branches missed.">            if (lnctr &gt; 0) {</span>
+<span class="nc" id="L1074">                loJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L1075">                loJSON.put(&quot;message&quot;, &quot;Record(s) loaded successfully.&quot;);</span>
+<span class="nc" id="L1076">                loJSON.put(&quot;data&quot;, dataArray);</span>
+            } else {
+<span class="nc" id="L1078">                loJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L1079">                loJSON.put(&quot;message&quot;, &quot;No records found.&quot;);</span>
+<span class="nc" id="L1080">                loJSON.put(&quot;data&quot;, new JSONArray());</span>
+            }
+
+<span class="nc" id="L1083">            MiscUtil.close(loRS);</span>
+
+<span class="nc" id="L1085">        } catch (SQLException e) {</span>
+<span class="nc" id="L1086">            loJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L1087">            loJSON.put(&quot;message&quot;, e.getMessage());</span>
+<span class="nc" id="L1088">        }</span>
+
+<span class="nc" id="L1090">        return loJSON;</span>
+    }
+
+    public JSONObject addSourceToSalesRsvDetail(String transactionNo, String source)
+            throws CloneNotSupportedException, SQLException, GuanzonException {
+
+<span class="nc" id="L1096">        poJSON = new JSONObject();</span>
+<span class="nc" id="L1097">        int insertedCount = 0;</span>
+<span class="nc" id="L1098">        int detailCount = 0;</span>
+
+<span class="nc bnc" id="L1100" title="All 2 branches missed.">        switch (source) {</span>
+            case Sales_Reservation_Static.Source.source_inquiry:
+<span class="nc" id="L1102">                SalesInquiry salesInquiry = new SalesControllers(poGRider, logwrapr).SalesInquiry();</span>
+
+<span class="nc" id="L1104">                poJSON = salesInquiry.InitTransaction();</span>
+<span class="nc bnc" id="L1105" title="All 2 branches missed.">                if (!&quot;success&quot;.equals(poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L1106">                    poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L1107">                    poJSON.put(&quot;message&quot;, &quot;No records found.&quot;);</span>
+<span class="nc" id="L1108">                    return poJSON;</span>
+                }
+
+<span class="nc" id="L1111">                poJSON = salesInquiry.OpenTransaction(transactionNo);</span>
+<span class="nc bnc" id="L1112" title="All 2 branches missed.">                if (!&quot;success&quot;.equals(poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L1113">                    poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L1114">                    poJSON.put(&quot;message&quot;, &quot;No records found.&quot;);</span>
+<span class="nc" id="L1115">                    return poJSON;</span>
+                }
+
+<span class="nc" id="L1118">                detailCount = salesInquiry.getDetailCount();</span>
+//                String currentPayeeID = salesInquiry.Master().getPayeeID();
+
+<span class="nc bnc" id="L1121" title="All 2 branches missed.">                for (int i = 0; i &lt; detailCount; i++) {</span>
+<span class="nc" id="L1122">                    String salesStockId = salesInquiry.Detail(i).getStockId();</span>
+<span class="nc" id="L1123">                    String salesSourceNo = salesInquiry.Detail(i).getTransactionNo();</span>
+<span class="nc" id="L1124">                    String salesSourcecode = salesInquiry.getSourceCode();</span>
+<span class="nc" id="L1125">                    String salesModel = &quot;&quot;;</span>
+<span class="nc" id="L1126">                    String salesModelVariant = &quot;&quot;;</span>
+<span class="nc" id="L1127">                    String salesModelColor = &quot;&quot;;</span>
+
+<span class="nc bnc" id="L1129" title="All 4 branches missed.">                    if (salesInquiry.Detail(i).getStockId() == null || salesInquiry.Detail(i).getStockId().isEmpty()) {</span>
+//                        poJSON.put(&quot;result&quot;, &quot;error&quot;);
+//                        poJSON.put(&quot;message&quot;, &quot;Stock ID is not yet available&quot;);
+//                        return poJSON;
+<span class="nc" id="L1133">                        salesStockId = &quot;&quot;;</span>
+
+                    }
+<span class="nc bnc" id="L1136" title="All 2 branches missed.">                    for (int j = 0; j &lt; getDetailCount(); j++) {</span>
+<span class="nc bnc" id="L1137" title="All 2 branches missed.">                        if (salesStockId.equals(Detail(j).getStockID())</span>
+<span class="nc bnc" id="L1138" title="All 2 branches missed.">                                &amp;&amp; salesSourceNo.equals(Master().getSourceNo())</span>
+<span class="nc bnc" id="L1139" title="All 2 branches missed.">                                &amp;&amp; salesSourcecode.equals(Master().getSourceNo())) {</span>
+<span class="nc" id="L1140">                            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L1141">                            poJSON.put(&quot;message&quot;, &quot;Stock ID is already exist in the detail&quot;);</span>
+<span class="nc" id="L1142">                            return poJSON;</span>
+                        }
+                    }
+<span class="nc bnc" id="L1145" title="All 2 branches missed.">                    if (!Master().getSourceNo().isEmpty()) {</span>
+<span class="nc bnc" id="L1146" title="All 2 branches missed.">                        if (!Master().getSourceNo().equals(salesInquiry.Master().getTransactionNo())) {</span>
+<span class="nc" id="L1147">                            poJSON.put(&quot;ischange&quot;, &quot;true&quot;);</span>
+<span class="nc" id="L1148">                            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L1149">                            poJSON.put(&quot;message&quot;, &quot;Existing data will be cleared when adding a new inquiry or quotation. \n&quot;</span>
+                                    + &quot; Do you want to proceed?&quot;);
+<span class="nc" id="L1151">                            return poJSON;</span>
+                        }
+                    }
+
+<span class="nc" id="L1155">                    Master().setClientID(salesInquiry.Master().getClientId());</span>
+<span class="nc" id="L1156">                    Master().setAddressID(salesInquiry.Master().getAddressId());</span>
+<span class="nc" id="L1157">                    Master().setContactID(salesInquiry.Master().getContactId());</span>
+<span class="nc" id="L1158">                    Master().setSourceNo(salesInquiry.Master().getTransactionNo());</span>
+<span class="nc" id="L1159">                    Master().setSourceCode(salesInquiry.Master().getSourceCode());</span>
+
+<span class="nc" id="L1161">                    AddDetail();</span>
+<span class="nc" id="L1162">                    int newIndex = getDetailCount() - 1;</span>
+<span class="nc" id="L1163">                    Detail(newIndex).setStockID(salesStockId);</span>
+<span class="nc" id="L1164">                    Detail(newIndex).setUnitPrice(salesInquiry.Detail(i).Inventory().getCost().doubleValue());</span>
+<span class="nc" id="L1165">                    Detail(newIndex).setMinimumDown(salesInquiry.Detail(i).Inventory().getCost().doubleValue());</span>
+<span class="nc" id="L1166">                    Detail(newIndex).setClassify(&quot;F&quot;);</span>
+
+<span class="nc" id="L1168">                    salesModel = Objects.toString(salesInquiry.Detail(i).Model().getDescription(), &quot;&quot;);</span>
+<span class="nc" id="L1169">                    salesModelVariant = Objects.toString(salesInquiry.Detail(i).ModelVariant().getDescription(), &quot;&quot;);</span>
+<span class="nc" id="L1170">                    salesModelColor = Objects.toString(salesInquiry.Detail(i).Color().getDescription(), &quot;&quot;);</span>
+
+<span class="nc" id="L1172">                    String notes = Stream.of(salesModel, salesModelVariant, salesModelColor)</span>
+<span class="nc bnc" id="L1173" title="All 4 branches missed.">                            .filter(s -&gt; s != null &amp;&amp; !s.isEmpty())</span>
+<span class="nc" id="L1174">                            .collect(Collectors.joining(&quot;, &quot;));</span>
+
+<span class="nc" id="L1176">                    Detail(newIndex).setNotes(notes);</span>
+<span class="nc" id="L1177">                    insertedCount++;</span>
+                }
+<span class="nc" id="L1179">                break;</span>
+            default:
+<span class="nc" id="L1181">                poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L1182">                poJSON.put(&quot;message&quot;, &quot;Invalid source type.&quot;);</span>
+<span class="nc" id="L1183">                return poJSON;</span>
+        }
+
+<span class="nc" id="L1186">        poJSON = new JSONObject();</span>
+<span class="nc bnc" id="L1187" title="All 2 branches missed.">        if (insertedCount == 0) {</span>
+<span class="nc" id="L1188">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L1189">            poJSON.put(&quot;message&quot;, &quot;The selected transaction has already been inserted.&quot;);</span>
+        } else {
+<span class="nc" id="L1191">            poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L1192">            poJSON.put(&quot;message&quot;, insertedCount + &quot; detail(s) added successfully.&quot;);</span>
+        }
+
+<span class="nc" id="L1195">        return poJSON;</span>
+    }
+
+    public JSONObject getReservationList(String fsTransactionNo, String fsCustomer) throws SQLException, GuanzonException {
+<span class="nc" id="L1199">        JSONObject loJSON = new JSONObject();</span>
+<span class="nc" id="L1200">        String lsTransStat = &quot;&quot;;</span>
+<span class="nc bnc" id="L1201" title="All 2 branches missed.">        if (psTranStat.length() &gt; 1) {</span>
+<span class="nc bnc" id="L1202" title="All 2 branches missed.">            for (int lnCtr = 0; lnCtr &lt;= psTranStat.length() - 1; lnCtr++) {</span>
+<span class="nc" id="L1203">                lsTransStat += &quot;, &quot; + SQLUtil.toSQL(Character.toString(psTranStat.charAt(lnCtr)));</span>
+            }
+<span class="nc" id="L1205">            lsTransStat = &quot; AND a.cTranStat IN (&quot; + lsTransStat.substring(2) + &quot;)&quot;;</span>
+        } else {
+<span class="nc" id="L1207">            lsTransStat = &quot; AND a.cTranStat = &quot; + SQLUtil.toSQL(psTranStat);</span>
+        }
+
+<span class="nc" id="L1210">        initSQL();</span>
+<span class="nc" id="L1211">        String lsFilterCondition = String.join(&quot; AND &quot;, &quot;a.sIndstCdx = &quot; + SQLUtil.toSQL(Master().getIndustryID()),</span>
+<span class="nc" id="L1212">                &quot; a.sCategrCd = &quot; + SQLUtil.toSQL(psCategoryCd),</span>
+<span class="nc" id="L1213">                &quot; a.sClientID LIKE &quot; + SQLUtil.toSQL(&quot;%&quot; + fsCustomer),</span>
+<span class="nc" id="L1214">                &quot; a.sTransNox  LIKE &quot; + SQLUtil.toSQL(&quot;%&quot; + fsTransactionNo),</span>
+<span class="nc" id="L1215">                &quot; a.sBranchCd = &quot; + SQLUtil.toSQL(poGRider.getBranchCode()));</span>
+<span class="nc" id="L1216">        String lsSQL = MiscUtil.addCondition(SQL_BROWSE, lsFilterCondition);</span>
+
+<span class="nc" id="L1218">        lsSQL = MiscUtil.addCondition(lsSQL, lsFilterCondition);</span>
+<span class="nc bnc" id="L1219" title="All 2 branches missed.">        if (!psTranStat.isEmpty()) {</span>
+<span class="nc" id="L1220">            lsSQL = lsSQL + lsTransStat;</span>
+        }
+<span class="nc" id="L1222">        lsSQL = lsSQL + &quot; GROUP BY  a.sTransNox&quot;</span>
+                + &quot; ORDER BY dTransact ASC&quot;;
+<span class="nc" id="L1224">        ResultSet loRS = poGRider.executeQuery(lsSQL);</span>
+
+<span class="nc" id="L1226">        int lnCtr = 0;</span>
+<span class="nc bnc" id="L1227" title="All 2 branches missed.">        if (MiscUtil.RecordCount(loRS) &gt;= 0) {</span>
+<span class="nc" id="L1228">            poSalesReservationMaster = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L1229" title="All 2 branches missed.">            while (loRS.next()) {</span>
+                // Print the result set
+
+<span class="nc" id="L1232">                poSalesReservationMaster.add(SalesReservationMasterList());</span>
+<span class="nc" id="L1233">                poSalesReservationMaster.get(poSalesReservationMaster.size() - 1).openRecord(loRS.getString(&quot;sTransNox&quot;));</span>
+<span class="nc" id="L1234">                lnCtr++;</span>
+            }
+<span class="nc" id="L1236">            loJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L1237">            loJSON.put(&quot;message&quot;, &quot;Record loaded successfully.&quot;);</span>
+        } else {
+<span class="nc" id="L1239">            poSalesReservationMaster = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L1240">            poSalesReservationMaster.add(SalesReservationMasterList());</span>
+<span class="nc" id="L1241">            loJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L1242">            loJSON.put(&quot;continue&quot;, true);</span>
+<span class="nc" id="L1243">            loJSON.put(&quot;message&quot;, &quot;No record found .&quot;);</span>
+        }
+<span class="nc" id="L1245">        MiscUtil.close(loRS);</span>
+<span class="nc" id="L1246">        return loJSON;</span>
+    }
+
+    private Model_Sales_Reservation_Master SalesReservationMasterList() {
+<span class="nc" id="L1250">        return new SalesModels(poGRider).Sales_Reservation_Master();</span>
+    }
+
+    public int getSalesReservationCount() {
+<span class="nc" id="L1254">        return this.poSalesReservationMaster.size();</span>
+    }
+
+    public Model_Sales_Reservation_Master poSalesReservationMasterList(int row) {
+<span class="nc" id="L1258">        return (Model_Sales_Reservation_Master) poSalesReservationMaster.get(row);</span>
+    }
+
+    public void resetMaster() {
+<span class="nc" id="L1262">        poMaster = new SalesModels(poGRider).Sales_Reservation_Master();</span>
+<span class="nc" id="L1263">        Master().setIndustryID(psIndustryId);</span>
+<span class="nc" id="L1264">        Master().setCompanyID(psCompanyId);</span>
+<span class="nc" id="L1265">    }</span>
+
+    public void resetOthers() throws SQLException, GuanzonException {
+//        checkPayments = new FundControllers(poGRider, logwrapr).CheckPayments();
+//        Payees = new FundControllers(poGRider, logwrapr).Payee();
+//        poPaymentRequest = new ArrayList&lt;&gt;();
+//        poApPayments = new ArrayList&lt;&gt;();
+//        poCachePayable = new ArrayList&lt;&gt;();
+<span class="nc" id="L1273">    }</span>
+
+    public JSONObject validateConfirmedTransactionApproval() {
+<span class="nc" id="L1276">        JSONObject loJSON = new JSONObject();</span>
+
+        // Default success
+<span class="nc" id="L1279">        loJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L1280">        loJSON.put(&quot;message&quot;, &quot;&quot;);</span>
+
+        // Only validate if transaction is confirmed
+<span class="nc bnc" id="L1283" title="All 2 branches missed.">        if (!Master().getTransactionStatus().equals(Sales_Reservation_Static.CONFIRMED)) {</span>
+<span class="nc" id="L1284">            return loJSON; // Not confirmed, skip approval</span>
+        }
+
+        // Ask user if they want to proceed
+<span class="nc" id="L1288">        boolean proceed = ShowMessageFX.YesNo(</span>
+                &quot;Updating a confirmed transaction requires system user approval.\n&quot;
+                + &quot;Do you want to proceed?&quot;,
+                &quot;Computerized Accounting System&quot;,
+                null
+        );
+
+<span class="nc bnc" id="L1295" title="All 2 branches missed.">        if (!proceed) {</span>
+<span class="nc" id="L1296">            loJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L1297">            loJSON.put(&quot;message&quot;, &quot;User cancelled update of confirmed transaction.&quot;);</span>
+<span class="nc" id="L1298">            return loJSON;</span>
+        }
+
+        // Check if current user level requires higher-level approval
+<span class="nc bnc" id="L1302" title="All 2 branches missed.">        if (poGRider.getUserLevel() &lt;= UserRight.ENCODER) {</span>
+<span class="nc" id="L1303">            JSONObject approvalJSON = ShowDialogFX.getUserApproval(poGRider);</span>
+
+<span class="nc bnc" id="L1305" title="All 2 branches missed.">            if (!&quot;success&quot;.equalsIgnoreCase((String) approvalJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L1306">                return approvalJSON; // Already contains result/message</span>
+            }
+
+<span class="nc" id="L1309">            int approvingUserLevel = Integer.parseInt(approvalJSON.get(&quot;nUserLevl&quot;).toString());</span>
+<span class="nc bnc" id="L1310" title="All 2 branches missed.">            if (approvingUserLevel &lt;= UserRight.ENCODER) {</span>
+<span class="nc" id="L1311">                loJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L1312">                loJSON.put(&quot;message&quot;, &quot;User is not an authorized approving officer.&quot;);</span>
+<span class="nc" id="L1313">                return loJSON;</span>
+            }
+<span class="nc" id="L1315">            setApproving((String) poJSON.get(&quot;sUserIDxx&quot;));</span>
+        }
+<span class="nc" id="L1317">        loJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L1318">        return loJSON; // Passed all checks</span>
+    }
+
+    public JSONObject callapproval() {
+<span class="nc" id="L1322">        JSONObject loJSON = new JSONObject();</span>
+<span class="nc bnc" id="L1323" title="All 2 branches missed.">        if (poGRider.getUserLevel() &lt;= UserRight.ENCODER) {</span>
+<span class="nc" id="L1324">            loJSON = ShowDialogFX.getUserApproval(poGRider);</span>
+
+<span class="nc bnc" id="L1326" title="All 2 branches missed.">            if (!&quot;success&quot;.equalsIgnoreCase((String) loJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L1327">                return loJSON; // Already contains result/message</span>
+            }
+
+<span class="nc" id="L1330">            int approvingUserLevel = Integer.parseInt(loJSON.get(&quot;nUserLevl&quot;).toString());</span>
+<span class="nc bnc" id="L1331" title="All 2 branches missed.">            if (approvingUserLevel &lt;= UserRight.ENCODER) {</span>
+<span class="nc" id="L1332">                loJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L1333">                loJSON.put(&quot;message&quot;, &quot;User is not an authorized approving officer.&quot;);</span>
+<span class="nc" id="L1334">                return loJSON;</span>
+            }
+<span class="nc" id="L1336">            setApproving((String) poJSON.get(&quot;sUserIDxx&quot;));</span>
+        }
+<span class="nc" id="L1338">        loJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L1339">        return loJSON;</span>
+    }
+
+    public JSONObject checkExistingTrans(String sourceCode, String sourceNo) throws SQLException {
+<span class="nc" id="L1343">        JSONObject loJSON = new JSONObject();</span>
+
+        // Return success immediately if either parameter is null or empty
+<span class="nc bnc" id="L1346" title="All 8 branches missed.">        if (sourceCode == null || sourceCode.isEmpty() || sourceNo == null || sourceNo.isEmpty()) {</span>
+<span class="nc" id="L1347">            loJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L1348">            return loJSON;</span>
+        }
+
+<span class="nc" id="L1351">        String lsSQL = &quot;SELECT sTransNox FROM Sales_Reservation_Master WHERE &quot;</span>
+<span class="nc" id="L1352">                + &quot;sBranchCd = &quot; + SQLUtil.toSQL(Master().getBranchCode()) + &quot; AND &quot;</span>
+                + &quot;sSourceNo = '&quot; + sourceNo + &quot;' AND &quot;
+                + &quot;sSourceCd = '&quot; + sourceCode + &quot;' AND &quot;
+                + &quot;cTranStat = '&quot; + Sales_Reservation_Static.CONFIRMED + &quot;' &quot;
+                + &quot;ORDER BY sTransNox DESC LIMIT 1&quot;;
+
+<span class="nc" id="L1358">        ResultSet loRS = null;</span>
+
+        try {
+<span class="nc" id="L1361">            loRS = poGRider.executeQuery(lsSQL);</span>
+<span class="nc bnc" id="L1362" title="All 4 branches missed.">            if (loRS != null &amp;&amp; loRS.next()) {</span>
+<span class="nc" id="L1363">                loJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L1364">                loJSON.put(&quot;message&quot;, &quot;Sales Reservation cannot be confirmed because the reservation source is already in use.&quot;);</span>
+<span class="nc" id="L1365">                return loJSON;</span>
+            }
+
+        } finally {
+<span class="nc" id="L1369">            MiscUtil.close(loRS);</span>
+        }
+<span class="nc" id="L1371">        loJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L1372">        return loJSON;</span>
+    }
+
+    private JSONObject setProcessSource(String source, String transactionNo)
+            throws GuanzonException,
+            SQLException,
+            CloneNotSupportedException {
+<span class="nc" id="L1379">        poJSON = new JSONObject();</span>
+<span class="nc bnc" id="L1380" title="All 3 branches missed.">        switch (source) {</span>
+            case Sales_Reservation_Static.Source.source_inquiry:
+<span class="nc" id="L1382">                modelSalesInquiryMaster.initialize();</span>
+
+<span class="nc" id="L1384">                poJSON = modelSalesInquiryMaster.openRecord(transactionNo);</span>
+<span class="nc bnc" id="L1385" title="All 2 branches missed.">                if (!&quot;success&quot;.equals(poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L1386">                    String message = (String) poJSON.get(&quot;message&quot;);</span>
+<span class="nc" id="L1387">                    poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L1388">                    poJSON.put(&quot;message&quot;, message);</span>
+<span class="nc" id="L1389">                    return poJSON;</span>
+                }
+
+<span class="nc" id="L1392">                poJSON = modelSalesInquiryMaster.updateRecord();</span>
+<span class="nc bnc" id="L1393" title="All 2 branches missed.">                if (!&quot;success&quot;.equals(poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L1394">                    String message = (String) poJSON.get(&quot;message&quot;);</span>
+<span class="nc" id="L1395">                    poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L1396">                    poJSON.put(&quot;message&quot;, message);</span>
+<span class="nc" id="L1397">                    return poJSON;</span>
+                }
+<span class="nc" id="L1399">                modelSalesInquiryMaster.getEditMode();</span>
+<span class="nc" id="L1400">                modelSalesInquiryMaster.isProcessed(true);</span>
+
+<span class="nc" id="L1402">                poJSON = modelSalesInquiryMaster.saveRecord();</span>
+
+<span class="nc bnc" id="L1404" title="All 2 branches missed.">                if (!&quot;success&quot;.equals(poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L1405">                    String message = (String) poJSON.get(&quot;message&quot;);</span>
+<span class="nc" id="L1406">                    poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L1407">                    poJSON.put(&quot;message&quot;, message);</span>
+<span class="nc" id="L1408">                    return poJSON;</span>
+                }
+//                poJSON = salesInquiry.InitTransaction();
+//                poJSON = salesInquiry.OpenTransaction(transactionNo);
+//                if (!&quot;success&quot;.equals(poJSON.get(&quot;result&quot;))) {
+//                    String message = (String) poJSON.get(&quot;message&quot;);
+//                    poJSON.put(&quot;result&quot;, &quot;error&quot;);
+//                    poJSON.put(&quot;message&quot;, message);
+//                    return poJSON;
+//                }
+//                poJSON = salesInquiry.UpdateTransaction();
+//                if (!&quot;success&quot;.equals(poJSON.get(&quot;result&quot;))) {
+//                    String message = (String) poJSON.get(&quot;message&quot;);
+//                    poJSON.put(&quot;result&quot;, &quot;error&quot;);
+//                    poJSON.put(&quot;message&quot;, message);
+//                    return poJSON;
+//                }
+//
+//                salesInquiry.getEditMode();
+                break;
+            case Sales_Reservation_Static.Source.source_qoutation:
+<span class="nc" id="L1429">                ShowMessageFX.Error(</span>
+                        &quot;This feature is currently disabled because its core object is not yet implemented.&quot;,
+                        &quot;Feature Under Development&quot;,
+                        null
+                );
+<span class="nc" id="L1434">                break;</span>
+            default:
+<span class="nc" id="L1436">                throw new AssertionError();</span>
+        }
+<span class="nc" id="L1438">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L1439">        return poJSON;</span>
+    }
+
+//    private JSONObject saveProcessSource(String source, String status)
+//            throws GuanzonException,
+//            SQLException,
+//            CloneNotSupportedException {
+//        poJSON = new JSONObject();
+//
+//        switch (source) {
+//            case Sales_Reservation_Static.Source.source_inquiry:
+//                switch (status) {
+//                    case Sales_Reservation_Static.CONFIRMED:
+//                        modelSalesInquiryMaster.isProcessed(true);
+////                        salesInquiry.Master().isProcessed(true);
+//                        break;
+//                    case Sales_Reservation_Static.VOID:
+//                        modelSalesInquiryMaster.isProcessed(false);
+////                        salesInquiry.Master().isProcessed(false);
+//                        break;
+//                }
+////                modelSalesInquiryMaster.setWithParent(true);
+//                poJSON = modelSalesInquiryMaster.saveRecord();
+//                if (!&quot;success&quot;.equals(poJSON.get(&quot;result&quot;))) {
+//                    String message = (String) poJSON.get(&quot;message&quot;);
+//                    poJSON.put(&quot;result&quot;, &quot;error&quot;);
+//                    poJSON.put(&quot;message&quot;, message);
+//                    return poJSON;
+//                }
+//
+//                break;
+//            case Sales_Reservation_Static.Source.source_qoutation:
+//                ShowMessageFX.Error(
+//                        &quot;This feature is currently disabled because its core object is not yet implemented.&quot;,
+//                        &quot;Feature Under Development&quot;,
+//                        null
+//                );
+//                break;
+//            default:
+//                throw new AssertionError();
+//        }
+//        poJSON.put(&quot;result&quot;, &quot;success&quot;);
+//        return poJSON;
+//    }
+
+    private JSONObject ComputeAmount(double quantity, double minimumDP)
+            throws GuanzonException,
+            SQLException,
+            CloneNotSupportedException {
+<span class="nc" id="L1488">        poJSON = new JSONObject();</span>
+
+<span class="nc" id="L1490">        double TotalComputed = quantity * minimumDP;</span>
+
+<span class="nc" id="L1492">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L1493">        poJSON.put(&quot;totalComputed&quot;, TotalComputed);</span>
+<span class="nc" id="L1494">        return poJSON;</span>
+    }
+
+    
+    /*use to display details on UI*/
+    public List&lt;StockSummary&gt; computeStockSummaries()
+        throws SQLException, GuanzonException, CloneNotSupportedException {
+
+<span class="nc" id="L1502">    List&lt;StockSummary&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L1503">    int detailCount = getDetailCount();</span>
+<span class="nc" id="L1504">    boolean[] done = new boolean[detailCount];</span>
+
+<span class="nc bnc" id="L1506" title="All 2 branches missed.">    for (int i = 0; i &lt; detailCount; i++) {</span>
+<span class="nc bnc" id="L1507" title="All 2 branches missed.">        if (done[i]) continue;</span>
+
+<span class="nc" id="L1509">        String stockId = Detail(i).getStockID();</span>
+<span class="nc" id="L1510">        double totalTrue = 0.0, totalFalse = 0.0;</span>
+
+<span class="nc bnc" id="L1512" title="All 2 branches missed.">        for (int j = 0; j &lt; detailCount; j++) {</span>
+<span class="nc bnc" id="L1513" title="All 4 branches missed.">            if (!done[j] &amp;&amp; stockId.equals(Detail(j).getStockID())) {</span>
+<span class="nc" id="L1514">                double q = Detail(j).getQuantity();</span>
+<span class="nc bnc" id="L1515" title="All 2 branches missed.">                if (Detail(j).isReversed()) totalTrue += q;</span>
+<span class="nc" id="L1516">                else totalFalse += q;</span>
+<span class="nc" id="L1517">                done[j] = true;</span>
+            }
+        }
+
+<span class="nc" id="L1521">        double netQty   = totalTrue - totalFalse;</span>
+<span class="nc" id="L1522">        double unitCost = Double.parseDouble(</span>
+<span class="nc" id="L1523">                              Detail(i).Inventory().getCost().toString());</span>
+
+<span class="nc" id="L1525">        result.add(new StockSummary(</span>
+            stockId,
+            netQty,
+            unitCost,
+<span class="nc" id="L1529">            Detail(i).Inventory().getDescription()</span>
+        ));
+    }
+<span class="nc" id="L1532">    return result;</span>
+}
+    
+    public static class StockSummary {
+
+        private final String stockId;
+        private final double netQty;
+        private final double unitPrice;
+        private final String description;
+
+        public StockSummary(String stockId,
+                double netQty,
+                double unitPrice,
+<span class="nc" id="L1545">                String description) {</span>
+<span class="nc" id="L1546">            this.stockId = stockId;</span>
+<span class="nc" id="L1547">            this.netQty = netQty;</span>
+<span class="nc" id="L1548">            this.unitPrice = unitPrice;</span>
+<span class="nc" id="L1549">            this.description = description;</span>
+<span class="nc" id="L1550">        }</span>
+
+        public String getStockId() {
+<span class="nc" id="L1553">            return stockId;</span>
+        }
+
+        public double getNetQty() {
+<span class="nc" id="L1557">            return netQty;</span>
+        }
+
+        public double getUnitPrice() {
+<span class="nc" id="L1561">            return unitPrice;</span>
+        }
+
+        public String getDescription() {
+<span class="nc" id="L1565">            return description;</span>
+        }
+    }
+    
+    
+    public void ShowStatusHistory() throws SQLException, GuanzonException, Exception{
+<span class="nc" id="L1571">        CachedRowSet crs = getStatusHistory();</span>
+        
+<span class="nc" id="L1573">        crs.beforeFirst(); </span>
+
+	
+<span class="nc bnc" id="L1576" title="All 2 branches missed.">        while(crs.next()){</span>
+<span class="nc bnc" id="L1577" title="All 7 branches missed.">            switch (crs.getString(&quot;cRefrStat&quot;)){</span>
+                case &quot;&quot;:
+<span class="nc" id="L1579">                    crs.updateString(&quot;cRefrStat&quot;, &quot;-&quot;);</span>
+<span class="nc" id="L1580">                    break;</span>
+                case Sales_Reservation_Static.OPEN:
+<span class="nc" id="L1582">                    crs.updateString(&quot;cRefrStat&quot;, &quot;OPEN&quot;);</span>
+<span class="nc" id="L1583">                    break;</span>
+                case Sales_Reservation_Static.CONFIRMED:
+<span class="nc" id="L1585">                    crs.updateString(&quot;cRefrStat&quot;, &quot;CONFIRMED&quot;);</span>
+<span class="nc" id="L1586">                    break;</span>
+                case Sales_Reservation_Static.PAID:
+<span class="nc" id="L1588">                    crs.updateString(&quot;cRefrStat&quot;, &quot;PAID&quot;);</span>
+<span class="nc" id="L1589">                    break;</span>
+                case Sales_Reservation_Static.CANCELLED:
+<span class="nc" id="L1591">                    crs.updateString(&quot;cRefrStat&quot;, &quot;CANCELLED&quot;);</span>
+<span class="nc" id="L1592">                    break;</span>
+                case Sales_Reservation_Static.VOID:
+<span class="nc" id="L1594">                    crs.updateString(&quot;cRefrStat&quot;, &quot;VOID&quot;);</span>
+<span class="nc" id="L1595">                    break;</span>
+                
+                default:
+<span class="nc" id="L1598">                    char ch = crs.getString(&quot;cRefrStat&quot;).charAt(0);</span>
+<span class="nc" id="L1599">                    String stat = String.valueOf((int) ch - 64);</span>
+                    
+<span class="nc bnc" id="L1601" title="All 6 branches missed.">                    switch (stat){</span>
+                    case Sales_Reservation_Static.OPEN:
+<span class="nc" id="L1603">                        crs.updateString(&quot;cRefrStat&quot;, &quot;OPEN&quot;);</span>
+<span class="nc" id="L1604">                        break;</span>
+                    case Sales_Reservation_Static.CONFIRMED:
+<span class="nc" id="L1606">                        crs.updateString(&quot;cRefrStat&quot;, &quot;CONFIRMED&quot;);</span>
+<span class="nc" id="L1607">                        break;</span>
+                    case Sales_Reservation_Static.PAID:
+<span class="nc" id="L1609">                        crs.updateString(&quot;cRefrStat&quot;, &quot;PAID&quot;);</span>
+<span class="nc" id="L1610">                        break;</span>
+                    case Sales_Reservation_Static.CANCELLED:
+<span class="nc" id="L1612">                        crs.updateString(&quot;cRefrStat&quot;, &quot;CANCELLED&quot;);</span>
+<span class="nc" id="L1613">                        break;</span>
+                    case Sales_Reservation_Static.VOID:
+<span class="nc" id="L1615">                        crs.updateString(&quot;cRefrStat&quot;, &quot;VOID&quot;);</span>
+                        break;                    
+                    }
+            }
+<span class="nc" id="L1619">            crs.updateRow(); </span>
+        }
+        
+<span class="nc" id="L1622">        JSONObject loJSON  = getEntryBy();</span>
+<span class="nc" id="L1623">        String entryBy = &quot;&quot;;</span>
+<span class="nc" id="L1624">        String entryDate = &quot;&quot;;</span>
+        
+<span class="nc bnc" id="L1626" title="All 2 branches missed.">        if (&quot;success&quot;.equals((String) loJSON.get(&quot;result&quot;))){</span>
+<span class="nc" id="L1627">            entryBy = (String) loJSON.get(&quot;sCompnyNm&quot;);</span>
+<span class="nc" id="L1628">            entryDate = (String) loJSON.get(&quot;sEntryDte&quot;);</span>
+        }
+        
+<span class="nc" id="L1631">        showStatusHistoryUI(&quot;Purchase Order&quot;, (String) poMaster.getValue(&quot;sTransNox&quot;), entryBy, entryDate, crs);</span>
+<span class="nc" id="L1632">    }</span>
+    public JSONObject getEntryBy() throws SQLException, GuanzonException {
+<span class="nc" id="L1634">        poJSON = new JSONObject();</span>
+<span class="nc" id="L1635">        String lsEntry = &quot;&quot;;</span>
+<span class="nc" id="L1636">        String lsEntryDate = &quot;&quot;;</span>
+<span class="nc" id="L1637">        String lsSQL =  &quot; SELECT b.sModified, b.dModified &quot; </span>
+                        + &quot; FROM PO_Master a &quot;
+<span class="nc" id="L1639">                        + &quot; LEFT JOIN xxxAuditLogMaster b ON b.sSourceNo = a.sTransNox AND b.sEventNme LIKE 'ADD%NEW' AND b.sRemarksx = &quot; + SQLUtil.toSQL(Master().getTable());</span>
+<span class="nc" id="L1640">        lsSQL = MiscUtil.addCondition(lsSQL, &quot; a.sTransNox =  &quot; + SQLUtil.toSQL(Master().getTransactionNo())) ;</span>
+<span class="nc" id="L1641">        ResultSet loRS = poGRider.executeQuery(lsSQL);</span>
+        try {
+<span class="nc bnc" id="L1643" title="All 2 branches missed.">          if (MiscUtil.RecordCount(loRS) &gt; 0L) {</span>
+<span class="nc bnc" id="L1644" title="All 2 branches missed.">            if (loRS.next()) {</span>
+<span class="nc bnc" id="L1645" title="All 4 branches missed.">                if(loRS.getString(&quot;sModified&quot;) != null &amp;&amp; !&quot;&quot;.equals(loRS.getString(&quot;sModified&quot;))){</span>
+<span class="nc bnc" id="L1646" title="All 2 branches missed.">                    if(loRS.getString(&quot;sModified&quot;).length() &gt; 10){</span>
+<span class="nc" id="L1647">                        lsEntry = getSysUser(poGRider.Decrypt(loRS.getString(&quot;sModified&quot;))); </span>
+                    } else {
+<span class="nc" id="L1649">                        lsEntry = getSysUser(loRS.getString(&quot;sModified&quot;)); </span>
+                    }
+                    // Get the LocalDateTime from your result set
+<span class="nc" id="L1652">                    LocalDateTime dModified = loRS.getObject(&quot;dModified&quot;, LocalDateTime.class);</span>
+<span class="nc" id="L1653">                    DateTimeFormatter formatter = DateTimeFormatter.ofPattern(&quot;MM-dd-yyyy HH:mm:ss&quot;);</span>
+<span class="nc" id="L1654">                    lsEntryDate =  dModified.format(formatter);</span>
+                }
+            } 
+          }
+<span class="nc" id="L1658">          MiscUtil.close(loRS);</span>
+<span class="nc" id="L1659">        } catch (SQLException e) {</span>
+<span class="nc" id="L1660">          poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L1661">          poJSON.put(&quot;message&quot;, e.getMessage());</span>
+<span class="nc" id="L1662">          return poJSON;</span>
+<span class="nc" id="L1663">        } </span>
+        
+<span class="nc" id="L1665">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L1666">        poJSON.put(&quot;sCompnyNm&quot;, lsEntry);</span>
+<span class="nc" id="L1667">        poJSON.put(&quot;sEntryDte&quot;, lsEntryDate);</span>
+<span class="nc" id="L1668">        return poJSON;</span>
+    }
+    public String getSysUser(String fsId) throws SQLException, GuanzonException {
+<span class="nc" id="L1671">        String lsEntry = &quot;&quot;;</span>
+<span class="nc" id="L1672">        String lsSQL =   &quot; SELECT b.sCompnyNm from xxxSysUser a &quot; </span>
+                       + &quot; LEFT JOIN Client_Master b ON b.sClientID = a.sEmployNo &quot;;
+<span class="nc" id="L1674">        lsSQL = MiscUtil.addCondition(lsSQL, &quot; a.sUserIDxx =  &quot; + SQLUtil.toSQL(fsId)) ;</span>
+<span class="nc" id="L1675">        ResultSet loRS = poGRider.executeQuery(lsSQL);</span>
+        try {
+<span class="nc bnc" id="L1677" title="All 2 branches missed.">          if (MiscUtil.RecordCount(loRS) &gt; 0L) {</span>
+<span class="nc bnc" id="L1678" title="All 2 branches missed.">            if (loRS.next()) {</span>
+<span class="nc" id="L1679">                lsEntry = loRS.getString(&quot;sCompnyNm&quot;);</span>
+            } 
+          }
+<span class="nc" id="L1682">          MiscUtil.close(loRS);</span>
+<span class="nc" id="L1683">        } catch (SQLException e) {</span>
+<span class="nc" id="L1684">          poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L1685">          poJSON.put(&quot;message&quot;, e.getMessage());</span>
+<span class="nc" id="L1686">        } </span>
+<span class="nc" id="L1687">        return lsEntry;</span>
+    }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

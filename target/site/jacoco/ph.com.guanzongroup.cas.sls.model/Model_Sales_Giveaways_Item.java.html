@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Model_Sales_Giveaways_Item.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-sls</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.sls.model</a> &gt; <span class="el_source">Model_Sales_Giveaways_Item.java</span></div><h1>Model_Sales_Giveaways_Item.java</h1><pre class="source lang-java linenums">/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package ph.com.guanzongroup.cas.sls.model;
+
+import java.sql.SQLException;
+import org.guanzon.appdriver.agent.services.Model;
+import org.guanzon.appdriver.base.GuanzonException;
+import org.guanzon.appdriver.base.MiscUtil;
+import org.guanzon.appdriver.constant.EditMode;
+import org.guanzon.appdriver.constant.Logical;
+import ph.com.guanzongroup.cas.invx.model.Model_Inventory;
+import ph.com.guanzongroup.cas.invx.services.InvModels;
+import org.json.simple.JSONObject;
+
+/**
+ *
+ * @author Arsiela
+ */
+<span class="nc" id="L22">public class Model_Sales_Giveaways_Item extends Model {</span>
+
+    Model_Inventory poInventory;
+    @Override
+    public void initialize() {
+        try {
+<span class="nc" id="L28">            poEntity = MiscUtil.xml2ResultSet(System.getProperty(&quot;sys.default.path.metadata&quot;) + XML, getTable());</span>
+
+<span class="nc" id="L30">            poEntity.last();</span>
+<span class="nc" id="L31">            poEntity.moveToInsertRow();</span>
+
+<span class="nc" id="L33">            MiscUtil.initRowSet(poEntity);</span>
+
+            // assign default values
+<span class="nc" id="L36">            poEntity.updateObject(&quot;nEntryNox&quot;, 0);</span>
+<span class="nc" id="L37">            poEntity.updateObject(&quot;nQuantity&quot;, 0);</span>
+<span class="nc" id="L38">            poEntity.updateString(&quot;cReversex&quot;, &quot;+&quot;);</span>
+            // end - assign default values
+
+<span class="nc" id="L41">            poEntity.insertRow();</span>
+<span class="nc" id="L42">            poEntity.moveToCurrentRow();</span>
+<span class="nc" id="L43">            poEntity.absolute(1);</span>
+
+<span class="nc" id="L45">            ID = &quot;sGAWayCde&quot;;</span>
+<span class="nc" id="L46">            ID2 = &quot;nEntryNox&quot;;</span>
+
+<span class="nc" id="L48">            pnEditMode = EditMode.UNKNOWN;</span>
+<span class="nc" id="L49">        } catch (SQLException e) {</span>
+<span class="nc" id="L50">            logwrapr.severe(e.getMessage());</span>
+<span class="nc" id="L51">            System.exit(1);</span>
+<span class="nc" id="L52">        }</span>
+<span class="nc" id="L53">    }</span>
+
+    public JSONObject setGiveawayCode(String giveawayCode) {
+<span class="nc" id="L56">        return setValue(&quot;sGAWayCde&quot;, giveawayCode);</span>
+    }
+
+    public String getGiveawayCode() {
+<span class="nc" id="L60">        return (String) getValue(&quot;sGAWayCde&quot;);</span>
+    }
+
+    public JSONObject setEntryNo(int entryNo) {
+<span class="nc" id="L64">        return setValue(&quot;nEntryNox&quot;, entryNo);</span>
+    }
+
+    public int getEntryNo() {
+<span class="nc bnc" id="L68" title="All 4 branches missed.">        if (getValue(&quot;nEntryNox&quot;) == null || &quot;&quot;.equals(getValue(&quot;nEntryNox&quot;))) {</span>
+<span class="nc" id="L69">            return 0;</span>
+        }
+<span class="nc" id="L71">        return (int) getValue(&quot;nEntryNox&quot;);</span>
+    }
+
+    public JSONObject setStockId(String stockId) {
+<span class="nc" id="L75">        return setValue(&quot;sStockIDx&quot;, stockId);</span>
+    }
+
+    public String getStockId() {
+<span class="nc" id="L79">        return (String) getValue(&quot;sStockIDx&quot;);</span>
+    }
+
+    public JSONObject setQuantity(int quantity) {
+<span class="nc" id="L83">        return setValue(&quot;nQuantity&quot;, quantity);</span>
+    }
+
+    public int getQuantity() {
+<span class="nc bnc" id="L87" title="All 4 branches missed.">        if (getValue(&quot;nQuantity&quot;) == null || &quot;&quot;.equals(getValue(&quot;nQuantity&quot;))) {</span>
+<span class="nc" id="L88">            return 0;</span>
+        }
+<span class="nc" id="L90">        return (int) getValue(&quot;nQuantity&quot;);</span>
+    }
+
+    public JSONObject setReversed(boolean reversed) {
+<span class="nc bnc" id="L94" title="All 2 branches missed.">        return setValue(&quot;cReversex&quot;, reversed ? &quot;+&quot; : &quot;-&quot;);</span>
+    }
+
+    public boolean isReversed() {
+<span class="nc" id="L98">        return &quot;+&quot;.equals(getValue(&quot;cReversex&quot;));</span>
+    }
+
+    @Override
+    public String getNextCode() {
+<span class="nc" id="L103">        return &quot;&quot;;</span>
+    }
+
+    public Model_Inventory Inventory() throws SQLException, GuanzonException {
+<span class="nc bnc" id="L107" title="All 2 branches missed.">        if (poInventory == null) {</span>
+<span class="nc" id="L108">            poInventory = new InvModels(poGRider).Inventory();</span>
+        }
+<span class="nc bnc" id="L110" title="All 2 branches missed.">        if (!&quot;&quot;.equals((String) getValue(&quot;sStockIDx&quot;))) {</span>
+<span class="nc bnc" id="L111" title="All 2 branches missed.">            if (poInventory.getEditMode() == EditMode.READY</span>
+<span class="nc bnc" id="L112" title="All 2 branches missed.">                    &amp;&amp; poInventory.getStockId().equals((String) getValue(&quot;sStockIDx&quot;))) {</span>
+<span class="nc" id="L113">                return poInventory;</span>
+            } else {
+<span class="nc" id="L115">                poJSON = poInventory.openRecord((String) getValue(&quot;sStockIDx&quot;));</span>
+
+<span class="nc bnc" id="L117" title="All 2 branches missed.">                if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L118">                    return poInventory;</span>
+                } else {
+<span class="nc" id="L120">                    poInventory.initialize();</span>
+<span class="nc" id="L121">                    return poInventory;</span>
+                }
+            }
+        } else {
+<span class="nc" id="L125">            poInventory.initialize();</span>
+<span class="nc" id="L126">            return poInventory;</span>
+        }
+    }
+
+}
+
+
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

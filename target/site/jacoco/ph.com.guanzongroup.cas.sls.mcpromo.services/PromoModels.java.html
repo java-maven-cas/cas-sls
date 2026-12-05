@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PromoModels.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-sls</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.sls.mcpromo.services</a> &gt; <span class="el_source">PromoModels.java</span></div><h1>PromoModels.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.sls.mcpromo.services;
+
+import org.guanzon.appdriver.agent.services.Model;
+import org.guanzon.appdriver.base.GRiderCAS;
+import ph.com.guanzongroup.cas.sls.mcpromo.model.Model_Sales_Promotion_Master;
+import ph.com.guanzongroup.cas.sls.mcpromo.model.Model_Sales_Promotion_Province;
+import ph.com.guanzongroup.cas.sls.mcpromo.model.Model_Sales_Promotion_Branch_Area;
+import ph.com.guanzongroup.cas.sls.mcpromo.model.Model_Sales_Promotion_Brand;
+import ph.com.guanzongroup.cas.sls.mcpromo.model.Model_Sales_Promotion_Model;
+import ph.com.guanzongroup.cas.sls.mcpromo.model.Model_Sales_Promotion_Model_Exception;
+import ph.com.guanzongroup.cas.sls.mcpromo.model.Model_Sales_Promotion_GiveAway_Item;
+
+/**
+ * Creates the MC promo models (same method names, metadata and tables as
+ * cas-sales' PromoModels). Each call gives a new model.
+ */
+public class PromoModels {
+
+    private final GRiderCAS poGRider;
+
+<span class="fc" id="L21">    public PromoModels(GRiderCAS applicationDriver) {</span>
+<span class="fc" id="L22">        poGRider = applicationDriver;</span>
+<span class="fc" id="L23">    }</span>
+
+    public Model_Sales_Promotion_Master SalesPromotionMaster() {
+<span class="fc" id="L26">        return init(new Model_Sales_Promotion_Master(), &quot;SalesPromotionMaster&quot;, &quot;Model_Sales_Promotion_Master&quot;, &quot;Sales_Promotion_Master&quot;);</span>
+    }
+
+    public Model_Sales_Promotion_Province SalesPromotionProvince() {
+<span class="nc" id="L30">        return init(new Model_Sales_Promotion_Province(), &quot;SalesPromotionProvince&quot;, &quot;Model_Sales_Promotion_Province&quot;, &quot;Sales_Promotion_Province&quot;);</span>
+    }
+
+    public Model_Sales_Promotion_Branch_Area SalesPromotionBranchArea() {
+<span class="nc" id="L34">        return init(new Model_Sales_Promotion_Branch_Area(), &quot;SalesPromotionBranchArea&quot;, &quot;Model_Sales_Promotion_Branch_Area&quot;, &quot;Sales_Promotion_Branch_Area&quot;);</span>
+    }
+
+    public Model_Sales_Promotion_Brand SalesPromotionBrand() {
+<span class="nc" id="L38">        return init(new Model_Sales_Promotion_Brand(), &quot;SalesPromotionBrand&quot;, &quot;Model_Sales_Promotion_Brand&quot;, &quot;Sales_Promotion_Brand&quot;);</span>
+    }
+
+    public Model_Sales_Promotion_Model SalesPromotionModel() {
+<span class="nc" id="L42">        return init(new Model_Sales_Promotion_Model(), &quot;SalesPromotionModel&quot;, &quot;Model_Sales_Promotion_Model&quot;, &quot;Sales_Promotion_Model&quot;);</span>
+    }
+
+    public Model_Sales_Promotion_Model_Exception SalesPromotionModelException() {
+<span class="nc" id="L46">        return init(new Model_Sales_Promotion_Model_Exception(), &quot;SalesPromotionModelException&quot;, &quot;Model_Sales_Promotion_Model_Exception&quot;, &quot;Sales_Promotion_Model_Exception&quot;);</span>
+    }
+
+    public Model_Sales_Promotion_GiveAway_Item SalesPromotionGiveAwayItem() {
+<span class="nc" id="L50">        return init(new Model_Sales_Promotion_GiveAway_Item(), &quot;SalesPromotionGiveAwayItem&quot;, &quot;Model_Sales_Promotion_GiveAway_Item&quot;, &quot;Sales_Promotion_GiveAway_Item&quot;);</span>
+    }
+
+    private &lt;T extends Model&gt; T init(T foModel, String fsName, String fsXML, String fsTable) {
+<span class="pc bpc" id="L54" title="1 of 2 branches missed.">        if (poGRider == null) {</span>
+<span class="fc" id="L55">            System.err.println(&quot;PromoModels.&quot; + fsName + &quot;: Application driver is not set.&quot;);</span>
+<span class="fc" id="L56">            return null;</span>
+        }
+<span class="nc" id="L58">        foModel.setApplicationDriver(poGRider);</span>
+<span class="nc" id="L59">        foModel.setXML(fsXML);</span>
+<span class="nc" id="L60">        foModel.setTableName(fsTable);</span>
+<span class="nc" id="L61">        foModel.initialize();</span>
+<span class="nc" id="L62">        return foModel;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Model_Sales_Promotion_Model_Exception.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-sls</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.sls.mcpromo.model</a> &gt; <span class="el_source">Model_Sales_Promotion_Model_Exception.java</span></div><h1>Model_Sales_Promotion_Model_Exception.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.sls.mcpromo.model;
+
+import java.sql.SQLException;
+import org.guanzon.appdriver.agent.services.Model;
+import org.guanzon.appdriver.base.GuanzonException;
+import org.guanzon.appdriver.base.MiscUtil;
+import org.guanzon.appdriver.constant.EditMode;
+import org.guanzon.appdriver.agent.services.ReferenceCache;
+import org.guanzon.appdriver.constant.RecordStatus;
+import ph.com.guanzongroup.cas.param.model.Model_Model;
+import org.json.simple.JSONObject;
+
+<span class="nc" id="L13">public class Model_Sales_Promotion_Model_Exception extends Model {</span>
+
+    private Model_Model poModel;
+
+    @Override
+    public void initialize() {
+        try {
+<span class="nc" id="L20">            poEntity = MiscUtil.xml2ResultSet(System.getProperty(&quot;sys.default.path.metadata&quot;) + XML, getTable());</span>
+
+<span class="nc" id="L22">            poEntity.last();</span>
+<span class="nc" id="L23">            poEntity.moveToInsertRow();</span>
+
+<span class="nc" id="L25">            MiscUtil.initRowSet(poEntity);</span>
+
+            //assign default values
+<span class="nc" id="L28">            poEntity.updateObject(&quot;nEntryNox&quot;, 1);</span>
+<span class="nc" id="L29">            poEntity.updateString(&quot;cActivexx&quot;, RecordStatus.ACTIVE);</span>
+
+            //end - assign default values
+<span class="nc" id="L32">            poEntity.insertRow();</span>
+<span class="nc" id="L33">            poEntity.moveToCurrentRow();</span>
+
+<span class="nc" id="L35">            poEntity.absolute(1);</span>
+
+<span class="nc" id="L37">            ID = poEntity.getMetaData().getColumnLabel(1);</span>
+<span class="nc" id="L38">            ID2 = poEntity.getMetaData().getColumnLabel(2);</span>
+
+<span class="nc" id="L40">            pnEditMode = EditMode.UNKNOWN;</span>
+<span class="nc" id="L41">        } catch (SQLException e) {</span>
+<span class="nc" id="L42">            logwrapr.severe(e.getMessage());</span>
+<span class="nc" id="L43">            System.exit(1);</span>
+<span class="nc" id="L44">        }</span>
+<span class="nc" id="L45">    }</span>
+
+    public JSONObject setPromoID(String promoID) {
+<span class="nc" id="L48">        return setValue(&quot;sPromIDxx&quot;, promoID);</span>
+    }
+
+    public String getPromoID() {
+<span class="nc" id="L52">        return (String) getValue(&quot;sPromIDxx&quot;);</span>
+    }
+
+    public JSONObject setEntryNo(int entryNo) {
+<span class="nc" id="L56">        return setValue(&quot;nEntryNox&quot;, entryNo);</span>
+    }
+
+    public int getEntryNo() {
+<span class="nc" id="L60">        return (int) getValue(&quot;nEntryNox&quot;);</span>
+    }
+
+    public JSONObject setModelID(String modelID) {
+<span class="nc" id="L64">        return setValue(&quot;sModelIDx&quot;, modelID);</span>
+    }
+
+    public String getModelID() {
+<span class="nc" id="L68">        return (String) getValue(&quot;sModelIDx&quot;);</span>
+    }
+
+    public JSONObject setActive(String active) {
+<span class="nc" id="L72">        return setValue(&quot;cActivexx&quot;, active);</span>
+    }
+
+    public String getActive() {
+<span class="nc" id="L76">        return (String) getValue(&quot;cActivexx&quot;);</span>
+    }
+
+    public JSONObject isWithActive(boolean isWithActive) {
+<span class="nc bnc" id="L80" title="All 2 branches missed.">        return setValue(&quot;cActivexx&quot;, isWithActive == true ? &quot;1&quot; : &quot;0&quot;);</span>
+    }
+
+    public boolean isWithActive() {
+<span class="nc" id="L84">        return &quot;1&quot;.equals((String) getValue(&quot;cActivexx&quot;));</span>
+    }
+    @Override
+    public String getNextCode() {
+<span class="nc" id="L88">        return &quot;&quot;;</span>
+    }
+
+    public Model_Model Model() throws SQLException, GuanzonException {
+<span class="nc bnc" id="L92" title="All 2 branches missed.">        if (poModel == null) {</span>
+<span class="nc" id="L93">            poModel = new Model_Model();</span>
+<span class="nc" id="L94">            poModel.setApplicationDriver(poGRider);</span>
+<span class="nc" id="L95">            poModel.setXML(&quot;Model_Model&quot;);</span>
+<span class="nc" id="L96">            poModel.setTableName(&quot;Model&quot;);</span>
+<span class="nc" id="L97">            poModel.initialize();</span>
+        }
+
+<span class="nc bnc" id="L100" title="All 2 branches missed.">        String modelID = getValue(&quot;sModelIDx&quot;) == null ? &quot;&quot; : (String) getValue(&quot;sModelIDx&quot;);</span>
+
+<span class="nc bnc" id="L102" title="All 2 branches missed.">        if (!&quot;&quot;.equals(modelID)) {</span>
+<span class="nc bnc" id="L103" title="All 2 branches missed.">            if (poModel.getEditMode() == EditMode.READY</span>
+<span class="nc bnc" id="L104" title="All 2 branches missed.">                    &amp;&amp; poModel.getModelId().equals(modelID)) {</span>
+<span class="nc" id="L105">                return poModel;</span>
+            } else {
+<span class="nc bnc" id="L107" title="All 2 branches missed.">                if (ReferenceCache.tryLoad(&quot;Model&quot;, modelID, poModel)) {</span>
+<span class="nc" id="L108">                    return poModel;</span>
+                }
+
+<span class="nc" id="L111">                poJSON = poModel.openRecord(modelID);</span>
+
+<span class="nc bnc" id="L113" title="All 2 branches missed.">                if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L114">                    ReferenceCache.store(&quot;Model&quot;, modelID, poModel);</span>
+<span class="nc" id="L115">                    return poModel;</span>
+                } else {
+<span class="nc" id="L117">                    poModel.initialize();</span>
+<span class="nc" id="L118">                    return poModel;</span>
+                }
+            }
+        } else {
+<span class="nc" id="L122">            poModel.initialize();</span>
+<span class="nc" id="L123">            return poModel;</span>
+        }
+    }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

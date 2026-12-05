@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SalesModels.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-sls</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.sls.services</a> &gt; <span class="el_source">SalesModels.java</span></div><h1>SalesModels.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.sls.services;
+
+import ph.com.guanzongroup.cas.sls.model.Model_Vsp_Master;
+import ph.com.guanzongroup.cas.sls.model.Model_Vehicle_Release_Master;
+import ph.com.guanzongroup.cas.sls.model.Model_Sales_Commitment_Detail;
+import org.guanzon.appdriver.agent.services.Model;
+import org.guanzon.appdriver.base.GRiderCAS;
+import ph.com.guanzongroup.cas.sls.model.Model_Sales_Inquiry_Master;
+import ph.com.guanzongroup.cas.sls.model.Model_Sales_Inquiry_Detail;
+import ph.com.guanzongroup.cas.sls.model.Model_Sales_Inquiry_Sources;
+import ph.com.guanzongroup.cas.sls.model.Model_Salesman;
+import ph.com.guanzongroup.cas.sls.model.Model_Sales_Agent;
+import ph.com.guanzongroup.cas.sls.model.Model_Sales_Giveaways_Master;
+import ph.com.guanzongroup.cas.sls.model.Model_Sales_Giveaways_Item;
+import ph.com.guanzongroup.cas.sls.model.Model_Sales_Inquiry_Requirements;
+import ph.com.guanzongroup.cas.sls.model.Model_Bank_Application;
+import ph.com.guanzongroup.cas.sls.model.Model_Requirement_Source;
+import ph.com.guanzongroup.cas.sls.model.Model_Requirement_Source_PerGroup;
+import ph.com.guanzongroup.cas.sls.model.Model_Customer_Inquiry_FollowUp;
+import ph.com.guanzongroup.cas.sls.model.Model_Sales_Commitment_Master;
+import ph.com.guanzongroup.cas.sls.model.Model_Sales_Reservation_Master;
+import ph.com.guanzongroup.cas.sls.model.Model_Sales_Reservation_Detail;
+
+/**
+ * Creates the sales models (same method names, metadata and tables as
+ * cas-sales' SalesModels; commitment detail, VSP and vehicle release are not
+ * here yet). Each call gives a new model: the old factory kept one per
+ * factory.
+ */
+public class SalesModels {
+
+    private final GRiderCAS poGRider;
+
+<span class="fc" id="L34">    public SalesModels(GRiderCAS applicationDriver) {</span>
+<span class="fc" id="L35">        poGRider = applicationDriver;</span>
+<span class="fc" id="L36">    }</span>
+
+    public Model_Sales_Inquiry_Master SalesInquiryMaster() {
+<span class="fc" id="L39">        return init(new Model_Sales_Inquiry_Master(), &quot;SalesInquiryMaster&quot;, &quot;Model_Sales_Inquiry_Master&quot;, &quot;Sales_Inquiry_Master&quot;);</span>
+    }
+
+    public Model_Sales_Inquiry_Detail SalesInquiryDetails() {
+<span class="nc" id="L43">        return init(new Model_Sales_Inquiry_Detail(), &quot;SalesInquiryDetails&quot;, &quot;Model_Sales_Inquiry_Detail&quot;, &quot;Sales_Inquiry_Detail&quot;);</span>
+    }
+
+    public Model_Sales_Inquiry_Sources SalesInquirySources() {
+<span class="nc" id="L47">        return init(new Model_Sales_Inquiry_Sources(), &quot;SalesInquirySources&quot;, &quot;Model_Sales_Inquiry_Sources&quot;, &quot;Sales_Inquiry_Sources&quot;);</span>
+    }
+
+    public Model_Salesman Salesman() {
+<span class="nc" id="L51">        return init(new Model_Salesman(), &quot;Salesman&quot;, &quot;Model_Salesman&quot;, &quot;Salesman&quot;);</span>
+    }
+
+    public Model_Sales_Agent SalesAgent() {
+<span class="nc" id="L55">        return init(new Model_Sales_Agent(), &quot;SalesAgent&quot;, &quot;Model_Sales_Agent&quot;, &quot;Sales_Agent&quot;);</span>
+    }
+
+    public Model_Sales_Giveaways_Master SalesGiveawaysMaster() {
+<span class="nc" id="L59">        return init(new Model_Sales_Giveaways_Master(), &quot;SalesGiveawaysMaster&quot;, &quot;Model_Sales_Giveaways_Master&quot;, &quot;Sales_Giveaways_Master&quot;);</span>
+    }
+
+    public Model_Sales_Giveaways_Item SalesGiveawaysItem() {
+<span class="nc" id="L63">        return init(new Model_Sales_Giveaways_Item(), &quot;SalesGiveawaysItem&quot;, &quot;Model_Sales_Giveaways_Item&quot;, &quot;Sales_Giveaways_Item&quot;);</span>
+    }
+
+    public Model_Sales_Inquiry_Requirements SalesInquiryRequirements() {
+<span class="nc" id="L67">        return init(new Model_Sales_Inquiry_Requirements(), &quot;SalesInquiryRequirements&quot;, &quot;Model_Sales_Inquiry_Requirements&quot;, &quot;Sales_Inquiry_Requirements&quot;);</span>
+    }
+
+    public Model_Bank_Application BankApplication() {
+<span class="nc" id="L71">        return init(new Model_Bank_Application(), &quot;BankApplication&quot;, &quot;Model_Bank_Application&quot;, &quot;Bank_Application&quot;);</span>
+    }
+
+    public Model_Requirement_Source RequirementSource() {
+<span class="nc" id="L75">        return init(new Model_Requirement_Source(), &quot;RequirementSource&quot;, &quot;Model_Requirement_Source&quot;, &quot;Requirement_Source&quot;);</span>
+    }
+
+    public Model_Requirement_Source_PerGroup RequirementSourcePerGroup() {
+<span class="nc" id="L79">        return init(new Model_Requirement_Source_PerGroup(), &quot;RequirementSourcePerGroup&quot;, &quot;Model_Requirement_Source_PerGroup&quot;, &quot;Requirement_Source_PerGroup&quot;);</span>
+    }
+
+    public Model_Customer_Inquiry_FollowUp CustomerInquiryFollowUp() {
+<span class="nc" id="L83">        return init(new Model_Customer_Inquiry_FollowUp(), &quot;CustomerInquiryFollowUp&quot;, &quot;Model_Customer_Inquiry_FollowUp&quot;, &quot;Customer_Inquiry_FollowUp&quot;);</span>
+    }
+
+    public Model_Sales_Commitment_Master SalesCommitmentMaster() {
+<span class="nc" id="L87">        return init(new Model_Sales_Commitment_Master(), &quot;SalesCommitmentMaster&quot;, &quot;Model_Sales_Commitment_Master&quot;, &quot;Sales_Commitment_Master&quot;);</span>
+    }
+
+    public Model_Sales_Commitment_Detail SalesCommitmentDetail() {
+<span class="fc" id="L91">        return init(new Model_Sales_Commitment_Detail(), &quot;SalesCommitmentDetail&quot;, &quot;Model_Sales_Commitment_Detail&quot;, &quot;Sales_Commitment_Detail&quot;);</span>
+    }
+
+    public Model_Vehicle_Release_Master VehicleReleaseMaster() {
+<span class="fc" id="L95">        return init(new Model_Vehicle_Release_Master(), &quot;VehicleReleaseMaster&quot;, &quot;Model_Vehicle_Release_Master&quot;, &quot;Vehicle_Release_Master&quot;);</span>
+    }
+
+    public Model_Vsp_Master VspMaster() {
+<span class="fc" id="L99">        return init(new Model_Vsp_Master(), &quot;VspMaster&quot;, &quot;Model_Vsp_Master&quot;, &quot;Vsp_Master&quot;);</span>
+    }
+
+    public Model_Sales_Reservation_Master Sales_Reservation_Master() {
+<span class="fc" id="L103">        return init(new Model_Sales_Reservation_Master(), &quot;Sales_Reservation_Master&quot;, &quot;Model_Sales_Reservation_Master&quot;, &quot;Sales_Reservation_Master&quot;);</span>
+    }
+
+    public Model_Sales_Reservation_Detail Sales_Reservation_Detail() {
+<span class="nc" id="L107">        return init(new Model_Sales_Reservation_Detail(), &quot;Sales_Reservation_Detail&quot;, &quot;Model_Sales_Reservation_Detail&quot;, &quot;Sales_Reservation_Detail&quot;);</span>
+    }
+
+    private &lt;T extends Model&gt; T init(T foModel, String fsName, String fsXML, String fsTable) {
+<span class="pc bpc" id="L111" title="1 of 2 branches missed.">        if (poGRider == null) {</span>
+<span class="fc" id="L112">            System.err.println(&quot;SalesModels.&quot; + fsName + &quot;: Application driver is not set.&quot;);</span>
+<span class="fc" id="L113">            return null;</span>
+        }
+<span class="nc" id="L115">        foModel.setApplicationDriver(poGRider);</span>
+<span class="nc" id="L116">        foModel.setXML(fsXML);</span>
+<span class="nc" id="L117">        foModel.setTableName(fsTable);</span>
+<span class="nc" id="L118">        foModel.initialize();</span>
+<span class="nc" id="L119">        return foModel;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

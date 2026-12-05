@@ -1,0 +1,586 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Model_Sales_Commitment_Master.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-sls</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.sls.model</a> &gt; <span class="el_source">Model_Sales_Commitment_Master.java</span></div><h1>Model_Sales_Commitment_Master.java</h1><pre class="source lang-java linenums">/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package ph.com.guanzongroup.cas.sls.model;
+
+import java.sql.SQLException;
+import java.time.LocalDate;
+import java.util.Date;
+import org.guanzon.appdriver.agent.services.Model;
+import org.guanzon.appdriver.agent.services.ReferenceCache;
+import org.guanzon.appdriver.base.GuanzonException;
+import org.guanzon.appdriver.base.MiscUtil;
+import org.guanzon.appdriver.constant.EditMode;
+import ph.com.guanzongroup.cas.clt.model.Model_Client_Address;
+import ph.com.guanzongroup.cas.clt.model.Model_Client_Master;
+import ph.com.guanzongroup.cas.clt.services.ClientModels;
+import ph.com.guanzongroup.cas.param.model.Model_Banks;
+import ph.com.guanzongroup.cas.param.model.Model_Branch;
+import ph.com.guanzongroup.cas.param.model.Model_Category;
+import ph.com.guanzongroup.cas.param.model.Model_Company;
+import ph.com.guanzongroup.cas.param.model.Model_Industry;
+import ph.com.guanzongroup.cas.param.model.Model_Term;
+import ph.com.guanzongroup.cas.param.services.ParamModels;
+import org.json.simple.JSONObject;
+import ph.com.guanzongroup.cas.sls.services.SalesModels;
+import ph.com.guanzongroup.cas.sls.status.BankApplicationStatus;
+
+/**
+ *
+ * @author Arsiela
+ */
+<span class="nc" id="L34">public class Model_Sales_Commitment_Master extends Model {</span>
+    
+<span class="nc" id="L36">    String psClientType = &quot;&quot;;</span>
+<span class="nc" id="L37">    String psIndustry = &quot;&quot;;</span>
+<span class="nc" id="L38">    String psCompany = &quot;&quot;;</span>
+<span class="nc" id="L39">    String psCategory = &quot;&quot;;</span>
+    
+    //reference objects
+    Model_Industry poIndustry;
+    Model_Company poCompany;
+    Model_Category poCategory;
+    Model_Term poTerm;
+    Model_Client_Master poClient;
+    Model_Sales_Inquiry_Master poSalesInquiry;
+    Model_Client_Address poClientAddress;
+    Model_Banks poBank;
+
+    @Override
+    public void initialize() {
+        try {
+<span class="nc" id="L54">            poEntity = MiscUtil.xml2ResultSet(System.getProperty(&quot;sys.default.path.metadata&quot;) + XML, getTable());</span>
+
+<span class="nc" id="L56">            poEntity.last();</span>
+<span class="nc" id="L57">            poEntity.moveToInsertRow();</span>
+
+<span class="nc" id="L59">            MiscUtil.initRowSet(poEntity);</span>
+            
+<span class="nc" id="L61">            poEntity.updateObject(&quot;dTransact&quot;, poGRider.getServerDate());</span>
+<span class="nc" id="L62">            poEntity.updateNull(&quot;dModified&quot;);</span>
+<span class="nc" id="L63">            poEntity.updateNull(&quot;dAppliedx&quot;);</span>
+<span class="nc" id="L64">            poEntity.updateNull(&quot;dApproved&quot;);</span>
+<span class="nc" id="L65">            poEntity.updateNull(&quot;dDueDatex&quot;);</span>
+            
+<span class="nc" id="L67">            poEntity.updateString(&quot;cIssuerxx&quot;, &quot;0&quot;);</span>
+<span class="nc" id="L68">            poEntity.updateString(&quot;cPayModex&quot;, &quot;0&quot;);</span>
+<span class="nc" id="L69">            poEntity.updateString(&quot;cTranStat&quot;, &quot;0&quot;);</span>
+<span class="nc" id="L70">            poEntity.updateObject(&quot;nEntryNox&quot;, 0);</span>
+<span class="nc" id="L71">            poEntity.updateString(&quot;cTranStat&quot;, BankApplicationStatus.OPEN);</span>
+            
+<span class="nc" id="L73">            poEntity.updateObject(&quot;nSalesAmt&quot;, 0.0000);</span>
+<span class="nc" id="L74">            poEntity.updateObject(&quot;nTranTotl&quot;, 0.0000);</span>
+<span class="nc" id="L75">            poEntity.updateObject(&quot;nTWithHld&quot;, 0.0000);</span>
+<span class="nc" id="L76">            poEntity.updateObject(&quot;nVATAmtxx&quot;, 0.0000);</span>
+<span class="nc" id="L77">            poEntity.updateObject(&quot;nVATExmpt&quot;, 0.0000);</span>
+<span class="nc" id="L78">            poEntity.updateObject(&quot;nVATRatex&quot;, 0.0000);</span>
+<span class="nc" id="L79">            poEntity.updateObject(&quot;nVATSales&quot;, 0.0000);</span>
+<span class="nc" id="L80">            poEntity.updateObject(&quot;nWTaxRate&quot;, 0.0000);</span>
+            
+<span class="nc" id="L82">            psClientType = &quot;0&quot;;</span>
+            //end - assign default values
+
+<span class="nc" id="L85">            poEntity.insertRow();</span>
+<span class="nc" id="L86">            poEntity.moveToCurrentRow();</span>
+<span class="nc" id="L87">            poEntity.absolute(1);</span>
+
+<span class="nc" id="L89">            ID = &quot;sTransNox&quot;;</span>
+
+            //initialize reference objects
+
+            
+//            end - initialize reference objects
+
+<span class="nc" id="L96">            pnEditMode = EditMode.UNKNOWN;</span>
+<span class="nc" id="L97">        } catch (SQLException e) {</span>
+<span class="nc" id="L98">            logwrapr.severe(e.getMessage());</span>
+<span class="nc" id="L99">            System.exit(1);</span>
+<span class="nc" id="L100">        }</span>
+<span class="nc" id="L101">    }</span>
+
+    public JSONObject setTransactionNo(String transactionNo) {
+<span class="nc" id="L104">        return setValue(&quot;sTransNox&quot;, transactionNo);</span>
+    }
+
+    public String getTransactionNo() {
+<span class="nc" id="L108">        return (String) getValue(&quot;sTransNox&quot;);</span>
+    }
+    
+    public JSONObject setTransactionDate(Date transactionDate) {
+<span class="nc" id="L112">        return setValue(&quot;dTransact&quot;, transactionDate);</span>
+    }
+
+    public Date getTransactionDate() {
+<span class="nc" id="L116">        return (Date) getValue(&quot;dTransact&quot;);</span>
+    }
+    
+    
+    public JSONObject setAppliedDate(Date appliedDate) {
+<span class="nc" id="L121">        return setValue(&quot;dAppliedx&quot;, appliedDate);</span>
+    }
+
+    public Date getAppliedDate() {
+<span class="nc" id="L125">        return (Date) getValue(&quot;dAppliedx&quot;);</span>
+    }
+    
+    public JSONObject setApprovedDate(Date approvedDate) {
+<span class="nc" id="L129">        java.sql.Date date = new java.sql.Date(approvedDate.getTime());</span>
+<span class="nc" id="L130">        return setValue(&quot;dApproved&quot;, date);</span>
+    }
+
+    public Date getApprovedDate() {
+<span class="nc" id="L134">        return (Date) getValue(&quot;dApproved&quot;);</span>
+    }
+    
+    public JSONObject setDueDate(Date dueDate) {
+<span class="nc" id="L138">        return setValue(&quot;dDueDatex&quot;, dueDate);</span>
+    }
+
+    public Date getDueDate() {
+<span class="nc" id="L142">        return (Date) getValue(&quot;dDueDatex&quot;);</span>
+    }
+
+    public JSONObject setPaymentMode(String paymentMode) {
+<span class="nc" id="L146">        return setValue(&quot;cPayModex&quot;, paymentMode);</span>
+    }
+
+    public String getPaymentMode() {
+<span class="nc" id="L150">        return (String) getValue(&quot;cPayModex&quot;);</span>
+    }
+
+    public JSONObject setSourceCode(String sourceCode) {
+<span class="nc" id="L154">        return setValue(&quot;sSourceCd&quot;, sourceCode);</span>
+    }
+
+    public String getSourceCode() {
+<span class="nc" id="L158">        return (String) getValue(&quot;sSourceCd&quot;);</span>
+    }
+
+    public JSONObject setSourceNo(String sourceNo) {
+<span class="nc" id="L162">        return setValue(&quot;sSourceNo&quot;, sourceNo);</span>
+    }
+
+    public String getSourceNo() {
+<span class="nc" id="L166">        return (String) getValue(&quot;sSourceNo&quot;);</span>
+    }
+    
+    public JSONObject setClientId(String clientId) {
+<span class="nc" id="L170">        return setValue(&quot;sClientID&quot;, clientId);</span>
+    }
+
+    public String getClientId() {
+<span class="nc" id="L174">        return (String) getValue(&quot;sClientID&quot;);</span>
+    }
+    
+    public JSONObject setRemarks(String remarks) {
+<span class="nc" id="L178">        return setValue(&quot;sRemarksx&quot;, remarks);</span>
+    }
+
+    public String getRemarks() {
+<span class="nc" id="L182">        return (String) getValue(&quot;sRemarksx&quot;);</span>
+    }
+
+    public JSONObject setIssuer(String issuer) {
+<span class="nc" id="L186">        return setValue(&quot;cIssuerxx&quot;, issuer);</span>
+    }
+
+    public String getIssuer() {
+<span class="nc" id="L190">        return (String) getValue(&quot;cIssuerxx&quot;);</span>
+    }
+
+    public JSONObject setBankId(String bankId) {
+<span class="nc" id="L194">        return setValue(&quot;sIssuerID&quot;, bankId);</span>
+    }
+
+    public String getBankId() {
+<span class="nc" id="L198">        return (String) getValue(&quot;sIssuerID&quot;);</span>
+    }
+
+    public JSONObject setATDNumber(String ATDNumber) {
+<span class="nc" id="L202">        return setValue(&quot;sATDNumbr&quot;, ATDNumber);</span>
+    }
+
+    public String getATDNumber() {
+<span class="nc" id="L206">        return (String) getValue(&quot;sATDNumbr&quot;);</span>
+    }
+
+    public JSONObject setPONumber(String PONumber) {
+<span class="nc" id="L210">        return setValue(&quot;sPONumber&quot;, PONumber);</span>
+    }
+
+    public String getPONumber() {
+<span class="nc" id="L214">        return (String) getValue(&quot;sPONumber&quot;);</span>
+    }
+
+    public JSONObject setTermCode(String termCode) {
+<span class="nc" id="L218">        return setValue(&quot;sTermCode&quot;, termCode);</span>
+    }
+
+    public String getTermCode() {
+<span class="nc" id="L222">        return (String) getValue(&quot;sTermCode&quot;);</span>
+    }
+
+    public JSONObject setEntryNo(int entryNo) {
+<span class="nc" id="L226">        return setValue(&quot;nEntryNox&quot;, entryNo);</span>
+    }
+
+    public int getEntryNo() {
+<span class="nc bnc" id="L230" title="All 4 branches missed.">        if (getValue(&quot;nEntryNox&quot;) == null || &quot;&quot;.equals(getValue(&quot;nEntryNox&quot;))) {</span>
+<span class="nc" id="L231">            return 0;</span>
+        }
+<span class="nc" id="L233">        return (int) getValue(&quot;nEntryNox&quot;);</span>
+    }
+
+    public JSONObject setTransactionStatus(String transactionStatus) {
+<span class="nc" id="L237">        return setValue(&quot;cTranStat&quot;, transactionStatus);</span>
+    }
+
+    public String getTransactionStatus() {
+<span class="nc" id="L241">        return (String) getValue(&quot;cTranStat&quot;);</span>
+    }
+    
+    public JSONObject setModifyingId(String modifiedBy) {
+<span class="nc" id="L245">        return setValue(&quot;sModified&quot;, modifiedBy);</span>
+    }
+
+    public String getModifyingId() {
+<span class="nc" id="L249">        return (String) getValue(&quot;sModified&quot;);</span>
+    }
+
+    public JSONObject setModifiedDate(Date modifiedDate) {
+<span class="nc" id="L253">        return setValue(&quot;dModified&quot;, modifiedDate);</span>
+    }
+
+    public Date getModifiedDate() {
+<span class="nc" id="L257">        return (Date) getValue(&quot;dModified&quot;);</span>
+    }
+    
+    public JSONObject setTransactionTotal(double transactionTotal) {
+<span class="nc" id="L261">        return setValue(&quot;nTranTotl&quot;, transactionTotal);</span>
+    }
+
+    public double getTransactionTotal() {
+<span class="nc" id="L265">        return Double.parseDouble(String.valueOf(getValue(&quot;nTranTotl&quot;)));</span>
+    }
+
+    public JSONObject setSalesAmount(double salesAmount) {
+<span class="nc" id="L269">        return setValue(&quot;nSalesAmt&quot;, salesAmount);</span>
+    }
+
+    public double getSalesAmount() {
+<span class="nc" id="L273">        return Double.parseDouble(String.valueOf(getValue(&quot;nSalesAmt&quot;)));</span>
+    }
+
+    public JSONObject setWithholdingTax(double withTaxTotal) {
+<span class="nc" id="L277">        return setValue(&quot;nTWithHld&quot;, withTaxTotal);</span>
+    }
+
+    public double getWithholdingTax(){
+<span class="nc" id="L281">        return Double.parseDouble(String.valueOf(getValue(&quot;nTWithHld&quot;)));</span>
+    }
+
+    public JSONObject setVATSale(double VATSale) {
+<span class="nc" id="L285">        return setValue(&quot;nVATSales&quot;, VATSale);</span>
+    }
+
+    public double getVATSale() {
+<span class="nc" id="L289">        return Double.parseDouble(String.valueOf(getValue(&quot;nVATSales&quot;)));</span>
+    }
+    
+    public JSONObject setVATAmount(double vatAmount) {
+<span class="nc" id="L293">        return setValue(&quot;nVATAmtxx&quot;, vatAmount);</span>
+    }
+
+    public double getVATAmount() {
+<span class="nc" id="L297">        return Double.parseDouble(String.valueOf(getValue(&quot;nVATAmtxx&quot;)));</span>
+    }
+
+    public JSONObject setVATExmpt(double vatExmpt) {
+<span class="nc" id="L301">        return setValue(&quot;nVATExmpt&quot;, vatExmpt);</span>
+    }
+
+    public double getVATExmpt() {
+<span class="nc" id="L305">        return Double.parseDouble(String.valueOf(getValue(&quot;nVATExmpt&quot;)));</span>
+    }
+
+    public JSONObject setVATRates(double vatRates) {
+<span class="nc" id="L309">        return setValue(&quot;nVATRatex&quot;, vatRates);</span>
+    }
+
+    public double getVATRates() {
+<span class="nc" id="L313">        return Double.parseDouble(String.valueOf(getValue(&quot;nVATRatex&quot;)));</span>
+    }
+
+    public JSONObject setWTaxRate(double wtaxRate) {
+<span class="nc" id="L317">        return setValue(&quot;nWTaxRate&quot;, wtaxRate);</span>
+    }
+
+    public double getWTaxRate() {
+<span class="nc" id="L321">        return Double.parseDouble(String.valueOf(getValue(&quot;nWTaxRate&quot;)));</span>
+    }
+    
+    public void setClientType(String clientType){
+<span class="nc" id="L325">        psClientType = clientType;</span>
+<span class="nc" id="L326">    }</span>
+    
+    public String getClientType(){
+<span class="nc" id="L329">        return psClientType;</span>
+    }
+
+    public void setIndustryId(String industryId) {
+<span class="nc" id="L333">        psIndustry = industryId;</span>
+<span class="nc" id="L334">    }</span>
+
+    public String getIndustryId() {
+<span class="nc" id="L337">        return psIndustry;</span>
+    }
+    
+    public void setCompanyId(String companyId) {
+<span class="nc" id="L341">        psCompany = companyId;</span>
+<span class="nc" id="L342">    }</span>
+
+    public String getCompanyId() {
+<span class="nc" id="L345">        return psCompany;</span>
+    }
+
+    public void setCategoryCode(String categoryCode) {
+<span class="nc" id="L349">        psCategory = categoryCode;</span>
+<span class="nc" id="L350">    }</span>
+
+    public String getCategoryCode() {
+<span class="nc" id="L353">        return psCategory;</span>
+    }
+
+    @Override
+    public String getNextCode() {
+<span class="nc" id="L358">        return MiscUtil.getNextCode(this.getTable(), ID, true, poGRider.getGConnection().getConnection(), poGRider.getBranchCode());</span>
+    }
+
+    //reference object models
+    public Model_Industry Industry() throws SQLException, GuanzonException {
+<span class="nc bnc" id="L363" title="All 2 branches missed.">        if (poIndustry == null) {</span>
+<span class="nc" id="L364">            poIndustry = new ParamModels(poGRider).Industry();</span>
+        }
+<span class="nc bnc" id="L366" title="All 2 branches missed.">        if (!&quot;&quot;.equals(psIndustry)) {</span>
+<span class="nc bnc" id="L367" title="All 2 branches missed.">            if (poIndustry.getEditMode() == EditMode.READY</span>
+<span class="nc bnc" id="L368" title="All 2 branches missed.">                    &amp;&amp; poIndustry.getIndustryId().equals(psIndustry)) {</span>
+<span class="nc" id="L369">                return poIndustry;</span>
+            } else {
+<span class="nc bnc" id="L371" title="All 2 branches missed.">                if (ReferenceCache.tryLoad(&quot;Industry&quot;, psIndustry, poIndustry)) {</span>
+<span class="nc" id="L372">                    return poIndustry;</span>
+                }
+<span class="nc" id="L374">                poJSON = poIndustry.openRecord(psIndustry);</span>
+<span class="nc bnc" id="L375" title="All 2 branches missed.">                if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L376">                    ReferenceCache.store(&quot;Industry&quot;, psIndustry, poIndustry);</span>
+                }
+
+<span class="nc bnc" id="L379" title="All 2 branches missed.">                if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L380">                    return poIndustry;</span>
+                } else {
+<span class="nc" id="L382">                    poIndustry.initialize();</span>
+<span class="nc" id="L383">                    return poIndustry;</span>
+                }
+            }
+        } else {
+<span class="nc" id="L387">            poIndustry.initialize();</span>
+<span class="nc" id="L388">            return poIndustry;</span>
+        }
+    }
+
+    public Model_Company Company() throws SQLException, GuanzonException {
+<span class="nc bnc" id="L393" title="All 2 branches missed.">        if (poCompany == null) {</span>
+<span class="nc" id="L394">            poCompany = new ParamModels(poGRider).Company();</span>
+        }
+<span class="nc bnc" id="L396" title="All 2 branches missed.">        if (!&quot;&quot;.equals(psCompany)) {</span>
+<span class="nc bnc" id="L397" title="All 2 branches missed.">            if (poCompany.getEditMode() == EditMode.READY</span>
+<span class="nc bnc" id="L398" title="All 2 branches missed.">                    &amp;&amp; poCompany.getCompanyId().equals(psCompany)) {</span>
+<span class="nc" id="L399">                return poCompany;</span>
+            } else {
+<span class="nc bnc" id="L401" title="All 2 branches missed.">                if (ReferenceCache.tryLoad(&quot;Company&quot;, psCompany, poCompany)) {</span>
+<span class="nc" id="L402">                    return poCompany;</span>
+                }
+<span class="nc" id="L404">                poJSON = poCompany.openRecord(psCompany);</span>
+<span class="nc bnc" id="L405" title="All 2 branches missed.">                if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L406">                    ReferenceCache.store(&quot;Company&quot;, psCompany, poCompany);</span>
+                }
+
+<span class="nc bnc" id="L409" title="All 2 branches missed.">                if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L410">                    return poCompany;</span>
+                } else {
+<span class="nc" id="L412">                    poCompany.initialize();</span>
+<span class="nc" id="L413">                    return poCompany;</span>
+                }
+            }
+        } else {
+<span class="nc" id="L417">            poCompany.initialize();</span>
+<span class="nc" id="L418">            return poCompany;</span>
+        }
+    }
+
+    public Model_Category Category() throws SQLException, GuanzonException {
+<span class="nc bnc" id="L423" title="All 2 branches missed.">        if (poCategory == null) {</span>
+<span class="nc" id="L424">            poCategory = new ParamModels(poGRider).Category();</span>
+        }
+<span class="nc bnc" id="L426" title="All 2 branches missed.">        if (!&quot;&quot;.equals(psCategory)) {</span>
+<span class="nc bnc" id="L427" title="All 2 branches missed.">            if (poCategory.getEditMode() == EditMode.READY</span>
+<span class="nc bnc" id="L428" title="All 2 branches missed.">                    &amp;&amp; poCategory.getCategoryId().equals(psCategory)) {</span>
+<span class="nc" id="L429">                return poCategory;</span>
+            } else {
+<span class="nc bnc" id="L431" title="All 2 branches missed.">                if (ReferenceCache.tryLoad(&quot;Category&quot;, psCategory, poCategory)) {</span>
+<span class="nc" id="L432">                    return poCategory;</span>
+                }
+<span class="nc" id="L434">                poJSON = poCategory.openRecord(psCategory);</span>
+<span class="nc bnc" id="L435" title="All 2 branches missed.">                if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L436">                    ReferenceCache.store(&quot;Category&quot;, psCategory, poCategory);</span>
+                }
+
+<span class="nc bnc" id="L439" title="All 2 branches missed.">                if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L440">                    return poCategory;</span>
+                } else {
+<span class="nc" id="L442">                    poCategory.initialize();</span>
+<span class="nc" id="L443">                    return poCategory;</span>
+                }
+            }
+        } else {
+<span class="nc" id="L447">            poCategory.initialize();</span>
+<span class="nc" id="L448">            return poCategory;</span>
+        }
+    }
+
+    public Model_Term Term() throws SQLException, GuanzonException {
+<span class="nc bnc" id="L453" title="All 2 branches missed.">        if (poTerm == null) {</span>
+<span class="nc" id="L454">            poTerm = new ParamModels(poGRider).Term();</span>
+        }
+<span class="nc bnc" id="L456" title="All 2 branches missed.">        if (!&quot;&quot;.equals((String) getValue(&quot;sTermCode&quot;))) {</span>
+<span class="nc bnc" id="L457" title="All 2 branches missed.">            if (poTerm.getEditMode() == EditMode.READY</span>
+<span class="nc bnc" id="L458" title="All 2 branches missed.">                    &amp;&amp; poTerm.getTermId().equals((String) getValue(&quot;sTermCode&quot;))) {</span>
+<span class="nc" id="L459">                return poTerm;</span>
+            } else {
+<span class="nc" id="L461">                poJSON = poTerm.openRecord((String) getValue(&quot;sTermCode&quot;));</span>
+
+<span class="nc bnc" id="L463" title="All 2 branches missed.">                if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L464">                    return poTerm;</span>
+                } else {
+<span class="nc" id="L466">                    poTerm.initialize();</span>
+<span class="nc" id="L467">                    return poTerm;</span>
+                }
+            }
+        } else {
+<span class="nc" id="L471">            poTerm.initialize();</span>
+<span class="nc" id="L472">            return poTerm;</span>
+        }
+    }
+
+    public Model_Client_Master Client() throws SQLException, GuanzonException {
+<span class="nc bnc" id="L477" title="All 2 branches missed.">        if (poClient == null) {</span>
+<span class="nc" id="L478">            poClient = new ClientModels(poGRider).ClientMaster();</span>
+        }
+<span class="nc bnc" id="L480" title="All 2 branches missed.">        if (!&quot;&quot;.equals((String) getValue(&quot;sClientID&quot;))) {</span>
+<span class="nc bnc" id="L481" title="All 2 branches missed.">            if (poClient.getEditMode() == EditMode.READY</span>
+<span class="nc bnc" id="L482" title="All 2 branches missed.">                    &amp;&amp; poClient.getClientId().equals((String) getValue(&quot;sClientID&quot;))) {</span>
+<span class="nc" id="L483">                return poClient;</span>
+            } else {
+<span class="nc bnc" id="L485" title="All 2 branches missed.">                if (ReferenceCache.tryLoad(&quot;Client_Master&quot;, (String) getValue(&quot;sClientID&quot;), poClient)) {</span>
+<span class="nc" id="L486">                    return poClient;</span>
+                }
+<span class="nc" id="L488">                poJSON = poClient.openRecord((String) getValue(&quot;sClientID&quot;));</span>
+<span class="nc bnc" id="L489" title="All 2 branches missed.">                if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L490">                    ReferenceCache.store(&quot;Client_Master&quot;, (String) getValue(&quot;sClientID&quot;), poClient);</span>
+                }
+
+<span class="nc bnc" id="L493" title="All 2 branches missed.">                if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L494">                    return poClient;</span>
+                } else {
+<span class="nc" id="L496">                    poClient.initialize();</span>
+<span class="nc" id="L497">                    return poClient;</span>
+                }
+            }
+        } else {
+<span class="nc" id="L501">            poClient.initialize();</span>
+<span class="nc" id="L502">            return poClient;</span>
+        }
+    }
+    
+    public Model_Client_Address ClientAddress() throws SQLException, GuanzonException {
+<span class="nc bnc" id="L507" title="All 2 branches missed.">        if (poClientAddress == null) {</span>
+<span class="nc" id="L508">            poClientAddress = new ClientModels(poGRider).ClientAddress();</span>
+        }
+<span class="nc bnc" id="L510" title="All 2 branches missed.">        if (!&quot;&quot;.equals((String) getValue(&quot;sClientID&quot;))) {</span>
+<span class="nc bnc" id="L511" title="All 2 branches missed.">            if (poClientAddress.getEditMode() == EditMode.READY</span>
+<span class="nc bnc" id="L512" title="All 2 branches missed.">                    &amp;&amp; poClientAddress.getClientId().equals((String) getValue(&quot;sClientID&quot;))) {</span>
+<span class="nc" id="L513">                return poClientAddress;</span>
+            } else {
+<span class="nc" id="L515">                poJSON = poClientAddress.openRecord((String) getValue(&quot;sClientID&quot;)); //sAddrssID</span>
+
+<span class="nc bnc" id="L517" title="All 2 branches missed.">                if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L518">                    return poClientAddress;</span>
+                } else {
+<span class="nc" id="L520">                    poClientAddress.initialize();</span>
+<span class="nc" id="L521">                    return poClientAddress;</span>
+                }
+            }
+        } else {
+<span class="nc" id="L525">            poClientAddress.initialize();</span>
+<span class="nc" id="L526">            return poClientAddress;</span>
+        }
+    }
+
+    public Model_Sales_Inquiry_Master Inquiry() throws SQLException, GuanzonException {
+<span class="nc bnc" id="L531" title="All 2 branches missed.">        if (poSalesInquiry == null) {</span>
+<span class="nc" id="L532">            poSalesInquiry = new SalesModels(poGRider).SalesInquiryMaster();</span>
+        }
+<span class="nc bnc" id="L534" title="All 2 branches missed.">        if (!&quot;&quot;.equals((String) getValue(&quot;sSourceNo&quot;))) {</span>
+<span class="nc bnc" id="L535" title="All 2 branches missed.">            if (poSalesInquiry.getEditMode() == EditMode.READY</span>
+<span class="nc bnc" id="L536" title="All 2 branches missed.">                    &amp;&amp; poSalesInquiry.getTransactionNo().equals((String) getValue(&quot;sSourceNo&quot;))) {</span>
+<span class="nc" id="L537">                return poSalesInquiry;</span>
+            } else {
+<span class="nc" id="L539">                poJSON = poSalesInquiry.openRecord((String) getValue(&quot;sSourceNo&quot;));</span>
+
+<span class="nc bnc" id="L541" title="All 2 branches missed.">                if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L542">                    return poSalesInquiry;</span>
+                } else {
+<span class="nc" id="L544">                    poSalesInquiry.initialize();</span>
+<span class="nc" id="L545">                    return poSalesInquiry;</span>
+                }
+            }
+        } else {
+<span class="nc" id="L549">            poSalesInquiry.initialize();</span>
+<span class="nc" id="L550">            return poSalesInquiry;</span>
+        }
+    }
+    
+    public Model_Banks Bank() throws SQLException, GuanzonException {
+<span class="nc bnc" id="L555" title="All 2 branches missed.">        if (poBank == null) {</span>
+<span class="nc" id="L556">            poBank = new ParamModels(poGRider).Banks();</span>
+        }
+<span class="nc bnc" id="L558" title="All 2 branches missed.">        if (!&quot;&quot;.equals((String) getValue(&quot;sIssuerID&quot;))) {</span>
+<span class="nc bnc" id="L559" title="All 2 branches missed.">            if (poBank.getEditMode() == EditMode.READY</span>
+<span class="nc bnc" id="L560" title="All 2 branches missed.">                    &amp;&amp; poBank.getBankCode().equals((String) getValue(&quot;sIssuerID&quot;))) {</span>
+<span class="nc" id="L561">                return poBank;</span>
+            } else {
+<span class="nc bnc" id="L563" title="All 2 branches missed.">                if (ReferenceCache.tryLoad(&quot;Banks&quot;, (String) getValue(&quot;sIssuerID&quot;), poBank)) {</span>
+<span class="nc" id="L564">                    return poBank;</span>
+                }
+<span class="nc" id="L566">                poJSON = poBank.openRecord((String) getValue(&quot;sIssuerID&quot;));</span>
+<span class="nc bnc" id="L567" title="All 2 branches missed.">                if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L568">                    ReferenceCache.store(&quot;Banks&quot;, (String) getValue(&quot;sIssuerID&quot;), poBank);</span>
+                }
+
+<span class="nc bnc" id="L571" title="All 2 branches missed.">                if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L572">                    return poBank;</span>
+                } else {
+<span class="nc" id="L574">                    poBank.initialize();</span>
+<span class="nc" id="L575">                    return poBank;</span>
+                }
+            }
+        } else {
+<span class="nc" id="L579">            poBank.initialize();</span>
+<span class="nc" id="L580">            return poBank;</span>
+        }
+    }
+    //end - reference object models
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

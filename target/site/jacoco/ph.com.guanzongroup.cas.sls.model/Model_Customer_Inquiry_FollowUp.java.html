@@ -1,0 +1,396 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Model_Customer_Inquiry_FollowUp.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-sls</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.sls.model</a> &gt; <span class="el_source">Model_Customer_Inquiry_FollowUp.java</span></div><h1>Model_Customer_Inquiry_FollowUp.java</h1><pre class="source lang-java linenums">/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package ph.com.guanzongroup.cas.sls.model;
+
+import org.guanzon.appdriver.agent.services.Model;
+import org.guanzon.appdriver.base.GuanzonException;
+import org.guanzon.appdriver.base.MiscUtil;
+import org.guanzon.appdriver.base.SQLUtil;
+import org.guanzon.appdriver.constant.EditMode;
+import org.guanzon.appdriver.constant.RecordStatus;
+import org.json.simple.JSONObject;
+import ph.com.guanzongroup.cas.sls.services.SalesModels;
+import ph.com.guanzongroup.cas.sls.status.CustomerInquiryFollowUpStatic;
+
+import java.sql.SQLException;
+import java.sql.Time;
+import java.util.Date;
+
+/**
+ *
+ * @author TEEJEI DE CELIS
+ * @date July 25, 2026
+ * @module Customer Inquiry Follow Up
+ */
+<span class="nc" id="L28">public class Model_Customer_Inquiry_FollowUp extends Model {</span>
+    
+    //reference objects
+    Model_Salesman poSalesMan;
+    Model_Sales_Inquiry_Master poSalesInquiryMaster;
+    Model_Sales_Inquiry_Detail poSalesInquiryDetail;
+
+    @Override
+    public void initialize() {
+        try {
+<span class="nc" id="L38">            poEntity = MiscUtil.xml2ResultSet(System.getProperty(&quot;sys.default.path.metadata&quot;) + XML, getTable());</span>
+
+<span class="nc" id="L40">            poEntity.last();</span>
+<span class="nc" id="L41">            poEntity.moveToInsertRow();</span>
+
+<span class="nc" id="L43">            MiscUtil.initRowSet(poEntity);</span>
+
+            //assign default values
+<span class="nc" id="L46">            poEntity.updateObject(&quot;dTransact&quot;, poGRider.getServerDate());</span>
+<span class="nc" id="L47">            poEntity.updateObject(&quot;sEntryByx&quot;, poGRider.getUserID());</span>
+<span class="nc" id="L48">            poEntity.updateObject(&quot;dEntryDte&quot;, SQLUtil.toDate(&quot;1900-01-01&quot;, SQLUtil.FORMAT_SHORT_DATE));</span>
+<span class="nc" id="L49">            poEntity.updateString(&quot;cRecdStat&quot;, CustomerInquiryFollowUpStatic.FOLLOWED_UP);</span>
+            //end - assign default values
+
+<span class="nc" id="L52">            poEntity.insertRow();</span>
+<span class="nc" id="L53">            poEntity.moveToCurrentRow();</span>
+<span class="nc" id="L54">            poEntity.absolute(1);</span>
+
+<span class="nc" id="L56">            ID = &quot;sTransNox&quot;;</span>
+
+            //initialize reference objects
+
+            
+//            end - initialize reference objects
+
+<span class="nc" id="L63">            pnEditMode = EditMode.UNKNOWN;</span>
+<span class="nc" id="L64">        } catch (SQLException e) {</span>
+<span class="nc" id="L65">            logwrapr.severe(e.getMessage());</span>
+<span class="nc" id="L66">            System.exit(1);</span>
+<span class="nc" id="L67">        }</span>
+<span class="nc" id="L68">    }</span>
+    public JSONObject setTransactionNo(String transactionNo) {
+<span class="nc" id="L70">        return setValue(&quot;sTransNox&quot;, transactionNo);</span>
+    }
+
+    public String getTransactionNo() {
+<span class="nc" id="L74">        return (String) getValue(&quot;sTransNox&quot;);</span>
+    }
+
+    public JSONObject setReferenceNo(String referenceNo) {
+<span class="nc" id="L78">        return setValue(&quot;sReferNox&quot;, referenceNo);</span>
+    }
+
+    public String getReferenceNo() {
+<span class="nc" id="L82">        return (String) getValue(&quot;sReferNox&quot;);</span>
+    }
+
+    public JSONObject setTransactionDate(Date transactionDate) {
+<span class="nc" id="L86">        return setValue(&quot;dTransact&quot;, transactionDate);</span>
+    }
+
+    public Date getTransactionDate() {
+<span class="nc" id="L90">        return (Date) getValue(&quot;dTransact&quot;);</span>
+    }
+
+    public JSONObject setSourceCode(String sourceCode) {
+<span class="nc" id="L94">        return setValue(&quot;sSourceCD&quot;, sourceCode);</span>
+    }
+
+    public String getSourceCode() {
+<span class="nc" id="L98">        return (String) getValue(&quot;sSourceCD&quot;);</span>
+    }
+
+    public JSONObject setSourceNo(String sourceNo) {
+<span class="nc" id="L102">        return setValue(&quot;sSourceNo&quot;, sourceNo);</span>
+    }
+
+    public String getSourceNo() {
+<span class="nc" id="L106">        return (String) getValue(&quot;sSourceNo&quot;);</span>
+    }
+
+    public JSONObject setRemarks(String remarks) {
+<span class="nc" id="L110">        return setValue(&quot;sRemarksx&quot;, remarks);</span>
+    }
+
+    public String getRemarks() {
+<span class="nc" id="L114">        return (String) getValue(&quot;sRemarksx&quot;);</span>
+    }
+
+    public JSONObject setMessage(String message) {
+<span class="nc" id="L118">        return setValue(&quot;sMessagex&quot;, message);</span>
+    }
+
+    public String getMessage() {
+<span class="nc" id="L122">        return (String) getValue(&quot;sMessagex&quot;);</span>
+    }
+
+    public JSONObject setMethodCode(String methodCode) {
+<span class="nc" id="L126">        return setValue(&quot;sMethodCd&quot;, methodCode);</span>
+    }
+
+    public String getMethodCode() {
+<span class="nc" id="L130">        return (String) getValue(&quot;sMethodCd&quot;);</span>
+    }
+
+    public JSONObject setSocialMediaCode(String socialMediaCode) {
+<span class="nc" id="L134">        return setValue(&quot;sSclMedia&quot;, socialMediaCode);</span>
+    }
+
+    public String getSocialMediaCode() {
+<span class="nc" id="L138">        return (String) getValue(&quot;sSclMedia&quot;);</span>
+    }
+
+    public JSONObject setFollowUpDate(Date followUpDate) {
+<span class="nc" id="L142">        return setValue(&quot;dFollowUp&quot;, followUpDate);</span>
+    }
+
+    public Date getFollowUpDate() {
+<span class="nc" id="L146">        Object loValue = getValue(&quot;dFollowUp&quot;);</span>
+
+<span class="nc bnc" id="L148" title="All 2 branches missed.">        if (loValue == null) {</span>
+<span class="nc" id="L149">            return null;</span>
+        }
+
+<span class="nc bnc" id="L152" title="All 2 branches missed.">        if (loValue instanceof java.sql.Timestamp) {</span>
+<span class="nc" id="L153">            return new Date(((java.sql.Timestamp) loValue).getTime());</span>
+        }
+
+<span class="nc bnc" id="L156" title="All 2 branches missed.">        if (loValue instanceof Date) {</span>
+<span class="nc" id="L157">            return (Date) loValue;</span>
+        }
+
+<span class="nc bnc" id="L160" title="All 2 branches missed.">        if (loValue instanceof String) {</span>
+<span class="nc" id="L161">            String lsValue = ((String) loValue).trim();</span>
+
+<span class="nc bnc" id="L163" title="All 2 branches missed.">            if (lsValue.isEmpty()) {</span>
+<span class="nc" id="L164">                return null;</span>
+            }
+
+            try {
+                // Handle values like &quot;yyyy-MM-dd HH:mm:ss&quot; by extracting the date part.
+<span class="nc bnc" id="L169" title="All 2 branches missed.">                String lsDateOnly = lsValue.length() &gt;= 10 ? lsValue.substring(0, 10) : lsValue;</span>
+<span class="nc" id="L170">                return SQLUtil.toDate(lsDateOnly, SQLUtil.FORMAT_SHORT_DATE);</span>
+<span class="nc" id="L171">            } catch (Exception ex) {</span>
+<span class="nc" id="L172">                throw new ClassCastException(&quot;Invalid dFollowUp value: &quot; + loValue);</span>
+            }
+        }
+
+<span class="nc" id="L176">        throw new ClassCastException(&quot;Unsupported dFollowUp type: &quot; + loValue.getClass().getName());</span>
+    }
+
+    public JSONObject setFollowUpTime(Time followUpTime) {
+<span class="nc" id="L180">        return setValue(&quot;tFollowUp&quot;, followUpTime);</span>
+    }
+
+    public Time getFollowUpTime() {
+<span class="nc" id="L184">        Object loValue = getValue(&quot;tFollowUp&quot;);</span>
+
+<span class="nc bnc" id="L186" title="All 2 branches missed.">        if (loValue == null) {</span>
+<span class="nc" id="L187">            return null;</span>
+        }
+
+<span class="nc bnc" id="L190" title="All 2 branches missed.">        if (loValue instanceof Time) {</span>
+<span class="nc" id="L191">            return (Time) loValue;</span>
+        }
+
+<span class="nc bnc" id="L194" title="All 2 branches missed.">        if (loValue instanceof java.sql.Timestamp) {</span>
+<span class="nc" id="L195">            return new Time(((java.sql.Timestamp) loValue).getTime());</span>
+        }
+
+<span class="nc bnc" id="L198" title="All 2 branches missed.">        if (loValue instanceof Date) {</span>
+<span class="nc" id="L199">            return new Time(((Date) loValue).getTime());</span>
+        }
+
+<span class="nc bnc" id="L202" title="All 2 branches missed.">        if (loValue instanceof String) {</span>
+<span class="nc" id="L203">            String lsValue = ((String) loValue).trim();</span>
+
+<span class="nc bnc" id="L205" title="All 2 branches missed.">            if (lsValue.isEmpty()) {</span>
+<span class="nc" id="L206">                return null;</span>
+            }
+
+            // Accept common formats like &quot;HH:mm&quot;, &quot;HH:mm:ss&quot;, or &quot;yyyy-MM-dd HH:mm:ss&quot;.
+<span class="nc bnc" id="L210" title="All 2 branches missed.">            if (lsValue.contains(&quot; &quot;)) {</span>
+<span class="nc" id="L211">                lsValue = lsValue.substring(lsValue.lastIndexOf(' ') + 1);</span>
+            }
+<span class="nc bnc" id="L213" title="All 2 branches missed.">            if (lsValue.length() == 5) {</span>
+<span class="nc" id="L214">                lsValue = lsValue + &quot;:00&quot;;</span>
+            }
+<span class="nc bnc" id="L216" title="All 2 branches missed.">            if (lsValue.length() &gt; 8) {</span>
+<span class="nc" id="L217">                lsValue = lsValue.substring(0, 8);</span>
+            }
+
+            try {
+<span class="nc" id="L221">                return Time.valueOf(lsValue);</span>
+<span class="nc" id="L222">            } catch (IllegalArgumentException ex) {</span>
+<span class="nc" id="L223">                throw new ClassCastException(&quot;Invalid tFollowUp value: &quot; + loValue);</span>
+            }
+        }
+
+<span class="nc" id="L227">        throw new ClassCastException(&quot;Unsupported tFollowUp type: &quot; + loValue.getClass().getName());</span>
+    }
+
+    public JSONObject setNextFollowUpDate(Date nextFollowUpDate) {
+<span class="nc" id="L231">        return setValue(&quot;dNxtFolUp&quot;, nextFollowUpDate);</span>
+    }
+
+    public Date getNextFollowUpDate() {
+<span class="nc" id="L235">        return (Date) getValue(&quot;dNxtFolUp&quot;);</span>
+    }
+
+    public JSONObject setCompetitorGoods(String competitorGoods) {
+<span class="nc" id="L239">        return setValue(&quot;sGdsCmptr&quot;, competitorGoods);</span>
+    }
+
+    public String getCompetitorGoods() {
+<span class="nc" id="L243">        return (String) getValue(&quot;sGdsCmptr&quot;);</span>
+    }
+
+    public JSONObject setCompetitorMake(String competitorMake) {
+<span class="nc" id="L247">        return setValue(&quot;sMkeCmptr&quot;, competitorMake);</span>
+    }
+
+    public String getCompetitorMake() {
+<span class="nc" id="L251">        return (String) getValue(&quot;sMkeCmptr&quot;);</span>
+    }
+
+    public JSONObject setCompetitorDealer(String competitorDealer) {
+<span class="nc" id="L255">        return setValue(&quot;sDlrCmptr&quot;, competitorDealer);</span>
+    }
+
+    public String getCompetitorDealer() {
+<span class="nc" id="L259">        return (String) getValue(&quot;sDlrCmptr&quot;);</span>
+    }
+
+    public JSONObject setResponseCode(String responseCode) {
+<span class="nc" id="L263">        return setValue(&quot;sRspnseCd&quot;, responseCode);</span>
+    }
+
+    public String getResponseCode() {
+<span class="nc" id="L267">        return (String) getValue(&quot;sRspnseCd&quot;);</span>
+    }
+
+    public JSONObject setClientId(String clientId) {
+<span class="nc" id="L271">        return setValue(&quot;sClientID&quot;, clientId);</span>
+    }
+
+    public String getClientId() {
+<span class="nc" id="L275">        return (String) getValue(&quot;sClientID&quot;);</span>
+    }
+
+    public JSONObject setEntryBy(String entryBy) {
+<span class="nc" id="L279">        return setValue(&quot;sEntryByx&quot;, entryBy);</span>
+    }
+
+    public String getEntryBy() {
+<span class="nc" id="L283">        return (String) getValue(&quot;sEntryByx&quot;);</span>
+    }
+
+    public JSONObject setEntryDate(Date entryDate) {
+<span class="nc" id="L287">        return setValue(&quot;dEntryDte&quot;, entryDate);</span>
+    }
+
+    public Date getEntryDate() {
+<span class="nc" id="L291">        return (Date) getValue(&quot;dEntryDte&quot;);</span>
+    }
+
+    public JSONObject setRecordStatus(String recordStatus) {
+<span class="nc" id="L295">        return setValue(&quot;cRecdStat&quot;, recordStatus);</span>
+    }
+
+    public String getRecordStatus() {
+<span class="nc" id="L299">        return (String) getValue(&quot;cRecdStat&quot;);</span>
+    }
+
+    public JSONObject setTimeStamp(Date timeStamp) {
+<span class="nc" id="L303">        return setValue(&quot;dTimeStmp&quot;, timeStamp);</span>
+    }
+
+    public Date getTimeStamp() {
+<span class="nc" id="L307">        return (Date) getValue(&quot;dTimeStmp&quot;);</span>
+    }
+
+    @Override
+    public String getNextCode() {
+<span class="nc" id="L312">        return MiscUtil.getNextCode(</span>
+<span class="nc" id="L313">                this.getTable(),</span>
+                ID,
+    true,
+<span class="nc" id="L316">                poGRider.getGConnection().getConnection(),</span>
+<span class="nc" id="L317">                poGRider.getBranchCode());</span>
+    }
+
+    //reference object models
+    public Model_Salesman Salesman() throws SQLException, GuanzonException {
+<span class="nc bnc" id="L322" title="All 2 branches missed.">        if (poSalesMan == null) {</span>
+<span class="nc" id="L323">            poSalesMan = new SalesModels(poGRider).Salesman();</span>
+        }
+<span class="nc bnc" id="L325" title="All 2 branches missed.">        if (!&quot;&quot;.equals((String) getValue(&quot;sClientID&quot;))) {</span>
+<span class="nc bnc" id="L326" title="All 2 branches missed.">            if (poSalesMan.getEditMode() == EditMode.READY</span>
+<span class="nc bnc" id="L327" title="All 2 branches missed.">                    &amp;&amp; poSalesMan.getEmployeeId().equals((String) getValue(&quot;sClientID&quot;))) {</span>
+<span class="nc" id="L328">                return poSalesMan;</span>
+            } else {
+<span class="nc" id="L330">                poJSON = poSalesMan.openRecord((String) getValue(&quot;sClientID&quot;));</span>
+
+<span class="nc bnc" id="L332" title="All 2 branches missed.">                if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L333">                    return poSalesMan;</span>
+                } else {
+<span class="nc" id="L335">                    poSalesMan.initialize();</span>
+<span class="nc" id="L336">                    return poSalesMan;</span>
+                }
+            }
+        } else {
+<span class="nc" id="L340">            poSalesMan.initialize();</span>
+<span class="nc" id="L341">            return poSalesMan;</span>
+        }
+    }
+    
+    
+    public Model_Sales_Inquiry_Master SalesInquiryMaster() throws SQLException, GuanzonException {
+<span class="nc bnc" id="L347" title="All 2 branches missed.">        if (poSalesInquiryMaster == null) {</span>
+<span class="nc" id="L348">            poSalesInquiryMaster = new SalesModels(poGRider).SalesInquiryMaster();</span>
+        }
+<span class="nc bnc" id="L350" title="All 2 branches missed.">        if (!&quot;&quot;.equals((String) getValue(&quot;sSourceNo&quot;))) {</span>
+<span class="nc bnc" id="L351" title="All 2 branches missed.">            if (poSalesInquiryMaster.getEditMode() == EditMode.READY</span>
+<span class="nc bnc" id="L352" title="All 2 branches missed.">                    &amp;&amp; poSalesInquiryMaster.getTransactionNo().equals((String) getValue(&quot;sSourceNo&quot;))) {</span>
+<span class="nc" id="L353">                return poSalesInquiryMaster;</span>
+            } else {
+<span class="nc" id="L355">                poJSON = poSalesInquiryMaster.openRecord((String) getValue(&quot;sSourceNo&quot;));</span>
+
+<span class="nc bnc" id="L357" title="All 2 branches missed.">                if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L358">                    return poSalesInquiryMaster;</span>
+                } else {
+<span class="nc" id="L360">                    poSalesInquiryMaster.initialize();</span>
+<span class="nc" id="L361">                    return poSalesInquiryMaster;</span>
+                }
+            }
+        } else {
+<span class="nc" id="L365">            poSalesInquiryMaster.initialize();</span>
+<span class="nc" id="L366">            return poSalesInquiryMaster;</span>
+        }
+    }
+
+    public Model_Sales_Inquiry_Detail SalesInquiryDetail() throws SQLException, GuanzonException {
+<span class="nc bnc" id="L371" title="All 2 branches missed.">        if (poSalesInquiryDetail == null) {</span>
+<span class="nc" id="L372">            poSalesInquiryDetail = new SalesModels(poGRider).SalesInquiryDetails();</span>
+        }
+<span class="nc bnc" id="L374" title="All 2 branches missed.">        if (!&quot;&quot;.equals((String) getValue(&quot;sSourceNo&quot;))) {</span>
+<span class="nc bnc" id="L375" title="All 2 branches missed.">            if (poSalesInquiryDetail.getEditMode() == EditMode.READY</span>
+<span class="nc bnc" id="L376" title="All 2 branches missed.">                    &amp;&amp; poSalesInquiryDetail.getTransactionNo().equals((String) getValue(&quot;sSourceNo&quot;))) {</span>
+<span class="nc" id="L377">                return poSalesInquiryDetail;</span>
+            } else {
+<span class="nc" id="L379">                poJSON = poSalesInquiryDetail.openRecord((String) getValue(&quot;sSourceNo&quot;), 1);</span>
+
+<span class="nc bnc" id="L381" title="All 2 branches missed.">                if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L382">                    return poSalesInquiryDetail;</span>
+                } else {
+<span class="nc" id="L384">                    poSalesInquiryDetail.initialize();</span>
+<span class="nc" id="L385">                    return poSalesInquiryDetail;</span>
+                }
+            }
+        } else {
+<span class="nc" id="L389">            poSalesInquiryDetail.initialize();</span>
+<span class="nc" id="L390">            return poSalesInquiryDetail;</span>
+        }
+    }
+    //end - reference object models
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

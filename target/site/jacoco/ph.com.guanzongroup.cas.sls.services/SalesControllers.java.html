@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SalesControllers.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-sls</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.sls.services</a> &gt; <span class="el_source">SalesControllers.java</span></div><h1>SalesControllers.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.sls.services;
+
+import ph.com.guanzongroup.cas.sls.VSP;
+import ph.com.guanzongroup.cas.sls.SalesCommitment;
+import java.sql.SQLException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import org.guanzon.appdriver.base.GRiderCAS;
+import org.guanzon.appdriver.base.GuanzonException;
+import org.guanzon.appdriver.base.LogWrapper;
+import org.guanzon.appdriver.base.MiscUtil;
+import ph.com.guanzongroup.cas.sls.SalesInquiry;
+import ph.com.guanzongroup.cas.sls.SalesInquirySources;
+import ph.com.guanzongroup.cas.sls.Salesman;
+import ph.com.guanzongroup.cas.sls.SalesAgent;
+import ph.com.guanzongroup.cas.sls.SalesGiveaways;
+import ph.com.guanzongroup.cas.sls.RequirementsSource;
+import ph.com.guanzongroup.cas.sls.RequirementsSourcePerGroup;
+import ph.com.guanzongroup.cas.sls.SalesBankApplication;
+import ph.com.guanzongroup.cas.sls.CustomerInquiryFollowUp;
+import ph.com.guanzongroup.cas.sls.SalesReservation;
+
+/**
+ * Creates the sales controllers, set up as cas-sales' SalesControllers did,
+ * with the same method names (sales commitment and VSP are not here yet). Each
+ * call gives a new controller: the old factory kept one per factory, so hold
+ * on to the one you work with (the screens keep theirs in
+ * {@code ui.SalesScreenControllers}).
+ */
+public class SalesControllers {
+
+    private final GRiderCAS poGRider;
+    private final LogWrapper poLogWrapper;
+
+<span class="fc" id="L35">    public SalesControllers(GRiderCAS applicationDriver, LogWrapper logWrapper) {</span>
+<span class="fc" id="L36">        poGRider = applicationDriver;</span>
+<span class="fc" id="L37">        poLogWrapper = logWrapper;</span>
+<span class="fc" id="L38">    }</span>
+
+    public SalesInquiry SalesInquiry() {
+<span class="fc bfc" id="L41" title="All 2 branches covered.">        if (!driverSet(&quot;SalesInquiry&quot;)) {</span>
+<span class="fc" id="L42">            return null;</span>
+        }
+<span class="fc" id="L44">        SalesInquiry loController = new SalesInquiry();</span>
+<span class="fc" id="L45">        loController.setApplicationDriver(poGRider);</span>
+<span class="fc" id="L46">        loController.setBranchCode(poGRider.getBranchCode());</span>
+<span class="fc" id="L47">        loController.setVerifyEntryNo(true);</span>
+<span class="fc" id="L48">        loController.setWithParent(false);</span>
+<span class="fc" id="L49">        loController.setLogWrapper(poLogWrapper);</span>
+<span class="fc" id="L50">        return loController;</span>
+    }
+
+    public SalesInquirySources SalesInquirySources() throws SQLException, GuanzonException {
+<span class="pc bpc" id="L54" title="1 of 2 branches missed.">        if (!driverSet(&quot;SalesInquirySources&quot;)) {</span>
+<span class="fc" id="L55">            return null;</span>
+        }
+<span class="nc" id="L57">        SalesInquirySources loController = new SalesInquirySources();</span>
+<span class="nc" id="L58">        loController.setApplicationDriver(poGRider);</span>
+<span class="nc" id="L59">        loController.setWithParentClass(false);</span>
+<span class="nc" id="L60">        loController.setLogWrapper(poLogWrapper);</span>
+<span class="nc" id="L61">        loController.initialize();</span>
+<span class="nc" id="L62">        return loController;</span>
+    }
+
+    public Salesman Salesman() {
+<span class="pc bpc" id="L66" title="1 of 2 branches missed.">        if (!driverSet(&quot;Salesman&quot;)) {</span>
+<span class="fc" id="L67">            return null;</span>
+        }
+<span class="nc" id="L69">        Salesman loController = new Salesman();</span>
+        try {
+<span class="nc" id="L71">            loController.setApplicationDriver(poGRider);</span>
+<span class="nc" id="L72">            loController.setWithParentClass(false);</span>
+<span class="nc" id="L73">            loController.setLogWrapper(poLogWrapper);</span>
+<span class="nc" id="L74">            loController.initialize();</span>
+<span class="nc" id="L75">        } catch (SQLException | GuanzonException ex) {</span>
+            //as SalesControllers: logged, and the controller is returned anyway
+<span class="nc" id="L77">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
+<span class="nc" id="L78">        }</span>
+<span class="nc" id="L79">        return loController;</span>
+    }
+
+    public SalesAgent SalesAgent() {
+<span class="pc bpc" id="L83" title="1 of 2 branches missed.">        if (!driverSet(&quot;SalesAgent&quot;)) {</span>
+<span class="fc" id="L84">            return null;</span>
+        }
+<span class="nc" id="L86">        SalesAgent loController = new SalesAgent();</span>
+        try {
+<span class="nc" id="L88">            loController.setApplicationDriver(poGRider);</span>
+<span class="nc" id="L89">            loController.setWithParentClass(false);</span>
+<span class="nc" id="L90">            loController.setLogWrapper(poLogWrapper);</span>
+<span class="nc" id="L91">            loController.initialize();</span>
+<span class="nc" id="L92">        } catch (SQLException | GuanzonException ex) {</span>
+            //as SalesControllers: logged, and the controller is returned anyway
+<span class="nc" id="L94">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
+<span class="nc" id="L95">        }</span>
+<span class="nc" id="L96">        return loController;</span>
+    }
+
+    public SalesGiveaways SalesGiveaways() {
+<span class="pc bpc" id="L100" title="1 of 2 branches missed.">        if (!driverSet(&quot;SalesGiveaways&quot;)) {</span>
+<span class="fc" id="L101">            return null;</span>
+        }
+<span class="nc" id="L103">        SalesGiveaways loController = new SalesGiveaways();</span>
+<span class="nc" id="L104">        loController.setApplicationDriver(poGRider);</span>
+<span class="nc" id="L105">        loController.setBranchCode(poGRider.getBranchCode());</span>
+<span class="nc" id="L106">        loController.setVerifyEntryNo(true);</span>
+<span class="nc" id="L107">        loController.setWithParent(false);</span>
+<span class="nc" id="L108">        loController.setLogWrapper(poLogWrapper);</span>
+<span class="nc" id="L109">        return loController;</span>
+    }
+
+    public RequirementsSource RequirementsSource() {
+<span class="pc bpc" id="L113" title="1 of 2 branches missed.">        if (!driverSet(&quot;RequirementsSource&quot;)) {</span>
+<span class="fc" id="L114">            return null;</span>
+        }
+<span class="nc" id="L116">        RequirementsSource loController = new RequirementsSource();</span>
+        try {
+<span class="nc" id="L118">            loController.setApplicationDriver(poGRider);</span>
+<span class="nc" id="L119">            loController.setWithParentClass(false);</span>
+<span class="nc" id="L120">            loController.setLogWrapper(poLogWrapper);</span>
+<span class="nc" id="L121">            loController.initialize();</span>
+<span class="nc" id="L122">        } catch (SQLException | GuanzonException ex) {</span>
+            //as SalesControllers: logged, and the controller is returned anyway
+<span class="nc" id="L124">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
+<span class="nc" id="L125">        }</span>
+<span class="nc" id="L126">        return loController;</span>
+    }
+
+    public RequirementsSourcePerGroup RequirementsSourcePerGroup() {
+<span class="pc bpc" id="L130" title="1 of 2 branches missed.">        if (!driverSet(&quot;RequirementsSourcePerGroup&quot;)) {</span>
+<span class="fc" id="L131">            return null;</span>
+        }
+<span class="nc" id="L133">        RequirementsSourcePerGroup loController = new RequirementsSourcePerGroup();</span>
+        try {
+<span class="nc" id="L135">            loController.setApplicationDriver(poGRider);</span>
+<span class="nc" id="L136">            loController.setWithParentClass(false);</span>
+<span class="nc" id="L137">            loController.setLogWrapper(poLogWrapper);</span>
+<span class="nc" id="L138">            loController.initialize();</span>
+<span class="nc" id="L139">        } catch (SQLException | GuanzonException ex) {</span>
+            //as SalesControllers: logged, and the controller is returned anyway
+<span class="nc" id="L141">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
+<span class="nc" id="L142">        }</span>
+<span class="nc" id="L143">        return loController;</span>
+    }
+
+    public SalesBankApplication SalesBankApplication() {
+<span class="pc bpc" id="L147" title="1 of 2 branches missed.">        if (!driverSet(&quot;SalesBankApplication&quot;)) {</span>
+<span class="fc" id="L148">            return null;</span>
+        }
+<span class="nc" id="L150">        SalesBankApplication loController = new SalesBankApplication();</span>
+<span class="nc" id="L151">        loController.setApplicationDriver(poGRider);</span>
+<span class="nc" id="L152">        loController.setBranchCode(poGRider.getBranchCode());</span>
+<span class="nc" id="L153">        loController.setVerifyEntryNo(false);</span>
+<span class="nc" id="L154">        loController.setWithParent(false);</span>
+<span class="nc" id="L155">        loController.setLogWrapper(poLogWrapper);</span>
+<span class="nc" id="L156">        return loController;</span>
+    }
+
+    public CustomerInquiryFollowUp CustomerInquiryFollowUp() {
+<span class="pc bpc" id="L160" title="1 of 2 branches missed.">        if (!driverSet(&quot;CustomerInquiryFollowUp&quot;)) {</span>
+<span class="fc" id="L161">            return null;</span>
+        }
+<span class="nc" id="L163">        CustomerInquiryFollowUp loController = new CustomerInquiryFollowUp();</span>
+        try {
+<span class="nc" id="L165">            loController.setApplicationDriver(poGRider);</span>
+<span class="nc" id="L166">            loController.setWithParentClass(false);</span>
+<span class="nc" id="L167">            loController.setLogWrapper(poLogWrapper);</span>
+<span class="nc" id="L168">            loController.initialize();</span>
+<span class="nc" id="L169">        } catch (SQLException | GuanzonException ex) {</span>
+            //as SalesControllers: logged, and the controller is returned anyway
+<span class="nc" id="L171">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
+<span class="nc" id="L172">        }</span>
+<span class="nc" id="L173">        return loController;</span>
+    }
+
+    public SalesCommitment SalesCommitment() {
+<span class="fc bfc" id="L177" title="All 2 branches covered.">        if (!driverSet(&quot;SalesCommitment&quot;)) {</span>
+<span class="fc" id="L178">            return null;</span>
+        }
+<span class="fc" id="L180">        SalesCommitment loController = new SalesCommitment();</span>
+<span class="fc" id="L181">        loController.setApplicationDriver(poGRider);</span>
+<span class="fc" id="L182">        loController.setBranchCode(poGRider.getBranchCode());</span>
+<span class="fc" id="L183">        loController.setVerifyEntryNo(false);</span>
+<span class="fc" id="L184">        loController.setWithParent(false);</span>
+<span class="fc" id="L185">        loController.setLogWrapper(poLogWrapper);</span>
+<span class="fc" id="L186">        return loController;</span>
+    }
+
+    public VSP VSP() {
+<span class="fc bfc" id="L190" title="All 2 branches covered.">        if (!driverSet(&quot;VSP&quot;)) {</span>
+<span class="fc" id="L191">            return null;</span>
+        }
+<span class="fc" id="L193">        VSP loController = new VSP();</span>
+<span class="fc" id="L194">        loController.setApplicationDriver(poGRider);</span>
+<span class="fc" id="L195">        loController.setBranchCode(poGRider.getBranchCode());</span>
+<span class="fc" id="L196">        loController.setVerifyEntryNo(false);</span>
+<span class="fc" id="L197">        loController.setWithParent(false);</span>
+<span class="fc" id="L198">        loController.setLogWrapper(poLogWrapper);</span>
+<span class="fc" id="L199">        return loController;</span>
+    }
+
+    public SalesReservation SalesReservation() throws SQLException, GuanzonException {
+<span class="pc bpc" id="L203" title="1 of 2 branches missed.">        if (!driverSet(&quot;SalesReservation&quot;)) {</span>
+<span class="fc" id="L204">            return null;</span>
+        }
+<span class="nc" id="L206">        SalesReservation loController = new SalesReservation();</span>
+<span class="nc" id="L207">        loController.setApplicationDriver(poGRider);</span>
+<span class="nc" id="L208">        loController.setBranchCode(poGRider.getBranchCode());</span>
+<span class="nc" id="L209">        loController.setVerifyEntryNo(true);</span>
+<span class="nc" id="L210">        loController.setWithParent(false);</span>
+<span class="nc" id="L211">        loController.setLogWrapper(poLogWrapper);</span>
+<span class="nc" id="L212">        return loController;</span>
+    }
+
+    private boolean driverSet(String fsName) {
+<span class="pc bpc" id="L216" title="1 of 4 branches missed.">        if (poGRider == null &amp;&amp; poLogWrapper != null) {</span>
+<span class="nc" id="L217">            poLogWrapper.severe(&quot;SalesControllers.&quot; + fsName + &quot;: Application driver is not set.&quot;);</span>
+        }
+<span class="fc bfc" id="L219" title="All 2 branches covered.">        return poGRider != null;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>
