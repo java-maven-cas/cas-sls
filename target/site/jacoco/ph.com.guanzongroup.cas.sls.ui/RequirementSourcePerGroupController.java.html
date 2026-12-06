@@ -169,7 +169,7 @@ import ph.com.guanzongroup.cas.sls.ui.utility.JFXUtil;
 <span class="nc bnc" id="L169" title="All 2 branches missed.">                        if (ShowMessageFX.YesNo(&quot;Do you really want to cancel this record? \nAny data collected will not be kept.&quot;, &quot;Computerized Acounting System&quot;, pxeModuleName)) {</span>
 <span class="nc" id="L170">                            closeScreen(AnchorMain);</span>
                         }
-                        break;
+<span class="nc" id="L172">                        break;</span>
                     case &quot;btnNew&quot;:
 <span class="nc" id="L174">                        clearAllFields();</span>
 <span class="nc" id="L175">                        poJSON = oParameters.newRecord();</span>
@@ -178,7 +178,7 @@ import ph.com.guanzongroup.cas.sls.ui.utility.JFXUtil;
 <span class="nc" id="L178">                            pnEditMode = oParameters.getEditMode();</span>
 <span class="nc" id="L179">                            initButton(pnEditMode);</span>
 <span class="nc" id="L180">                            loadRecord();</span>
-                        } else {
+<span class="nc" id="L181">                        } else {</span>
 <span class="nc" id="L182">                            ShowMessageFX.Warning((String) poJSON.get(&quot;message&quot;), &quot;Computerized Acounting System&quot;, pxeModuleName);</span>
 <span class="nc" id="L183">                            pnEditMode = EditMode.UNKNOWN;</span>
 <span class="nc" id="L184">                            initButton(pnEditMode);</span>
@@ -213,7 +213,7 @@ import ph.com.guanzongroup.cas.sls.ui.utility.JFXUtil;
 <span class="nc" id="L213">                            pnEditMode = EditMode.UNKNOWN;</span>
 <span class="nc" id="L214">                            initButton(pnEditMode);</span>
                         }
-                        break;
+<span class="nc" id="L216">                        break;</span>
                     case &quot;btnSave&quot;:
 <span class="nc" id="L218">                        poJSON = ScreenSignals.changed(oParameters.saveRecord());</span>
 <span class="nc bnc" id="L219" title="All 2 branches missed.">                        if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
@@ -221,7 +221,7 @@ import ph.com.guanzongroup.cas.sls.ui.utility.JFXUtil;
 <span class="nc" id="L221">                            Platform.runLater(() -&gt; {</span>
 <span class="nc" id="L222">                                btnNew.fire();</span>
 <span class="nc" id="L223">                            });</span>
-                        } else {
+<span class="nc" id="L224">                        } else {</span>
 <span class="nc" id="L225">                            ShowMessageFX.Warning((String) poJSON.get(&quot;message&quot;), &quot;Computerized Acounting System&quot;, pxeModuleName);</span>
                         }
 <span class="nc" id="L227">                        break;</span>
@@ -233,7 +233,7 @@ import ph.com.guanzongroup.cas.sls.ui.utility.JFXUtil;
 <span class="nc bnc" id="L233" title="All 2 branches missed.">                        if (ShowMessageFX.YesNo(null, pxeModuleName, &quot;Do you want to &quot;+btnActivate.getText().toLowerCase()+&quot; this Parameter?&quot;) == true) {</span>
 <span class="nc bnc" id="L234" title="All 2 branches missed.">                            if(oParameters.getModel().isActive()){</span>
 <span class="nc" id="L235">                                poJSON = ScreenSignals.changed(oParameters.DeactivateRecord());</span>
-                            } else {
+<span class="nc" id="L236">                            } else {</span>
 <span class="nc" id="L237">                                poJSON = ScreenSignals.changed(oParameters.ActivateRecord());</span>
                             }
 <span class="nc bnc" id="L239" title="All 2 branches missed.">                            if (&quot;error&quot;.equals(poJSON.get(&quot;result&quot;))) {</span>
@@ -257,7 +257,7 @@ import ph.com.guanzongroup.cas.sls.ui.utility.JFXUtil;
                 }
 <span class="nc" id="L258">            } catch (SQLException | GuanzonException | CloneNotSupportedException ex) {</span>
 <span class="nc" id="L259">                Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
-<span class="nc" id="L260">            }</span>
+            }
         }
 <span class="nc" id="L262">    }</span>
 
@@ -322,7 +322,7 @@ import ph.com.guanzongroup.cas.sls.ui.utility.JFXUtil;
                             break;
                     }
                 case ENTER:
-            }
+<span class="nc" id="L325">            }</span>
 <span class="nc bnc" id="L326" title="All 4 branches missed.">            switch (event.getCode()) {</span>
                 case ENTER:
 <span class="nc" id="L328">                    CommonUtils.SetNextFocus(txtField);</span>
@@ -334,7 +334,7 @@ import ph.com.guanzongroup.cas.sls.ui.utility.JFXUtil;
             }
 <span class="nc" id="L335">        } catch (SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L336">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
-<span class="nc" id="L337">        }</span>
+        }
 <span class="nc" id="L338">    }</span>
 
 <span class="nc" id="L340">    final ChangeListener&lt;? super Boolean&gt; txtField_Focus = (o, ov, nv) -&gt; {</span>
@@ -357,13 +357,13 @@ import ph.com.guanzongroup.cas.sls.ui.utility.JFXUtil;
 <span class="nc bnc" id="L357" title="All 2 branches missed.">                        if(lsValue.isEmpty()){</span>
 <span class="nc" id="L358">                            oParameters.getModel().setRequirementCode(&quot;&quot;);</span>
                         }
-                        break;
+<span class="nc" id="L360">                        break;</span>
                     default:
                         break;
                 }
 <span class="nc" id="L364">            } catch (Exception e) {</span>
-<span class="nc" id="L365">            }</span>
-        } else {
+            }
+<span class="nc" id="L366">        } else {</span>
 <span class="nc" id="L367">            txtField.selectAll();</span>
         }
 <span class="nc" id="L369">    };</span>
@@ -377,7 +377,7 @@ import ph.com.guanzongroup.cas.sls.ui.utility.JFXUtil;
 <span class="nc bnc" id="L377" title="All 2 branches missed.">            if(oParameters.getModel().isActive()){</span>
 <span class="nc" id="L378">                btnActivate.setText(&quot;Deactivate&quot;);</span>
 <span class="nc" id="L379">                faActivate.setGlyphName(&quot;CLOSE&quot;);</span>
-            } else {
+<span class="nc" id="L380">            } else {</span>
 <span class="nc" id="L381">                btnActivate.setText(&quot;Activate&quot;);</span>
 <span class="nc" id="L382">                faActivate.setGlyphName(&quot;CHECK&quot;);</span>
 <span class="nc" id="L383">                JFXUtil.setButtonsVisibility(false, btnUpdate);</span>
@@ -388,7 +388,7 @@ import ph.com.guanzongroup.cas.sls.ui.utility.JFXUtil;
 <span class="nc" id="L388">        } catch (SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L389">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 <span class="nc" id="L390">            ShowMessageFX.Information(MiscUtil.getException(ex), &quot;Computerized Acounting System&quot;, pxeModuleName);</span>
-<span class="nc" id="L391">        }</span>
+        }
 <span class="nc" id="L392">    }</span>
 
     @FXML
@@ -411,7 +411,7 @@ import ph.com.guanzongroup.cas.sls.ui.utility.JFXUtil;
 <span class="nc" id="L411">    }</span>
     
 <span class="nc" id="L413">    EventHandler&lt;ActionEvent&gt; comboBoxActionListener = JFXUtil.CmbActionListener(</span>
-            (cmbId, selectedIndex, selectedValue) -&gt; {
+<span class="nc" id="L414">            (cmbId, selectedIndex, selectedValue) -&gt; {</span>
 <span class="nc bnc" id="L415" title="All 3 branches missed.">                switch (cmbId) {</span>
                     case &quot;cmbPaymentMode&quot;:
 <span class="nc" id="L417">                        poJSON = oParameters.getModel().setPaymentMode(String.valueOf(selectedIndex));</span>
@@ -433,7 +433,7 @@ import ph.com.guanzongroup.cas.sls.ui.utility.JFXUtil;
 
     private void initComboBoxes() {
 <span class="nc" id="L435">        JFXUtil.setComboBoxItems(new JFXUtil.Pairs&lt;&gt;(cPaymentMode, cmbPaymentMode), </span>
-                                new JFXUtil.Pairs&lt;&gt;(ClientType, cmbCustomerType));
+<span class="nc" id="L436">                                new JFXUtil.Pairs&lt;&gt;(ClientType, cmbCustomerType));</span>
 <span class="nc" id="L437">        JFXUtil.setComboBoxActionListener(comboBoxActionListener, cmbPaymentMode, cmbCustomerType);</span>
 <span class="nc" id="L438">        JFXUtil.initComboBoxCellDesignColor(&quot;#FF8201&quot;, cmbPaymentMode, cmbCustomerType);</span>
 

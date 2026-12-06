@@ -64,7 +64,7 @@ import java.util.Date;
 <span class="nc" id="L64">        } catch (SQLException e) {</span>
 <span class="nc" id="L65">            logwrapr.severe(e.getMessage());</span>
 <span class="nc" id="L66">            System.exit(1);</span>
-<span class="nc" id="L67">        }</span>
+        }
 <span class="nc" id="L68">    }</span>
     public JSONObject setTransactionNo(String transactionNo) {
 <span class="nc" id="L70">        return setValue(&quot;sTransNox&quot;, transactionNo);</span>
@@ -311,8 +311,8 @@ import java.util.Date;
     public String getNextCode() {
 <span class="nc" id="L312">        return MiscUtil.getNextCode(</span>
 <span class="nc" id="L313">                this.getTable(),</span>
-                ID,
-    true,
+<span class="nc" id="L314">                ID,</span>
+<span class="nc" id="L315">    true,</span>
 <span class="nc" id="L316">                poGRider.getGConnection().getConnection(),</span>
 <span class="nc" id="L317">                poGRider.getBranchCode());</span>
     }

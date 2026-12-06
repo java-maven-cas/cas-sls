@@ -228,20 +228,20 @@ import java.util.List;
 <span class="nc" id="L228">                    lsCondition += &quot;, &quot; + SQLUtil.toSQL(Character.toString(psRecdStat.charAt(lnCtr)));</span>
                 }
 <span class="nc" id="L230">                lsCondition = &quot; a.cRecdStat IN (&quot; + lsCondition.substring(2) + &quot;)&quot;;</span>
-            } else {
+<span class="nc" id="L231">            } else {</span>
 <span class="nc" id="L232">                lsCondition = &quot; a.cRecdStat = &quot; + SQLUtil.toSQL(psRecdStat);</span>
             }
         }
 
 <span class="nc" id="L236">        String lsSQL = MiscUtil.addCondition(getSQ_Browse(), lsCondition);</span>
 
-<span class="nc bnc" id="L238" title="All 2 branches missed.">        poJSON = ShowDialogFX.Browse(poGRider,</span>
-                lsSQL,
-                value,
-                &quot;Employee ID»Salesman&quot;,
-                &quot;sEmployID»sFullName&quot;,
-                &quot;a.sEmployID»concat(a.sLastName,', ',a.sFrstName, ' ',a.sMiddName)&quot;,
-                byCode ? 0 : 1);
+<span class="nc" id="L238">        poJSON = ShowDialogFX.Browse(poGRider,</span>
+<span class="nc" id="L239">                lsSQL,</span>
+<span class="nc" id="L240">                value,</span>
+<span class="nc" id="L241">                &quot;Employee ID»Salesman&quot;,</span>
+<span class="nc" id="L242">                &quot;sEmployID»sFullName&quot;,</span>
+<span class="nc" id="L243">                &quot;a.sEmployID»concat(a.sLastName,', ',a.sFrstName, ' ',a.sMiddName)&quot;,</span>
+<span class="nc bnc" id="L244" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L246" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L247">            return poModel.openRecord((String) poJSON.get(&quot;sEmployID&quot;));</span>
@@ -302,7 +302,7 @@ import java.util.List;
 <span class="nc" id="L302">                    lsCondition += &quot;, &quot; + SQLUtil.toSQL(Character.toString(psRecdStat.charAt(lnCtr)));</span>
                 }
 <span class="nc" id="L304">                lsCondition = &quot; AND a.cRecdStat IN (&quot; + lsCondition.substring(2) + &quot;)&quot;;</span>
-            } else {
+<span class="nc" id="L305">            } else {</span>
 <span class="nc" id="L306">                lsCondition = &quot; AND a.cRecdStat = &quot; + SQLUtil.toSQL(psRecdStat);</span>
             }
         }
@@ -312,13 +312,13 @@ import java.util.List;
 <span class="nc" id="L312">            lsSQL = lsSQL + lsCondition;</span>
         }
 
-<span class="nc bnc" id="L315" title="All 2 branches missed.">        poJSON = ShowDialogFX.Browse(poGRider,</span>
-                lsSQL,
-                value,
-                &quot;Employee ID»Salesman&quot;,
-                &quot;sEmployID»sFullName&quot;,
-                &quot;a.sEmployID»concat(a.sLastName,', ',a.sFrstName, ' ',a.sMiddName)&quot;,
-                byCode ? 0 : 1);
+<span class="nc" id="L315">        poJSON = ShowDialogFX.Browse(poGRider,</span>
+<span class="nc" id="L316">                lsSQL,</span>
+<span class="nc" id="L317">                value,</span>
+<span class="nc" id="L318">                &quot;Employee ID»Salesman&quot;,</span>
+<span class="nc" id="L319">                &quot;sEmployID»sFullName&quot;,</span>
+<span class="nc" id="L320">                &quot;a.sEmployID»concat(a.sLastName,', ',a.sFrstName, ' ',a.sMiddName)&quot;,</span>
+<span class="nc bnc" id="L321" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L323" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L324">            return poModel.openRecord((String) poJSON.get(&quot;sEmployID&quot;));</span>
@@ -376,18 +376,18 @@ import java.util.List;
 <span class="nc" id="L376">                    lsCondition += &quot;, &quot; + SQLUtil.toSQL(Character.toString(psRecdStat.charAt(lnCtr)));</span>
                 }
 <span class="nc" id="L378">                lsCondition = &quot; a.cRecdStat IN (&quot; + lsCondition.substring(2) + &quot;)&quot;;</span>
-            } else {
+<span class="nc" id="L379">            } else {</span>
 <span class="nc" id="L380">                lsCondition = &quot; a.cRecdStat = &quot; + SQLUtil.toSQL(psRecdStat);</span>
             }
         }
 <span class="nc" id="L383">        String lsSQL = MiscUtil.addCondition(SalesVehicleReleaseQueries.getSQL_Salesman(), lsCondition);</span>
-<span class="nc bnc" id="L384" title="All 2 branches missed.">        poJSON = ShowDialogFX.Browse(poGRider,</span>
-                lsSQL,
-                value,
-                &quot;Employee ID»Salesman&quot;,
-                &quot;sEmployID»sFullName&quot;,
-                &quot;a.sEmployID»concat(a.sLastName,', ',a.sFrstName, ' ',a.sMiddName)&quot;,
-                byCode ? 0 : 1);
+<span class="nc" id="L384">        poJSON = ShowDialogFX.Browse(poGRider,</span>
+<span class="nc" id="L385">                lsSQL,</span>
+<span class="nc" id="L386">                value,</span>
+<span class="nc" id="L387">                &quot;Employee ID»Salesman&quot;,</span>
+<span class="nc" id="L388">                &quot;sEmployID»sFullName&quot;,</span>
+<span class="nc" id="L389">                &quot;a.sEmployID»concat(a.sLastName,', ',a.sFrstName, ' ',a.sMiddName)&quot;,</span>
+<span class="nc bnc" id="L390" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 <span class="nc bnc" id="L391" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L392">            return poModel.openRecord((String) poJSON.get(&quot;sEmployID&quot;));</span>
         } else {
@@ -462,7 +462,7 @@ import java.util.List;
 
 <span class="nc bnc" id="L463" title="All 2 branches missed.">        if (!loCondition.isEmpty()) {</span>
 <span class="nc" id="L464">            lsSQL = MiscUtil.addCondition(</span>
-                    lsSQL,
+<span class="nc" id="L465">                    lsSQL,</span>
 <span class="nc" id="L466">                    String.join(&quot; AND &quot;, loCondition)</span>
             );
         }
@@ -478,8 +478,8 @@ import java.util.List;
 <span class="nc" id="L478">                loData.put(&quot;dTransact&quot;, loRS.getString(&quot;dTransact&quot;));</span>
 <span class="nc" id="L479">                loData.put(&quot;SalesPerson&quot;, loRS.getString(&quot;SalesPerson&quot;));</span>
 <span class="nc" id="L480">                loArray.add(loData);</span>
-<span class="nc" id="L481">            }</span>
-        } finally {
+            }
+<span class="nc" id="L482">        } finally {</span>
 <span class="nc" id="L483">            MiscUtil.close(loRS);</span>
         }
 
@@ -487,7 +487,7 @@ import java.util.List;
 <span class="nc" id="L487">            loJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L488">            loJSON.put(&quot;message&quot;, &quot;Record loaded successfully.&quot;);</span>
 <span class="nc" id="L489">            loJSON.put(&quot;payload&quot;, loArray);</span>
-        } else {
+<span class="nc" id="L490">        } else {</span>
 <span class="nc" id="L491">            loJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L492">            loJSON.put(&quot;continue&quot;, true);</span>
 <span class="nc" id="L493">            loJSON.put(&quot;message&quot;, &quot;No record found.&quot;);</span>
@@ -542,7 +542,7 @@ import java.util.List;
 <span class="nc" id="L542">        String lsSQL = SalesVehicleReleaseQueries.getSQL_AddOns();</span>
 
 <span class="nc" id="L544">        lsSQL = lsSQL.replace(</span>
-                &quot;:sTransNox&quot;,
+<span class="nc" id="L545">                &quot;:sTransNox&quot;,</span>
 <span class="nc" id="L546">                SQLUtil.toSQL(transNo.trim())</span>
         );
 
@@ -560,8 +560,8 @@ import java.util.List;
 <span class="nc" id="L560">                loData.put(&quot;Status&quot;, loRS.getString(&quot;Status&quot;));</span>
 
 <span class="nc" id="L562">                loArray.add(loData);</span>
-<span class="nc" id="L563">            }</span>
-        } finally {
+            }
+<span class="nc" id="L564">        } finally {</span>
 <span class="nc" id="L565">            MiscUtil.close(loRS);</span>
         }
 
@@ -569,7 +569,7 @@ import java.util.List;
 <span class="nc" id="L569">            loJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L570">            loJSON.put(&quot;message&quot;, &quot;Record loaded successfully.&quot;);</span>
 <span class="nc" id="L571">            loJSON.put(&quot;payload&quot;, loArray);</span>
-        } else {
+<span class="nc" id="L572">        } else {</span>
 <span class="nc" id="L573">            loJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L574">            loJSON.put(&quot;continue&quot;, true);</span>
 <span class="nc" id="L575">            loJSON.put(&quot;message&quot;, &quot;No record found.&quot;);</span>
@@ -680,7 +680,7 @@ import java.util.List;
 
 <span class="nc bnc" id="L681" title="All 2 branches missed.">        if (!loCondition.isEmpty()) {</span>
 <span class="nc" id="L682">            lsSQL = MiscUtil.addCondition(</span>
-                    lsSQL,
+<span class="nc" id="L683">                    lsSQL,</span>
 <span class="nc" id="L684">                    String.join(&quot; AND &quot;, loCondition)</span>
             );
         }
@@ -706,8 +706,8 @@ import java.util.List;
 <span class="nc" id="L706">                loData.put(&quot;sDescript&quot;, loRS.getString(&quot;sDescript&quot;));</span>
 
 <span class="nc" id="L708">                loArray.add(loData);</span>
-<span class="nc" id="L709">            }</span>
-        } finally {
+            }
+<span class="nc" id="L710">        } finally {</span>
 <span class="nc" id="L711">            MiscUtil.close(loRS);</span>
         }
 
@@ -715,7 +715,7 @@ import java.util.List;
 <span class="nc" id="L715">            loJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L716">            loJSON.put(&quot;message&quot;, &quot;Record loaded successfully.&quot;);</span>
 <span class="nc" id="L717">            loJSON.put(&quot;payload&quot;, loArray);</span>
-        } else {
+<span class="nc" id="L718">        } else {</span>
 <span class="nc" id="L719">            loJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L720">            loJSON.put(&quot;continue&quot;, true);</span>
 <span class="nc" id="L721">            loJSON.put(&quot;message&quot;, &quot;No record found.&quot;);</span>

@@ -584,7 +584,7 @@ import ph.com.guanzongroup.cas.sls.validator.SalesInquiryValidatorFactory;
 <span class="nc" id="L584">                    lsTransStat += &quot;, &quot; + SQLUtil.toSQL(Character.toString(psTranStat.charAt(lnCtr)));</span>
                 }
 <span class="nc" id="L586">                lsTransStat = &quot; AND a.cTranStat IN (&quot; + lsTransStat.substring(2) + &quot;)&quot;;</span>
-            } else {
+<span class="nc" id="L587">            } else {</span>
 <span class="nc" id="L588">                lsTransStat = &quot; AND a.cTranStat = &quot; + SQLUtil.toSQL(psTranStat);</span>
             }
         }
@@ -604,12 +604,12 @@ import ph.com.guanzongroup.cas.sls.validator.SalesInquiryValidatorFactory;
         }
 
 <span class="nc" id="L606">        poJSON = ShowDialogFX.Browse(poGRider,</span>
-                lsSQL,
-                &quot;&quot;,
-                &quot;Transaction Date»Transaction No»Client»Sales Person&quot;,
-                &quot;dTransact»sTransNox»sClientNm»sSalePrsn&quot;,
-                &quot;a.dTransact»a.sTransNox»b.sCompnyNm»concat(c.sLastName,', ',c.sFrstName, ' ',c.sMiddName)&quot;,
-                1);
+<span class="nc" id="L607">                lsSQL,</span>
+<span class="nc" id="L608">                &quot;&quot;,</span>
+<span class="nc" id="L609">                &quot;Transaction Date»Transaction No»Client»Sales Person&quot;,</span>
+<span class="nc" id="L610">                &quot;dTransact»sTransNox»sClientNm»sSalePrsn&quot;,</span>
+<span class="nc" id="L611">                &quot;a.dTransact»a.sTransNox»b.sCompnyNm»concat(c.sLastName,', ',c.sFrstName, ' ',c.sMiddName)&quot;,</span>
+<span class="nc" id="L612">                1);</span>
 
 <span class="nc bnc" id="L614" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L615">            return OpenTransaction((String) poJSON.get(&quot;sTransNox&quot;));</span>
@@ -643,7 +643,7 @@ import ph.com.guanzongroup.cas.sls.validator.SalesInquiryValidatorFactory;
 <span class="nc" id="L643">                    lsTransStat += &quot;, &quot; + SQLUtil.toSQL(Character.toString(psTranStat.charAt(lnCtr)));</span>
                 }
 <span class="nc" id="L645">                lsTransStat = &quot; AND a.cTranStat IN (&quot; + lsTransStat.substring(2) + &quot;)&quot;;</span>
-            } else {
+<span class="nc" id="L646">            } else {</span>
 <span class="nc" id="L647">                lsTransStat = &quot; AND a.cTranStat = &quot; + SQLUtil.toSQL(psTranStat);</span>
             }
         }
@@ -667,12 +667,12 @@ import ph.com.guanzongroup.cas.sls.validator.SalesInquiryValidatorFactory;
         }
 
 <span class="nc" id="L669">        poJSON = ShowDialogFX.Browse(poGRider,</span>
-                lsSQL,
-                &quot;&quot;,
-                &quot;Transaction Date»Transaction No»Client»Sales Person&quot;,
-                &quot;dTransact»sTransNox»sClientNm»sSalePrsn&quot;,
-                &quot;a.dTransact»a.sTransNox»b.sCompnyNm»concat(c.sLastName,', ',c.sFrstName, ' ',c.sMiddName)&quot;,
-                1);
+<span class="nc" id="L670">                lsSQL,</span>
+<span class="nc" id="L671">                &quot;&quot;,</span>
+<span class="nc" id="L672">                &quot;Transaction Date»Transaction No»Client»Sales Person&quot;,</span>
+<span class="nc" id="L673">                &quot;dTransact»sTransNox»sClientNm»sSalePrsn&quot;,</span>
+<span class="nc" id="L674">                &quot;a.dTransact»a.sTransNox»b.sCompnyNm»concat(c.sLastName,', ',c.sFrstName, ' ',c.sMiddName)&quot;,</span>
+<span class="nc" id="L675">                1);</span>
 
 <span class="nc bnc" id="L677" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L678">            return OpenTransaction((String) poJSON.get(&quot;sTransNox&quot;));</span>
@@ -709,7 +709,7 @@ import ph.com.guanzongroup.cas.sls.validator.SalesInquiryValidatorFactory;
 <span class="nc" id="L709">                    lsTransStat += &quot;, &quot; + SQLUtil.toSQL(Character.toString(psTranStat.charAt(lnCtr)));</span>
                 }
 <span class="nc" id="L711">                lsTransStat = &quot; AND a.cTranStat IN (&quot; + lsTransStat.substring(2) + &quot;)&quot;;</span>
-            } else {
+<span class="nc" id="L712">            } else {</span>
 <span class="nc" id="L713">                lsTransStat = &quot; AND a.cTranStat = &quot; + SQLUtil.toSQL(psTranStat);</span>
             }
         }
@@ -734,12 +734,12 @@ import ph.com.guanzongroup.cas.sls.validator.SalesInquiryValidatorFactory;
         }
 
 <span class="nc" id="L736">        poJSON = ShowDialogFX.Browse(poGRider,</span>
-                lsSQL,
-                &quot;&quot;,
-                &quot;Transaction Date»Transaction No»Client»Sales Person&quot;,
-                &quot;dTransact»sTransNox»sClientNm»sSalePrsn&quot;,
-                &quot;a.dTransact»a.sTransNox»b.sCompnyNm»concat(c.sLastName,', ',c.sFrstName, ' ',c.sMiddName)&quot;,
-                1);
+<span class="nc" id="L737">                lsSQL,</span>
+<span class="nc" id="L738">                &quot;&quot;,</span>
+<span class="nc" id="L739">                &quot;Transaction Date»Transaction No»Client»Sales Person&quot;,</span>
+<span class="nc" id="L740">                &quot;dTransact»sTransNox»sClientNm»sSalePrsn&quot;,</span>
+<span class="nc" id="L741">                &quot;a.dTransact»a.sTransNox»b.sCompnyNm»concat(c.sLastName,', ',c.sFrstName, ' ',c.sMiddName)&quot;,</span>
+<span class="nc" id="L742">                1);</span>
 
 <span class="nc bnc" id="L744" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L745">            return OpenTransaction((String) poJSON.get(&quot;sTransNox&quot;));</span>
@@ -807,7 +807,7 @@ import ph.com.guanzongroup.cas.sls.validator.SalesInquiryValidatorFactory;
 
             //load record
 <span class="nc" id="L809">            CommonUtils.showModal(loClient);</span>
-        } else {
+<span class="nc" id="L810">        } else {</span>
 <span class="nc" id="L811">            poJSON = new JSONObject();</span>
             //Maynard 2026-10-07
 <span class="nc" id="L813">            poJSON = addClient();</span>
@@ -930,13 +930,13 @@ import ph.com.guanzongroup.cas.sls.validator.SalesInquiryValidatorFactory;
 
 <span class="nc" id="L931">        Model_Brand object = new ParamModels(poGRider).Brand();</span>
 <span class="nc" id="L932">        String lsSQL = MiscUtil.addCondition(MiscUtil.makeSelect(object), &quot;sIndstCdx = &quot; + SQLUtil.toSQL(Master().getIndustryId()));</span>
-<span class="nc bnc" id="L933" title="All 2 branches missed.">        poJSON = ShowDialogFX.Search(poGRider,</span>
-                lsSQL,
-                value,
-                &quot;ID»Description&quot;,
-                &quot;sBrandIDx»sDescript&quot;,
-                &quot;sBrandIDx»sDescript&quot;,
-                byCode ? 0 : 1);
+<span class="nc" id="L933">        poJSON = ShowDialogFX.Search(poGRider,</span>
+<span class="nc" id="L934">                lsSQL,</span>
+<span class="nc" id="L935">                value,</span>
+<span class="nc" id="L936">                &quot;ID»Description&quot;,</span>
+<span class="nc" id="L937">                &quot;sBrandIDx»sDescript&quot;,</span>
+<span class="nc" id="L938">                &quot;sBrandIDx»sDescript&quot;,</span>
+<span class="nc bnc" id="L939" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L941" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L942">            String lsBrandId = (String) poJSON.get(&quot;sBrandIDx&quot;);</span>
@@ -991,8 +991,8 @@ import ph.com.guanzongroup.cas.sls.validator.SalesInquiryValidatorFactory;
 <span class="nc" id="L991">                    Detail(row).getBrandId(),</span>
 <span class="nc" id="L992">                    object.getModel().getModelId(),</span>
 <span class="nc" id="L993">                    object.getModel().getVariantId(),</span>
-                    &quot;&quot;,
-                    &quot;&quot;);
+<span class="nc" id="L994">                    &quot;&quot;,</span>
+<span class="nc" id="L995">                    &quot;&quot;);</span>
 <span class="nc bnc" id="L996" title="All 2 branches missed.">            if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
 <span class="nc" id="L997">                return poJSON;</span>
             }
@@ -1055,7 +1055,7 @@ import ph.com.guanzongroup.cas.sls.validator.SalesInquiryValidatorFactory;
 //                } else {
 <span class="nc bnc" id="L1056" title="All 2 branches missed.">                if (inventory.getModel().getSellingPrice() != null) {</span>
 <span class="nc" id="L1057">                    Detail(row).setSellPrice(inventory.getModel().getSellingPrice().doubleValue());</span>
-                } else {
+<span class="nc" id="L1058">                } else {</span>
 <span class="nc" id="L1059">                    Detail(row).setSellPrice(0.0000);</span>
                 }
 //                }
@@ -1065,7 +1065,7 @@ import ph.com.guanzongroup.cas.sls.validator.SalesInquiryValidatorFactory;
 <span class="nc" id="L1065">                    Detail(row).getModelId(),</span>
 <span class="nc" id="L1066">                    Detail(row).getModelVarianId(),</span>
 <span class="nc" id="L1067">                    object.getModel().getColorId(),</span>
-                    lsStockId);
+<span class="nc" id="L1068">                    lsStockId);</span>
 <span class="nc bnc" id="L1069" title="All 2 branches missed.">            if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
 <span class="nc" id="L1070">                return poJSON;</span>
             }
@@ -1102,13 +1102,13 @@ import ph.com.guanzongroup.cas.sls.validator.SalesInquiryValidatorFactory;
 <span class="nc" id="L1102">        String lsSQL = MiscUtil.addCondition(object.getSQ_Browse(), &quot;cRecdStat = &quot; + SQLUtil.toSQL(RecordStatus.ACTIVE)</span>
 <span class="nc" id="L1103">                + &quot; AND sIndstCdx = &quot; + SQLUtil.toSQL(Master().getIndustryId()));</span>
 
-<span class="nc bnc" id="L1105" title="All 2 branches missed.">        poJSON = ShowDialogFX.Browse(poGRider,</span>
-                lsSQL,
-                value,
-                &quot;Category ID»Description&quot;,
-                &quot;sCategrCd»sDescript&quot;,
-                &quot;sCategrCd»sDescript&quot;,
-                byCode ? 0 : 1);
+<span class="nc" id="L1105">        poJSON = ShowDialogFX.Browse(poGRider,</span>
+<span class="nc" id="L1106">                lsSQL,</span>
+<span class="nc" id="L1107">                value,</span>
+<span class="nc" id="L1108">                &quot;Category ID»Description&quot;,</span>
+<span class="nc" id="L1109">                &quot;sCategrCd»sDescript&quot;,</span>
+<span class="nc" id="L1110">                &quot;sCategrCd»sDescript&quot;,</span>
+<span class="nc bnc" id="L1111" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L1113" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L1114">            poJSON = object.getModel().openRecord((String) poJSON.get(&quot;sCategrCd&quot;));</span>
@@ -1120,7 +1120,7 @@ import ph.com.guanzongroup.cas.sls.validator.SalesInquiryValidatorFactory;
 
 <span class="nc" id="L1121">                Detail(row).setCategory(object.getModel().getCategoryId());</span>
             }
-        } else {
+<span class="nc" id="L1123">        } else {</span>
 <span class="nc" id="L1124">            poJSON = new JSONObject();</span>
 <span class="nc" id="L1125">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L1126">            poJSON.put(&quot;message&quot;, &quot;No record loaded.&quot;);</span>
@@ -1158,26 +1158,26 @@ import ph.com.guanzongroup.cas.sls.validator.SalesInquiryValidatorFactory;
         }
 <span class="nc bnc" id="L1159" title="All 4 branches missed.">        String lsBrand = Detail(row).getBrandId() != null &amp;&amp; !&quot;&quot;.equals(Detail(row).getBrandId())</span>
 <span class="nc" id="L1160">                ? &quot; AND a.sBrandIDx = &quot; + SQLUtil.toSQL(Detail(row).getBrandId())</span>
-                : &quot;&quot;;
+<span class="nc" id="L1161">                : &quot;&quot;;</span>
 <span class="nc bnc" id="L1162" title="All 4 branches missed.">        String lsCategory2 = Detail(row).getCategory() != null &amp;&amp; !&quot;&quot;.equals(Detail(row).getCategory())</span>
 <span class="nc" id="L1163">                ? &quot; AND a.sCategCd2 = &quot; + SQLUtil.toSQL(Detail(row).getCategory())</span>
-                : &quot;&quot;;
+<span class="nc" id="L1164">                : &quot;&quot;;</span>
 <span class="nc" id="L1165">        Inventory object = new InvControllers(poGRider, logwrapr).Inventory();</span>
 <span class="nc" id="L1166">        String lsSQL = MiscUtil.addCondition(object.getSQ_Browse(),</span>
                 // &quot; a.cRecdStat = &quot; + SQLUtil.toSQL(RecordStatus.ACTIVE)
 <span class="nc" id="L1168">                &quot; a.sCategCd1 = &quot; + SQLUtil.toSQL(Master().getCategoryCode())</span>
 <span class="nc" id="L1169">                + &quot; AND a.sIndstCdx = &quot; + SQLUtil.toSQL(Master().getIndustryId())</span>
-                + lsBrand
-                + lsCategory2
+<span class="nc" id="L1170">                + lsBrand</span>
+<span class="nc" id="L1171">                + lsCategory2</span>
         );
 
-<span class="nc bnc" id="L1174" title="All 2 branches missed.">        poJSON = ShowDialogFX.Browse(poGRider,</span>
-                lsSQL,
-                value,
-                &quot;Barcode»Description»Brand»Model»Variant»UOM&quot;,
-                &quot;sBarCodex»sDescript»xBrandNme»xModelNme»xVrntName»xMeasurNm&quot;,
-                &quot;a.sBarCodex»a.sDescript»IFNULL(b.sDescript, '')»IFNULL(c.sDescript, '')»IFNULL(f.sDescript, '')»IFNULL(e.sDescript, '')&quot;,
-                byCode ? 0 : 1);
+<span class="nc" id="L1174">        poJSON = ShowDialogFX.Browse(poGRider,</span>
+<span class="nc" id="L1175">                lsSQL,</span>
+<span class="nc" id="L1176">                value,</span>
+<span class="nc" id="L1177">                &quot;Barcode»Description»Brand»Model»Variant»UOM&quot;,</span>
+<span class="nc" id="L1178">                &quot;sBarCodex»sDescript»xBrandNme»xModelNme»xVrntName»xMeasurNm&quot;,</span>
+<span class="nc" id="L1179">                &quot;a.sBarCodex»a.sDescript»IFNULL(b.sDescript, '')»IFNULL(c.sDescript, '')»IFNULL(f.sDescript, '')»IFNULL(e.sDescript, '')&quot;,</span>
+<span class="nc bnc" id="L1180" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L1182" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L1183">            poJSON = object.getModel().openRecord((String) poJSON.get(&quot;sStockIDx&quot;));</span>
@@ -1203,14 +1203,14 @@ import ph.com.guanzongroup.cas.sls.validator.SalesInquiryValidatorFactory;
 //                } else {
 <span class="nc bnc" id="L1204" title="All 2 branches missed.">                if (object.getModel().getSellingPrice() != null) {</span>
 <span class="nc" id="L1205">                    Detail(row).setSellPrice(object.getModel().getSellingPrice().doubleValue());</span>
-                } else {
+<span class="nc" id="L1206">                } else {</span>
 <span class="nc" id="L1207">                    Detail(row).setSellPrice(0.0000);</span>
                 }
 //                }
             }
 
 
-        } else {
+<span class="nc" id="L1213">        } else {</span>
 <span class="nc" id="L1214">            poJSON = new JSONObject();</span>
 <span class="nc" id="L1215">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L1216">            poJSON.put(&quot;message&quot;, &quot;No record loaded.&quot;);</span>
@@ -1606,7 +1606,7 @@ import ph.com.guanzongroup.cas.sls.validator.SalesInquiryValidatorFactory;
 <span class="nc" id="L1606">                poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L1607">                poJSON.put(&quot;message&quot;, &quot;Record loaded successfully.&quot;);</span>
 
-            } else {
+<span class="nc" id="L1609">            } else {</span>
 <span class="nc" id="L1610">                poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L1611">                poJSON.put(&quot;continue&quot;, true);</span>
 <span class="nc" id="L1612">                poJSON.put(&quot;message&quot;, &quot;No requirements found.\nPlease contact the System Administrator for assistance.\n\nCustomer group will revert to &lt; Any &gt;.&quot;);</span>
@@ -1617,7 +1617,7 @@ import ph.com.guanzongroup.cas.sls.validator.SalesInquiryValidatorFactory;
 <span class="nc" id="L1617">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L1618">            poJSON.put(&quot;message&quot;, e.getMessage());</span>
 <span class="nc" id="L1619">            return poJSON;</span>
-<span class="nc" id="L1620">        }</span>
+        }
 
 <span class="nc" id="L1622">        removeRequirements(customerGroup);</span>
 <span class="nc" id="L1623">        return poJSON;</span>
@@ -1687,7 +1687,7 @@ import ph.com.guanzongroup.cas.sls.validator.SalesInquiryValidatorFactory;
 
 <span class="nc" id="L1688">                requirements.remove();</span>
             }
-<span class="nc" id="L1690">        }</span>
+        }
 <span class="nc" id="L1691">    }</span>
 
 //    private JSONObject populateRequirements(String requirementCode, String customerGroup) throws SQLException, GuanzonException{
@@ -1765,7 +1765,7 @@ import ph.com.guanzongroup.cas.sls.validator.SalesInquiryValidatorFactory;
             }
 
 <span class="nc" id="L1767">            requirements.remove();</span>
-<span class="nc" id="L1768">        }</span>
+        }
 
 <span class="nc" id="L1770">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L1771">        poJSON.put(&quot;message&quot;, &quot;success&quot;);</span>
@@ -1780,7 +1780,7 @@ import ph.com.guanzongroup.cas.sls.validator.SalesInquiryValidatorFactory;
 <span class="nc bnc" id="L1780" title="All 2 branches missed.">            if (item.getEditMode() == EditMode.ADDNEW) {</span>
 <span class="nc" id="L1781">                object.remove();</span>
             }
-<span class="nc" id="L1783">        }</span>
+        }
 
 <span class="nc" id="L1785">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L1786">        poJSON.put(&quot;message&quot;, &quot;success&quot;);</span>
@@ -1839,12 +1839,12 @@ import ph.com.guanzongroup.cas.sls.validator.SalesInquiryValidatorFactory;
 <span class="nc bnc" id="L1839" title="All 2 branches missed.">        if (paBankApplications.isEmpty()) {</span>
 <span class="nc" id="L1840">            paBankApplications.add(BankApplication());</span>
 <span class="nc" id="L1841">            poJSON = paBankApplications.get(getBankApplicationsCount() - 1).newRecord();</span>
-        } else {
+<span class="nc" id="L1842">        } else {</span>
 <span class="nc bnc" id="L1843" title="All 4 branches missed.">            if ((paBankApplications.get(paBankApplications.size() - 1).getPONumber() != null &amp;&amp; !&quot;&quot;.equals(paBankApplications.get(paBankApplications.size() - 1).getPONumber()))</span>
 <span class="nc bnc" id="L1844" title="All 4 branches missed.">                    &amp;&amp; (paBankApplications.get(paBankApplications.size() - 1).getBankId() != null &amp;&amp; !&quot;&quot;.equals(paBankApplications.get(paBankApplications.size() - 1).getBankId()))) {</span>
 <span class="nc" id="L1845">                paBankApplications.add(BankApplication());</span>
 <span class="nc" id="L1846">                poJSON = paBankApplications.get(getBankApplicationsCount() - 1).newRecord();</span>
-            } else {
+<span class="nc" id="L1847">            } else {</span>
 <span class="nc" id="L1848">                poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L1849">                poJSON.put(&quot;message&quot;, &quot;Unable to add bank application.&quot;);</span>
 <span class="nc" id="L1850">                return poJSON;</span>
@@ -2380,27 +2380,27 @@ import ph.com.guanzongroup.cas.sls.validator.SalesInquiryValidatorFactory;
 
                     //Download Attachments
 <span class="nc" id="L2382">                    poJSON = WebFile.DownloadFile(WebFile.getAccessToken(System.getProperty(&quot;sys.default.access.token&quot;)),</span>
-                            &quot;0032&quot; //Constant
+<span class="nc" id="L2383">                            &quot;0032&quot; //Constant</span>
                             ,
-                             &quot;&quot; //Empty
+<span class="nc" id="L2385">                             &quot;&quot; //Empty</span>
                             ,
 <span class="nc" id="L2387">                             paAttachments.get(getTransactionAttachmentCount() - 1).getModel().getFileName(),</span>
 <span class="nc" id="L2388">                            paAttachments.get(getTransactionAttachmentCount() - 1).getModel().getSourceCode(),</span>
 <span class="nc" id="L2389">                            paAttachments.get(getTransactionAttachmentCount() - 1).getModel().getSourceNo(),</span>
-                            &quot;&quot;);
+<span class="nc" id="L2390">                            &quot;&quot;);</span>
 <span class="nc bnc" id="L2391" title="All 2 branches missed.">                    if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
 
 <span class="nc" id="L2393">                        poJSON = (JSONObject) poJSON.get(&quot;payload&quot;);</span>
-<span class="nc bnc" id="L2394" title="All 2 branches missed.">                        if (WebFile.Base64ToFile((String) poJSON.get(&quot;data&quot;),</span>
+<span class="nc" id="L2394">                        if (WebFile.Base64ToFile((String) poJSON.get(&quot;data&quot;),</span>
 <span class="nc" id="L2395">                                (String) poJSON.get(&quot;hash&quot;),</span>
 <span class="nc" id="L2396">                                System.getProperty(&quot;sys.default.path.temp.attachments&quot;) + &quot;/&quot;,</span>
-<span class="nc" id="L2397">                                (String) poJSON.get(&quot;filename&quot;))) {</span>
+<span class="nc bnc" id="L2397" title="All 2 branches missed.">                                (String) poJSON.get(&quot;filename&quot;))) {</span>
                         } else {
 <span class="nc" id="L2399">                            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L2400">                            poJSON.put(&quot;message&quot;, &quot;Unable to download file.&quot;);</span>
                         }
 
-                    } else {
+<span class="nc" id="L2403">                    } else {</span>
 <span class="nc" id="L2404">                        poJSON = (JSONObject) poJSON.get(&quot;error&quot;);</span>
 <span class="nc" id="L2405">                        poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
                     }
@@ -2529,7 +2529,7 @@ import ph.com.guanzongroup.cas.sls.validator.SalesInquiryValidatorFactory;
 <span class="nc" id="L2529">                        lsTransStat += &quot;, &quot; + SQLUtil.toSQL(Character.toString(psTranStat.charAt(lnCtr)));</span>
                     }
 <span class="nc" id="L2531">                    lsTransStat = &quot; AND a.cTranStat IN (&quot; + lsTransStat.substring(2) + &quot;)&quot;;</span>
-                } else {
+<span class="nc" id="L2532">                } else {</span>
 <span class="nc" id="L2533">                    lsTransStat = &quot; AND a.cTranStat = &quot; + SQLUtil.toSQL(psTranStat);</span>
                 }
             }
@@ -2575,7 +2575,7 @@ import ph.com.guanzongroup.cas.sls.validator.SalesInquiryValidatorFactory;
 
 <span class="nc" id="L2576">                poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L2577">                poJSON.put(&quot;message&quot;, &quot;Record loaded successfully.&quot;);</span>
-            } else {
+<span class="nc" id="L2578">            } else {</span>
 <span class="nc" id="L2579">                paMasterList = new ArrayList&lt;&gt;();</span>
 <span class="nc" id="L2580">                paMasterList.add(SalesInquiryMaster());</span>
 <span class="nc" id="L2581">                poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
@@ -2590,7 +2590,7 @@ import ph.com.guanzongroup.cas.sls.validator.SalesInquiryValidatorFactory;
 <span class="nc" id="L2590">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 <span class="nc" id="L2591">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L2592">            poJSON.put(&quot;message&quot;, MiscUtil.getException(ex));</span>
-<span class="nc" id="L2593">        }</span>
+        }
 <span class="nc" id="L2594">        return poJSON;</span>
     }
 
@@ -2741,7 +2741,7 @@ import ph.com.guanzongroup.cas.sls.validator.SalesInquiryValidatorFactory;
             }
 
 <span class="nc" id="L2743">            detail.remove();</span>
-<span class="nc" id="L2744">        }</span>
+        }
 
 <span class="nc" id="L2746">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L2747">        poJSON.put(&quot;message&quot;, &quot;success&quot;);</span>
@@ -2853,7 +2853,7 @@ import ph.com.guanzongroup.cas.sls.validator.SalesInquiryValidatorFactory;
 <span class="nc" id="L2853">        } catch (SQLException e) {</span>
 <span class="nc" id="L2854">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L2855">            poJSON.put(&quot;message&quot;, e.getMessage());</span>
-<span class="nc" id="L2856">        }</span>
+        }
 
 <span class="nc" id="L2858">        return poJSON;</span>
 
@@ -2935,7 +2935,7 @@ import ph.com.guanzongroup.cas.sls.validator.SalesInquiryValidatorFactory;
                 }
 
             }
-<span class="nc" id="L2938">        }</span>
+        }
 
         //remove bank application without details
 //        Iterator&lt;Model_Bank_Application&gt; bankApplication = paBankApplications.iterator();
@@ -2952,7 +2952,7 @@ import ph.com.guanzongroup.cas.sls.validator.SalesInquiryValidatorFactory;
 <span class="nc bnc" id="L2952" title="All 4 branches missed.">            if (item.getRequirementCode() == null || &quot;&quot;.equals(item.getRequirementCode())) {</span>
 <span class="nc" id="L2953">                requirements.remove();</span>
             }
-<span class="nc" id="L2955">        }</span>
+        }
 
         //Validate detail after removing all zero qty and empty stock Id
 <span class="nc bnc" id="L2958" title="All 2 branches missed.">        if (getDetailCount() &lt;= 0) {</span>
@@ -2978,7 +2978,7 @@ import ph.com.guanzongroup.cas.sls.validator.SalesInquiryValidatorFactory;
                 }
 
 <span class="nc" id="L2980">                Detail(lnCtr).setEntryNo(lnEntryNo);</span>
-            } else {
+<span class="nc" id="L2981">            } else {</span>
                 //Update entry no if more than the detail count
 <span class="nc bnc" id="L2983" title="All 2 branches missed.">                if (Detail(lnCtr).getEntryNo() &gt; getDetailCount()) {</span>
 <span class="nc bnc" id="L2984" title="All 2 branches missed.">                    for (lnRow = 0; lnRow &lt;= getDetailCount() - 1; lnRow++) {</span>
@@ -3075,7 +3075,7 @@ import ph.com.guanzongroup.cas.sls.validator.SalesInquiryValidatorFactory;
             }
 <span class="nc" id="L3076">        } catch (SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L3077">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
-<span class="nc" id="L3078">        }</span>
+        }
 <span class="nc" id="L3079">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L3080">        return poJSON;</span>
     }
@@ -3110,7 +3110,7 @@ import ph.com.guanzongroup.cas.sls.validator.SalesInquiryValidatorFactory;
 <span class="nc" id="L3110">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L3111">            poJSON.put(&quot;message&quot;, MiscUtil.getException(ex));</span>
 <span class="nc" id="L3112">            return poJSON;</span>
-<span class="nc" id="L3113">        }</span>
+        }
 
 <span class="nc" id="L3115">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L3116">        return poJSON;</span>
@@ -3318,7 +3318,7 @@ import ph.com.guanzongroup.cas.sls.validator.SalesInquiryValidatorFactory;
 <span class="nc bnc" id="L3318" title="All 4 branches missed.">                    if (loRS.getString(&quot;sModified&quot;) != null &amp;&amp; !&quot;&quot;.equals(loRS.getString(&quot;sModified&quot;))) {</span>
 <span class="nc bnc" id="L3319" title="All 2 branches missed.">                        if (loRS.getString(&quot;sModified&quot;).length() &gt; 10) {</span>
 <span class="nc" id="L3320">                            lsEntry = getSysUser(poGRider.Decrypt(loRS.getString(&quot;sModified&quot;)), false);</span>
-                        } else {
+<span class="nc" id="L3321">                        } else {</span>
 <span class="nc" id="L3322">                            lsEntry = getSysUser(loRS.getString(&quot;sModified&quot;), false);</span>
                         }
                         // Get the LocalDateTime from your result set
@@ -3333,7 +3333,7 @@ import ph.com.guanzongroup.cas.sls.validator.SalesInquiryValidatorFactory;
 <span class="nc" id="L3333">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L3334">            poJSON.put(&quot;message&quot;, e.getMessage());</span>
 <span class="nc" id="L3335">            return poJSON;</span>
-<span class="nc" id="L3336">        }</span>
+        }
 
 <span class="nc" id="L3338">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L3339">        poJSON.put(&quot;sCompnyNm&quot;, lsEntry);</span>
@@ -3352,7 +3352,7 @@ import ph.com.guanzongroup.cas.sls.validator.SalesInquiryValidatorFactory;
 <span class="nc bnc" id="L3352" title="All 2 branches missed.">                if (loRS.next()) {</span>
 <span class="nc bnc" id="L3353" title="All 2 branches missed.">                    if (fbIsID) {</span>
 <span class="nc" id="L3354">                        lsEntry = loRS.getString(&quot;sEmployNo&quot;);</span>
-                    } else {
+<span class="nc" id="L3355">                    } else {</span>
 <span class="nc" id="L3356">                        lsEntry = loRS.getString(&quot;sCompnyNm&quot;);</span>
                     }
                 }
@@ -3361,7 +3361,7 @@ import ph.com.guanzongroup.cas.sls.validator.SalesInquiryValidatorFactory;
 <span class="nc" id="L3361">        } catch (SQLException e) {</span>
 <span class="nc" id="L3362">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L3363">            poJSON.put(&quot;message&quot;, e.getMessage());</span>
-<span class="nc" id="L3364">        }</span>
+        }
 <span class="nc" id="L3365">        return lsEntry;</span>
     }
 }

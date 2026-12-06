@@ -159,7 +159,7 @@ import ph.com.guanzongroup.cas.sls.ui.utility.JFXUtil;
                     case &quot;btnClose&quot;:
 <span class="nc bnc" id="L160" title="All 2 branches missed.">                        if (ShowMessageFX.OkayCancel(null, &quot;Close Tab&quot;, &quot;Are you sure you want to close this Tab?&quot;) == true) {</span>
 <span class="nc" id="L161">                            closeScreen(ChildAnchorPane);</span>
-                        } else {
+<span class="nc" id="L162">                        } else {</span>
 <span class="nc" id="L163">                            return;</span>
                         }
                         break;
@@ -176,13 +176,13 @@ import ph.com.guanzongroup.cas.sls.ui.utility.JFXUtil;
 <span class="nc" id="L176">                                initButton(pnEditMode);</span>
 <span class="nc" id="L177">                                initTabAnchor();</span>
 <span class="nc" id="L178">                                loadRecord();</span>
-                            } else {
+<span class="nc" id="L179">                            } else {</span>
 <span class="nc" id="L180">                                ShowMessageFX.Information((String) poJSON.get(&quot;message&quot;), &quot;Computerized Acounting System&quot;, pxeModuleName);</span>
 <span class="nc" id="L181">                                initTabAnchor();</span>
                             }
 <span class="nc" id="L183">                        } catch (SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L184">                            Logger.getLogger(SalesmanController.class.getName()).log(Level.SEVERE, null, ex);</span>
-<span class="nc" id="L185">                        }</span>
+                        }
 
 <span class="nc" id="L187">                        break;</span>
 
@@ -204,7 +204,7 @@ import ph.com.guanzongroup.cas.sls.ui.utility.JFXUtil;
 <span class="nc" id="L204">                            initButton(pnEditMode);</span>
 <span class="nc" id="L205">                        } catch (SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L206">                            Logger.getLogger(SalesmanController.class.getName()).log(Level.SEVERE, null, ex);</span>
-<span class="nc" id="L207">                        }</span>
+                        }
 
 <span class="nc" id="L209">                        break;</span>
 
@@ -219,7 +219,7 @@ import ph.com.guanzongroup.cas.sls.ui.utility.JFXUtil;
 <span class="nc" id="L219">                            pnEditMode = EditMode.UNKNOWN;</span>
 <span class="nc" id="L220">                            initButton(pnEditMode);</span>
 <span class="nc" id="L221">                            clearFields();</span>
-                        } else {
+<span class="nc" id="L222">                        } else {</span>
 <span class="nc" id="L223">                            return;</span>
                         }
 
@@ -232,7 +232,7 @@ import ph.com.guanzongroup.cas.sls.ui.utility.JFXUtil;
 <span class="nc" id="L232">                            initButton(pnEditMode);</span>
 <span class="nc" id="L233">                            initTabAnchor();</span>
                         }
-                        break;
+<span class="nc" id="L235">                        break;</span>
                     case &quot;btnDeactivate&quot; :
 <span class="nc bnc" id="L237" title="All 2 branches missed.">                        if(!ShowMessageFX.YesNo(&quot;Are you sure you want to deactivate this record?&quot;,pxeModuleName,null)){</span>
 <span class="nc" id="L238">                            return;</span>
@@ -280,10 +280,10 @@ import ph.com.guanzongroup.cas.sls.ui.utility.JFXUtil;
                     }
 <span class="nc" id="L281">                } catch (SQLException ex1) {</span>
 <span class="nc" id="L282">                    Logger.getLogger(SalesmanController.class.getName()).log(Level.SEVERE, null, ex1);</span>
-<span class="nc" id="L283">                }</span>
+                }
 <span class="nc" id="L284">            } catch (Exception e) {</span>
 <span class="nc" id="L285">                throw new RuntimeException(e);</span>
-<span class="nc" id="L286">            }</span>
+            }
         }
 <span class="nc" id="L288">    }</span>
 
@@ -303,48 +303,48 @@ import ph.com.guanzongroup.cas.sls.ui.utility.JFXUtil;
     private void initButton(int fnValue) {
 
 <span class="nc" id="L305">        CustomCommonUtil.setVisible(false, btnBrowse,</span>
-                btnNew, btnSave,btnUpdate,btnCancel,btnDeactivate,btnActivate,btnClose);
+<span class="nc" id="L306">                btnNew, btnSave,btnUpdate,btnCancel,btnDeactivate,btnActivate,btnClose);</span>
 <span class="nc" id="L307">        CustomCommonUtil.setManaged(false, btnBrowse,</span>
-                btnNew, btnSave,btnUpdate,btnCancel,btnDeactivate,btnActivate,btnClose);
+<span class="nc" id="L308">                btnNew, btnSave,btnUpdate,btnCancel,btnDeactivate,btnActivate,btnClose);</span>
 
 <span class="nc bnc" id="L310" title="All 4 branches missed.">        switch (fnValue){</span>
             case EditMode.ADDNEW :
             case EditMode.UPDATE :
 <span class="nc" id="L313">                CustomCommonUtil.setVisible(true,</span>
-                        btnSave,btnCancel,btnClose);
+<span class="nc" id="L314">                        btnSave,btnCancel,btnClose);</span>
 <span class="nc" id="L315">                CustomCommonUtil.setManaged(true,</span>
-                        btnSave,btnCancel,btnClose);
+<span class="nc" id="L316">                        btnSave,btnCancel,btnClose);</span>
 <span class="nc" id="L317">                break;</span>
             case EditMode.READY:
 <span class="nc bnc" id="L319" title="All 2 branches missed.">                String recordStatus = oTrans.Salesman().getModel().getRecordStatus()</span>
-                        ? RecordStatus.ACTIVE
-                        : RecordStatus.INACTIVE;
+<span class="nc" id="L320">                        ? RecordStatus.ACTIVE</span>
+<span class="nc" id="L321">                        : RecordStatus.INACTIVE;</span>
 
 <span class="nc bnc" id="L323" title="All 3 branches missed.">                switch (recordStatus) {</span>
                     case RecordStatus.ACTIVE:
 <span class="nc" id="L325">                        CustomCommonUtil.setVisible(true,</span>
-                                btnBrowse, btnNew, btnDeactivate, btnClose);
+<span class="nc" id="L326">                                btnBrowse, btnNew, btnDeactivate, btnClose);</span>
 <span class="nc" id="L327">                        CustomCommonUtil.setManaged(true,</span>
-                                btnBrowse, btnNew, btnDeactivate, btnClose);
+<span class="nc" id="L328">                                btnBrowse, btnNew, btnDeactivate, btnClose);</span>
 <span class="nc" id="L329">                        break;</span>
 
                     case RecordStatus.INACTIVE:
 <span class="nc" id="L332">                        CustomCommonUtil.setVisible(true,</span>
-                                btnBrowse, btnNew, btnActivate, btnClose);
+<span class="nc" id="L333">                                btnBrowse, btnNew, btnActivate, btnClose);</span>
 <span class="nc" id="L334">                        CustomCommonUtil.setManaged(true,</span>
-                                btnBrowse, btnNew, btnActivate, btnClose);
+<span class="nc" id="L335">                                btnBrowse, btnNew, btnActivate, btnClose);</span>
                         break;
                 }
 <span class="nc" id="L338">                break;</span>
             case EditMode.UNKNOWN:
 <span class="nc" id="L340">                CustomCommonUtil.setVisible(true,</span>
-                        btnBrowse,
-                        btnNew,
-                        btnClose);
+<span class="nc" id="L341">                        btnBrowse,</span>
+<span class="nc" id="L342">                        btnNew,</span>
+<span class="nc" id="L343">                        btnClose);</span>
 <span class="nc" id="L344">                CustomCommonUtil.setManaged(true,</span>
-                        btnBrowse,
-                        btnNew,
-                        btnClose);
+<span class="nc" id="L345">                        btnBrowse,</span>
+<span class="nc" id="L346">                        btnNew,</span>
+<span class="nc" id="L347">                        btnClose);</span>
         }
 <span class="nc" id="L349">    }</span>
 
@@ -361,7 +361,7 @@ import ph.com.guanzongroup.cas.sls.ui.utility.JFXUtil;
 <span class="nc" id="L361">            tfBranch.setPromptText(&quot;Press F3: Search&quot;);</span>
 <span class="nc" id="L362">            tfDepartment.setPromptText(&quot;Press F3: Search&quot;);</span>
 
-        }else{
+<span class="nc" id="L364">        }else{</span>
 <span class="nc" id="L365">            tfBranch.setDisable(true);</span>
 <span class="nc" id="L366">            tfDepartment.setDisable(false);</span>
 <span class="nc" id="L367">            lblOptional.setVisible(false);</span>
@@ -401,7 +401,7 @@ import ph.com.guanzongroup.cas.sls.ui.utility.JFXUtil;
 <span class="nc" id="L401">                                initButton(pnEditMode);</span>
 <span class="nc" id="L402">                            } catch (SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L403">                                Logger.getLogger(SalesmanController.class.getName()).log(Level.SEVERE, null, ex);</span>
-<span class="nc" id="L404">                            }</span>
+                            }
 <span class="nc" id="L405">                            break;</span>
                         case &quot;tfEmployee&quot;:
                             /*search employee*/
@@ -409,7 +409,7 @@ import ph.com.guanzongroup.cas.sls.ui.utility.JFXUtil;
 <span class="nc bnc" id="L409" title="All 2 branches missed.">                            if (&quot;error&quot;.equalsIgnoreCase(poJSON.get(&quot;result&quot;).toString())) {</span>
 <span class="nc" id="L410">                                ShowMessageFX.Warning((String) poJSON.get(&quot;message&quot;), pxeModuleName, null);</span>
 <span class="nc" id="L411">                                tfEmployee.requestFocus();</span>
-                            } else {
+<span class="nc" id="L412">                            } else {</span>
 <span class="nc" id="L413">                                loadRecord();</span>
                             }
 <span class="nc" id="L415">                            break;</span>
@@ -434,7 +434,7 @@ import ph.com.guanzongroup.cas.sls.ui.utility.JFXUtil;
 <span class="nc" id="L434">                            searchdept = (String) poJSON.get(&quot;deptID&quot;);</span>
                             break;
                     }
-            }
+<span class="nc" id="L437">            }</span>
 <span class="nc bnc" id="L438" title="All 4 branches missed.">            switch (event.getCode()) {</span>
                 case ENTER:
 <span class="nc" id="L440">                    CommonUtils.SetNextFocus(textField);</span>
@@ -446,7 +446,7 @@ import ph.com.guanzongroup.cas.sls.ui.utility.JFXUtil;
             }
 <span class="nc" id="L447">        } catch (SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L448">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
-<span class="nc" id="L449">        }</span>
+        }
 <span class="nc" id="L450">    }</span>
 
 <span class="nc" id="L452">    final ChangeListener&lt;? super Boolean&gt; txtField_Focus = (o, ov, nv) -&gt; {</span>
@@ -465,7 +465,7 @@ import ph.com.guanzongroup.cas.sls.ui.utility.JFXUtil;
 <span class="nc bnc" id="L465" title="All 4 branches missed.">                    if(lsValue == null || lsValue.isEmpty()){</span>
 <span class="nc" id="L466">                        searchbranch = &quot;&quot;;</span>
                     }
-                    break;
+<span class="nc" id="L468">                    break;</span>
                 case &quot;tfEmployee&quot;:
 <span class="nc bnc" id="L470" title="All 2 branches missed.">                    if (lsValue.isEmpty()) {</span>
 <span class="nc" id="L471">                        poJSON = oTrans.Salesman().getModel().setEmployeeId(&quot;&quot;);</span>
@@ -479,10 +479,10 @@ import ph.com.guanzongroup.cas.sls.ui.utility.JFXUtil;
 <span class="nc bnc" id="L479" title="All 4 branches missed.">                    if(lsValue == null || lsValue.isEmpty()){</span>
 <span class="nc" id="L480">                        searchdept = &quot;&quot;;</span>
                     }
-<span class="nc" id="L482">                    break;</span>
+                    break;
 //
             }
-        } else {
+<span class="nc" id="L485">        } else {</span>
 <span class="nc" id="L486">            txtField.selectAll();</span>
         }
 <span class="nc" id="L488">    };</span>
@@ -509,7 +509,7 @@ import ph.com.guanzongroup.cas.sls.ui.utility.JFXUtil;
 //
 <span class="nc" id="L510">        } catch (SQLException ex) {</span>
 <span class="nc" id="L511">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
-<span class="nc" id="L512">        }</span>
+        }
 
 <span class="nc" id="L514">    }</span>
 

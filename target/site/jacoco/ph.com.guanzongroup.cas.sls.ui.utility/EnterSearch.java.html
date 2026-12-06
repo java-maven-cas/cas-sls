@@ -47,7 +47,7 @@ public final class EnterSearch {
 <span class="nc" id="L47">                    e.consume();</span>
 <span class="nc" id="L48">                    foField.getProperties().put(TYPED_KEY, Boolean.FALSE);</span>
 <span class="nc" id="L49">                    foField.fireEvent(new KeyEvent(foField, foField, KeyEvent.KEY_PRESSED, &quot;&quot;, &quot;&quot;, KeyCode.F3,</span>
-                            false, false, false, false));
+<span class="nc" id="L50">                            false, false, false, false));</span>
                 }
 <span class="nc" id="L52">                return;</span>
             }
@@ -55,8 +55,8 @@ public final class EnterSearch {
 <span class="nc" id="L55">                foField.getProperties().put(TYPED_KEY, Boolean.FALSE); //the screen searches now</span>
 <span class="nc" id="L56">                return;</span>
             }
-<span class="nc bnc" id="L58" title="All 10 branches missed.">            if (!loKey.isNavigationKey() &amp;&amp; !loKey.isFunctionKey() &amp;&amp; !loKey.isModifierKey()</span>
-                    &amp;&amp; loKey != KeyCode.TAB &amp;&amp; loKey != KeyCode.ESCAPE) {
+<span class="nc bnc" id="L58" title="All 6 branches missed.">            if (!loKey.isNavigationKey() &amp;&amp; !loKey.isFunctionKey() &amp;&amp; !loKey.isModifierKey()</span>
+<span class="nc bnc" id="L59" title="All 4 branches missed.">                    &amp;&amp; loKey != KeyCode.TAB &amp;&amp; loKey != KeyCode.ESCAPE) {</span>
 <span class="nc" id="L60">                lbKeyDown[0] = true; //letters, digits, Backspace, Delete, Ctrl+V, ...</span>
             }
 <span class="nc" id="L62">        });</span>

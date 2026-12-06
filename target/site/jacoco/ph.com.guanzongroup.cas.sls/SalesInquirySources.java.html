@@ -84,7 +84,7 @@ import ph.com.guanzongroup.cas.sls.services.SalesModels;
 <span class="nc" id="L84">                poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L85">                poJSON.put(&quot;message&quot;, poModel.getDescription() + &quot; already exists.&quot;);</span>
             }
-        } else {
+<span class="nc" id="L87">        } else {</span>
 <span class="nc" id="L88">            poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L89">            poJSON.put(&quot;continue&quot;, true);</span>
 <span class="nc" id="L90">            poJSON.put(&quot;message&quot;, &quot;No record found.&quot;);</span>
@@ -104,20 +104,20 @@ import ph.com.guanzongroup.cas.sls.services.SalesModels;
 <span class="nc" id="L104">                    lsCondition += &quot;, &quot; + SQLUtil.toSQL(Character.toString(psRecdStat.charAt(lnCtr)));</span>
                 }
 <span class="nc" id="L106">                lsCondition = &quot; cRecdStat IN (&quot; + lsCondition.substring(2) + &quot;)&quot;;</span>
-            } else {
+<span class="nc" id="L107">            } else {</span>
 <span class="nc" id="L108">                lsCondition = &quot; cRecdStat = &quot; + SQLUtil.toSQL(psRecdStat);</span>
             }
         }
         
 <span class="nc" id="L112">        String lsSQL = MiscUtil.addCondition(getSQ_Browse(), lsCondition);</span>
 
-<span class="nc bnc" id="L114" title="All 2 branches missed.">        poJSON = ShowDialogFX.Browse(poGRider,</span>
-                lsSQL,
-                value,
-                &quot;Source ID»Source&quot;,
-                &quot;sSourceID»sDescript&quot;,
-                &quot;sSourceID»sDescript&quot;,
-                byCode ? 0 : 1);
+<span class="nc" id="L114">        poJSON = ShowDialogFX.Browse(poGRider,</span>
+<span class="nc" id="L115">                lsSQL,</span>
+<span class="nc" id="L116">                value,</span>
+<span class="nc" id="L117">                &quot;Source ID»Source&quot;,</span>
+<span class="nc" id="L118">                &quot;sSourceID»sDescript&quot;,</span>
+<span class="nc" id="L119">                &quot;sSourceID»sDescript&quot;,</span>
+<span class="nc bnc" id="L120" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L122" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L123">            return poModel.openRecord((String) poJSON.get(&quot;sSourceID&quot;));</span>

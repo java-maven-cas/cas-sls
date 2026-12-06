@@ -155,7 +155,7 @@ import ph.com.guanzongroup.cas.sls.ui.model.ModelSalesInquiry_Detail;
 <span class="nc" id="L155">            JFXUtil.initKeyClickObject(apMainAnchor, lastFocusedTextField, previousSearchedTextField); // for btnSearch Reference</span>
 <span class="nc" id="L156">        } catch (SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L157">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
-<span class="nc" id="L158">        }</span>
+        }
         //user access: hide the buttons of the actions this user may not use (keys as in SalesScreens)
 <span class="nc" id="L160">        ScreenAccess.of(oApp, this)</span>
 <span class="nc" id="L161">                .action(&quot;NEW&quot;, btnNew)</span>
@@ -214,7 +214,7 @@ import ph.com.guanzongroup.cas.sls.ui.model.ModelSalesInquiry_Detail;
                     case &quot;btnClose&quot;:
 <span class="nc bnc" id="L215" title="All 2 branches missed.">                        if (ShowMessageFX.OkayCancel(null, &quot;Close Tab&quot;, &quot;Are you sure you want to close this Tab?&quot;) == true) {</span>
 <span class="nc" id="L216">                            closeScreen(apMainAnchor);</span>
-                        } else {
+<span class="nc" id="L217">                        } else {</span>
 <span class="nc" id="L218">                            return;</span>
                         }
                         break;
@@ -279,7 +279,7 @@ import ph.com.guanzongroup.cas.sls.ui.model.ModelSalesInquiry_Detail;
 <span class="nc" id="L279">                        } catch (Exception ex) {</span>
 <span class="nc" id="L280">                            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 <span class="nc" id="L281">                            ShowMessageFX.Error(MiscUtil.getException(ex), pxeModuleName, null);</span>
-<span class="nc" id="L282">                        }</span>
+                        }
 <span class="nc" id="L283">                        break;</span>
                     case &quot;btnSave&quot;:
                         //Validator
@@ -296,7 +296,7 @@ import ph.com.guanzongroup.cas.sls.ui.model.ModelSalesInquiry_Detail;
 <span class="nc" id="L296">                                    btnNew.fire();</span>
 <span class="nc" id="L297">                                });</span>
                             }
-                        } else {
+<span class="nc" id="L299">                        } else {</span>
 <span class="nc" id="L300">                            return;</span>
                         }
                         break;
@@ -326,7 +326,7 @@ import ph.com.guanzongroup.cas.sls.ui.model.ModelSalesInquiry_Detail;
 <span class="nc" id="L326">                    poController.InitTransaction();</span>
 <span class="nc" id="L327">                    pnEditMode = EditMode.UNKNOWN;</span>
 <span class="nc" id="L328">                    clearTextFields();</span>
-                } else {
+<span class="nc" id="L329">                } else {</span>
 <span class="nc" id="L330">                    loadRecordMaster();</span>
                 }
 
@@ -335,7 +335,7 @@ import ph.com.guanzongroup.cas.sls.ui.model.ModelSalesInquiry_Detail;
 <span class="nc" id="L335">        } catch (CloneNotSupportedException | SQLException | GuanzonException | ParseException | ScriptException ex) {</span>
 <span class="nc" id="L336">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 <span class="nc" id="L337">            ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));</span>
-<span class="nc" id="L338">        }</span>
+        }
 <span class="nc" id="L339">    }</span>
 
     public void retrieveSalesInquiry() {
@@ -344,12 +344,12 @@ import ph.com.guanzongroup.cas.sls.ui.model.ModelSalesInquiry_Detail;
 <span class="nc" id="L344">            poJSON = poController.loadSalesInquiryList(tfClient.getText());</span>
 <span class="nc bnc" id="L345" title="All 2 branches missed.">            if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
 <span class="nc" id="L346">                ShowMessageFX.Warning(null, pxeModuleName, (String) poJSON.get(&quot;message&quot;));</span>
-            } else {
+<span class="nc" id="L347">            } else {</span>
 <span class="nc" id="L348">                loadTableMain.reload();</span>
             }
 <span class="nc" id="L350">        } catch (SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L351">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
-<span class="nc" id="L352">        }</span>
+        }
 <span class="nc" id="L353">    }</span>
 
     public void loadRecordMaster() {
@@ -398,7 +398,7 @@ import ph.com.guanzongroup.cas.sls.ui.model.ModelSalesInquiry_Detail;
 <span class="nc" id="L398">        } catch (SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L399">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 <span class="nc" id="L400">            ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));</span>
-<span class="nc" id="L401">        }</span>
+        }
 <span class="nc" id="L402">    }</span>
 
     private String getClientType(int index) {
@@ -463,7 +463,7 @@ import ph.com.guanzongroup.cas.sls.ui.model.ModelSalesInquiry_Detail;
 <span class="nc" id="L463">                } catch (CloneNotSupportedException | SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L464">                    Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
 <span class="nc" id="L465">                    ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));</span>
-<span class="nc" id="L466">                }</span>
+                }
             }
 <span class="nc" id="L468">        } else {</span>
 <span class="nc" id="L469">            ShowMessageFX.Warning(null, pxeModuleName, &quot;Data can only be inserted when in ADD mode.&quot;);</span>
@@ -472,9 +472,9 @@ import ph.com.guanzongroup.cas.sls.ui.model.ModelSalesInquiry_Detail;
 
     public void initLoadTable() {
 <span class="nc" id="L474">        loadTableMain = new JFXUtil.ReloadableTableTask(</span>
-                tblViewMainList,
-                main_data,
-                () -&gt; {
+<span class="nc" id="L475">                tblViewMainList,</span>
+<span class="nc" id="L476">                main_data,</span>
+<span class="nc" id="L477">                () -&gt; {</span>
                     try {
 <span class="nc" id="L479">                        Thread.sleep(100);</span>
 <span class="nc" id="L480">                        Platform.runLater(() -&gt; {</span>
@@ -493,7 +493,7 @@ import ph.com.guanzongroup.cas.sls.ui.model.ModelSalesInquiry_Detail;
 <span class="nc" id="L493">                                    } catch (SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L494">                                        Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 <span class="nc" id="L495">                                        ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));</span>
-<span class="nc" id="L496">                                    }</span>
+                                    }
                                 }
                             }
 <span class="nc bnc" id="L499" title="All 2 branches missed.">                            if (pnMain &lt; 0 || pnMain</span>
@@ -503,7 +503,7 @@ import ph.com.guanzongroup.cas.sls.ui.model.ModelSalesInquiry_Detail;
 <span class="nc" id="L503">                                    JFXUtil.selectAndFocusRow(tblViewMainList, 0);</span>
 <span class="nc" id="L504">                                    pnMain = tblViewMainList.getSelectionModel().getSelectedIndex();</span>
                                 }
-                            } else {
+<span class="nc" id="L506">                            } else {</span>
                                 /* FOCUS ON THE ROW THAT pnRowDetail POINTS TO */
 <span class="nc" id="L508">                                JFXUtil.selectAndFocusRow(tblViewMainList, pnMain);</span>
                             }
@@ -511,12 +511,12 @@ import ph.com.guanzongroup.cas.sls.ui.model.ModelSalesInquiry_Detail;
 <span class="nc" id="L511">                        });</span>
 <span class="nc" id="L512">                    } catch (InterruptedException ex) {</span>
 <span class="nc" id="L513">                        Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
-<span class="nc" id="L514">                    }</span>
+                    }
 <span class="nc" id="L515">                });</span>
 <span class="nc" id="L516">    }</span>
 
 <span class="nc" id="L518">    ChangeListener&lt;Boolean&gt; txtArea_Focus = JFXUtil.FocusListener(TextArea.class,</span>
-            (lsID, lsValue) -&gt; {
+<span class="nc" id="L519">            (lsID, lsValue) -&gt; {</span>
                 /*Lost Focus*/
 <span class="nc" id="L521">                lsValue = lsValue.trim();</span>
 <span class="nc bnc" id="L522" title="All 2 branches missed.">                switch (lsID) {</span>
@@ -532,7 +532,7 @@ import ph.com.guanzongroup.cas.sls.ui.model.ModelSalesInquiry_Detail;
 <span class="nc" id="L532">            });</span>
 
 <span class="nc" id="L534">    ChangeListener&lt;Boolean&gt; txtMaster_Focus = JFXUtil.FocusListener(TextField.class,</span>
-            (lsID, lsValue) -&gt; {
+<span class="nc" id="L535">            (lsID, lsValue) -&gt; {</span>
                 /*Lost Focus*/
 <span class="nc bnc" id="L537" title="All 10 branches missed.">                switch (lsID) {</span>
                     case &quot;tfClient&quot;:
@@ -541,29 +541,29 @@ import ph.com.guanzongroup.cas.sls.ui.model.ModelSalesInquiry_Detail;
 <span class="nc" id="L541">                            poJSON = poController.Master().setSourceNo(&quot;&quot;);</span>
 <span class="nc" id="L542">                            poJSON = poController.Master().setSourceCode(&quot;&quot;);</span>
                         }
-                        break;
+<span class="nc" id="L544">                        break;</span>
                     case &quot;tfApplicationNo&quot;: //po no
 <span class="nc" id="L546">                        poJSON = poController.Master().setPONumber(lsValue);</span>
 <span class="nc bnc" id="L547" title="All 2 branches missed.">                        if (!JFXUtil.isJSONSuccess(poJSON)) {</span>
 <span class="nc" id="L548">                            ShowMessageFX.Warning(null, pxeModuleName, JFXUtil.getJSONMessage(poJSON));</span>
                         }
-                        break;
+<span class="nc" id="L550">                        break;</span>
                     case &quot;tfBank&quot;:
 <span class="nc bnc" id="L552" title="All 2 branches missed.">                        if (lsValue.isEmpty()) {</span>
 <span class="nc" id="L553">                            poController.Master().setBankId(&quot;&quot;);</span>
                         }
-                        break;
+<span class="nc" id="L555">                        break;</span>
                     case &quot;tfTerm&quot;:
 <span class="nc bnc" id="L557" title="All 2 branches missed.">                        if (lsValue.isEmpty()) {</span>
 <span class="nc" id="L558">                            poController.Master().setTermCode(&quot;&quot;);</span>
                         }
-                        break;
+<span class="nc" id="L560">                        break;</span>
                     case &quot;tfATDNumber&quot;:
 <span class="nc" id="L562">                        poJSON = poController.Master().setATDNumber(lsValue);</span>
 <span class="nc bnc" id="L563" title="All 2 branches missed.">                        if (!JFXUtil.isJSONSuccess(poJSON)) {</span>
 <span class="nc" id="L564">                            ShowMessageFX.Warning(null, pxeModuleName, JFXUtil.getJSONMessage(poJSON));</span>
                         }
-                        break;
+<span class="nc" id="L566">                        break;</span>
 
                     case &quot;tfVatAmount&quot;:
 <span class="nc" id="L569">                        lsValue = JFXUtil.removeComma(lsValue);</span>
@@ -571,21 +571,21 @@ import ph.com.guanzongroup.cas.sls.ui.model.ModelSalesInquiry_Detail;
 <span class="nc bnc" id="L571" title="All 2 branches missed.">                        if (!JFXUtil.isJSONSuccess(poJSON)) {</span>
 <span class="nc" id="L572">                            ShowMessageFX.Warning(null, pxeModuleName, JFXUtil.getJSONMessage(poJSON));</span>
                         }
-                        break;
+<span class="nc" id="L574">                        break;</span>
                     case &quot;tfVatSales&quot;:
 <span class="nc" id="L576">                        lsValue = JFXUtil.removeComma(lsValue);</span>
 <span class="nc" id="L577">                        poJSON = poController.setVatableSales(lsValue);</span>
 <span class="nc bnc" id="L578" title="All 2 branches missed.">                        if (!JFXUtil.isJSONSuccess(poJSON)) {</span>
 <span class="nc" id="L579">                            ShowMessageFX.Warning(null, pxeModuleName, JFXUtil.getJSONMessage(poJSON));</span>
                         }
-                        break;
+<span class="nc" id="L581">                        break;</span>
                     case &quot;tfVATRate&quot;:
 <span class="nc" id="L583">                        lsValue = JFXUtil.removeComma(lsValue);</span>
 <span class="nc" id="L584">                        poJSON = poController.setVatRate(lsValue);</span>
 <span class="nc bnc" id="L585" title="All 2 branches missed.">                        if (!JFXUtil.isJSONSuccess(poJSON)) {</span>
 <span class="nc" id="L586">                            ShowMessageFX.Warning(null, pxeModuleName, JFXUtil.getJSONMessage(poJSON));</span>
                         }
-                        break;
+<span class="nc" id="L588">                        break;</span>
                     case &quot;tfSalesAmount&quot;:
 <span class="nc" id="L590">                        lsValue = JFXUtil.removeComma(lsValue);</span>
 <span class="nc" id="L591">                        poJSON = poController.Master().setSalesAmount(Double.valueOf(lsValue));</span>
@@ -660,26 +660,26 @@ import ph.com.guanzongroup.cas.sls.ui.model.ModelSalesInquiry_Detail;
 <span class="nc" id="L660">        } catch (GuanzonException | SQLException ex) {</span>
 <span class="nc" id="L661">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 <span class="nc" id="L662">            ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));</span>
-<span class="nc" id="L663">        }</span>
+        }
 <span class="nc" id="L664">    }</span>
 
 <span class="nc" id="L666">    boolean pbSuccess = true;</span>
 <span class="nc" id="L667">    EventHandler&lt;ActionEvent&gt; datepicker_Action = JFXUtil.DatePickerAction(</span>
-            (datePicker, sdfFormat, lsServerDate, ldCurrentDate, lsSelectedDate, ldSelectedDate) -&gt; {
+<span class="nc" id="L668">            (datePicker, sdfFormat, lsServerDate, ldCurrentDate, lsSelectedDate, ldSelectedDate) -&gt; {</span>
 <span class="nc" id="L669">                String lsTransDate = sdfFormat.format(poController.Master().getTransactionDate());</span>
 <span class="nc" id="L670">                LocalDate ldTransactionDate = LocalDate.parse(lsTransDate, DateTimeFormatter.ofPattern(SQLUtil.FORMAT_SHORT_DATE));</span>
 
 <span class="nc" id="L672">                poJSON = new JSONObject();</span>
-<span class="nc bnc" id="L673" title="All 6 branches missed.">                switch (datePicker.getId()) {</span>
+<span class="nc bnc" id="L673" title="All 4 branches missed.">                switch (datePicker.getId()) {</span>
                     case &quot;dpInquiryDate&quot;:
-<span class="nc" id="L675">                        break;</span>
+                        break;
                     case &quot;dpTargetDate&quot;:
-<span class="nc" id="L677">                        break;</span>
+                        break;
                     case &quot;dpTransactionDate&quot;:
 <span class="nc bnc" id="L679" title="All 2 branches missed.">                        if (ldSelectedDate.isAfter(ldTransactionDate)) {</span>
 <span class="nc" id="L680">                            JFXUtil.setJSONError(poJSON, &quot;Future date is not allowed.&quot;);</span>
 <span class="nc" id="L681">                            pbSuccess = false;</span>
-                        } else {
+<span class="nc" id="L682">                        } else {</span>
 <span class="nc" id="L683">                            poController.Master().setAppliedDate((SQLUtil.toDate(lsSelectedDate, SQLUtil.FORMAT_SHORT_DATE)));</span>
                         }
 <span class="nc bnc" id="L685" title="All 2 branches missed.">                        if (pbSuccess) {</span>
@@ -699,7 +699,7 @@ import ph.com.guanzongroup.cas.sls.ui.model.ModelSalesInquiry_Detail;
 <span class="nc bnc" id="L699" title="All 2 branches missed.">                        } else if (ldSelectedDate.isAfter(ldTransactionDate)) {</span>
 <span class="nc" id="L700">                            JFXUtil.setJSONError(poJSON, &quot;Future date is not allowed.&quot;);</span>
 <span class="nc" id="L701">                            pbSuccess = false;</span>
-                        } else {
+<span class="nc" id="L702">                        } else {</span>
 <span class="nc" id="L703">                            poController.Master().setAppliedDate((SQLUtil.toDate(lsSelectedDate, SQLUtil.FORMAT_SHORT_DATE)));</span>
                         }
 <span class="nc bnc" id="L705" title="All 2 branches missed.">                        if (pbSuccess) {</span>
@@ -722,7 +722,7 @@ import ph.com.guanzongroup.cas.sls.ui.model.ModelSalesInquiry_Detail;
 <span class="nc bnc" id="L722" title="All 2 branches missed.">                            if (ldSelectedDate.isBefore(ldAppliedDate)) {</span>
 <span class="nc" id="L723">                                JFXUtil.setJSONError(poJSON, &quot;Due date cannot be before the applied date.&quot;);</span>
 <span class="nc" id="L724">                                pbSuccess = false;</span>
-                            } else {
+<span class="nc" id="L725">                            } else {</span>
 <span class="nc" id="L726">                                poController.Master().setDueDate((SQLUtil.toDate(lsSelectedDate, SQLUtil.FORMAT_SHORT_DATE)));</span>
                             }
                         }
@@ -797,7 +797,7 @@ import ph.com.guanzongroup.cas.sls.ui.model.ModelSalesInquiry_Detail;
 <span class="nc" id="L797">        } catch (Exception ex) {</span>
 <span class="nc" id="L798">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 <span class="nc" id="L799">            ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));</span>
-<span class="nc" id="L800">        }</span>
+        }
 <span class="nc" id="L801">    }</span>
 
     public void clearTextFields() {

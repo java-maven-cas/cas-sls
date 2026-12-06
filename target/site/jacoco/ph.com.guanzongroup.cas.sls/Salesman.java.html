@@ -100,20 +100,20 @@ import ph.com.guanzongroup.cas.sls.services.SalesModels;
 <span class="nc" id="L100">                    lsCondition += &quot;, &quot; + SQLUtil.toSQL(Character.toString(psRecdStat.charAt(lnCtr)));</span>
                 }
 <span class="nc" id="L102">                lsCondition = &quot; a.cRecdStat IN (&quot; + lsCondition.substring(2) + &quot;)&quot;;</span>
-            } else {
+<span class="nc" id="L103">            } else {</span>
 <span class="nc" id="L104">                lsCondition = &quot; a.cRecdStat = &quot; + SQLUtil.toSQL(psRecdStat);</span>
             }
         }
 
 <span class="nc" id="L108">        String lsSQL = MiscUtil.addCondition(getSQ_Browse(), lsCondition);</span>
 
-<span class="nc bnc" id="L110" title="All 2 branches missed.">        poJSON = ShowDialogFX.Browse(poGRider,</span>
-                lsSQL,
-                value,
-                &quot;Employee ID»Salesman&quot;,
-                &quot;sEmployID»sFullName&quot;,
-                &quot;a.sEmployID»concat(a.sLastName,', ',a.sFrstName, ' ',a.sMiddName)&quot;,
-                byCode ? 0 : 1);
+<span class="nc" id="L110">        poJSON = ShowDialogFX.Browse(poGRider,</span>
+<span class="nc" id="L111">                lsSQL,</span>
+<span class="nc" id="L112">                value,</span>
+<span class="nc" id="L113">                &quot;Employee ID»Salesman&quot;,</span>
+<span class="nc" id="L114">                &quot;sEmployID»sFullName&quot;,</span>
+<span class="nc" id="L115">                &quot;a.sEmployID»concat(a.sLastName,', ',a.sFrstName, ' ',a.sMiddName)&quot;,</span>
+<span class="nc bnc" id="L116" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L118" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L119">            return poModel.openRecord((String) poJSON.get(&quot;sEmployID&quot;));</span>
@@ -134,7 +134,7 @@ import ph.com.guanzongroup.cas.sls.services.SalesModels;
 <span class="nc" id="L134">                    lsCondition += &quot;, &quot; + SQLUtil.toSQL(Character.toString(psRecdStat.charAt(lnCtr)));</span>
                 }
 <span class="nc" id="L136">                lsCondition = &quot; AND a.cRecdStat IN (&quot; + lsCondition.substring(2) + &quot;)&quot;;</span>
-            } else {
+<span class="nc" id="L137">            } else {</span>
 <span class="nc" id="L138">                lsCondition = &quot; AND a.cRecdStat = &quot; + SQLUtil.toSQL(psRecdStat);</span>
             }
         }
@@ -144,13 +144,13 @@ import ph.com.guanzongroup.cas.sls.services.SalesModels;
 <span class="nc" id="L144">            lsSQL = lsSQL + lsCondition;</span>
         }
 
-<span class="nc bnc" id="L147" title="All 2 branches missed.">        poJSON = ShowDialogFX.Browse(poGRider,</span>
-                lsSQL,
-                value,
-                &quot;Employee ID»Salesman&quot;,
-                &quot;sEmployID»sFullName&quot;,
-                &quot;a.sEmployID»concat(a.sLastName,', ',a.sFrstName, ' ',a.sMiddName)&quot;,
-                byCode ? 0 : 1);
+<span class="nc" id="L147">        poJSON = ShowDialogFX.Browse(poGRider,</span>
+<span class="nc" id="L148">                lsSQL,</span>
+<span class="nc" id="L149">                value,</span>
+<span class="nc" id="L150">                &quot;Employee ID»Salesman&quot;,</span>
+<span class="nc" id="L151">                &quot;sEmployID»sFullName&quot;,</span>
+<span class="nc" id="L152">                &quot;a.sEmployID»concat(a.sLastName,', ',a.sFrstName, ' ',a.sMiddName)&quot;,</span>
+<span class="nc bnc" id="L153" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L155" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L156">            return poModel.openRecord((String) poJSON.get(&quot;sEmployID&quot;));</span>
@@ -186,7 +186,7 @@ import ph.com.guanzongroup.cas.sls.services.SalesModels;
 
 <span class="nc" id="L187">                poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L188">                poJSON.put(&quot;message&quot;, &quot;Record loaded successfully.&quot;);</span>
-            } else {
+<span class="nc" id="L189">            } else {</span>
 <span class="nc" id="L190">                paModelList = new ArrayList&lt;&gt;();</span>
 <span class="nc" id="L191">                paModelList.add(SalesmanModel());</span>
 <span class="nc" id="L192">                poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
@@ -201,7 +201,7 @@ import ph.com.guanzongroup.cas.sls.services.SalesModels;
 <span class="nc" id="L201">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 <span class="nc" id="L202">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L203">            poJSON.put(&quot;message&quot;, MiscUtil.getException(ex));</span>
-<span class="nc" id="L204">        }</span>
+        }
 <span class="nc" id="L205">        return poJSON;</span>
     }
 
@@ -241,14 +241,14 @@ import ph.com.guanzongroup.cas.sls.services.SalesModels;
 <span class="nc bnc" id="L241" title="All 2 branches missed.">        if (main) {</span>
             // Main Office / Warehouse
 <span class="nc bnc" id="L243" title="All 4 branches missed.">            lsBranchCd = (branch == null || branch.trim().isEmpty())</span>
-                    ? null
+<span class="nc" id="L244">                    ? null</span>
 <span class="nc" id="L245">                    : branch.trim();</span>
 
 <span class="nc bnc" id="L247" title="All 4 branches missed.">            lsDepartment = (Department == null || Department.trim().isEmpty())</span>
-                    ? &quot;015&quot;
+<span class="nc" id="L248">                    ? &quot;015&quot;</span>
 <span class="nc" id="L249">                    : Department.trim();</span>
 
-        } else {
+<span class="nc" id="L251">        } else {</span>
             // Branch User
 <span class="nc" id="L253">            lsBranchCd = poGRider.getBranchCode();</span>
 <span class="nc" id="L254">            lsDepartment = poGRider.getDepartment();</span>
@@ -270,13 +270,13 @@ import ph.com.guanzongroup.cas.sls.services.SalesModels;
 <span class="nc" id="L270">            lsSQL += lsCondition;</span>
         }
 
-<span class="nc bnc" id="L273" title="All 2 branches missed.">        poJSON = ShowDialogFX.Browse(poGRider,</span>
-                lsSQL,
-                &quot;&quot;,
-                &quot;Employee ID»Name&quot;,
-                &quot;sEmployID»sCompnyNm&quot;,
-                &quot;a.sEmployID»b.sCompnyNm&quot;,
-                byCode ? 0 : 1);
+<span class="nc" id="L273">        poJSON = ShowDialogFX.Browse(poGRider,</span>
+<span class="nc" id="L274">                lsSQL,</span>
+<span class="nc" id="L275">                &quot;&quot;,</span>
+<span class="nc" id="L276">                &quot;Employee ID»Name&quot;,</span>
+<span class="nc" id="L277">                &quot;sEmployID»sCompnyNm&quot;,</span>
+<span class="nc" id="L278">                &quot;a.sEmployID»b.sCompnyNm&quot;,</span>
+<span class="nc bnc" id="L279" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L281" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc bnc" id="L282" title="All 2 branches missed.">            for(int lnCtr = 0; lnCtr &lt;= getModelCount() - 1; lnCtr++){</span>
@@ -397,20 +397,20 @@ import ph.com.guanzongroup.cas.sls.services.SalesModels;
 <span class="nc" id="L397">                    lsCondition += &quot;, &quot; + SQLUtil.toSQL(Character.toString(psRecdStat.charAt(lnCtr)));</span>
                 }
 <span class="nc" id="L399">                lsCondition = &quot; a.cRecdStat IN (&quot; + lsCondition.substring(2) + &quot;)&quot;;</span>
-            } else {
+<span class="nc" id="L400">            } else {</span>
 <span class="nc" id="L401">                lsCondition = &quot; a.cRecdStat = &quot; + SQLUtil.toSQL(psRecdStat);</span>
             }
         }
 
 <span class="nc" id="L405">        String lsSQL = MiscUtil.addCondition(getSalesman(), lsCondition);</span>
 
-<span class="nc bnc" id="L407" title="All 2 branches missed.">        poJSON = ShowDialogFX.Browse(poGRider,</span>
-                lsSQL,
-                value,
-                &quot;Employee ID»Salesman&quot;,
-                &quot;sEmployID»sFullName&quot;,
-                &quot;a.sEmployID»concat(a.sLastName,', ',a.sFrstName, ' ',a.sMiddName)&quot;,
-                byCode ? 0 : 1);
+<span class="nc" id="L407">        poJSON = ShowDialogFX.Browse(poGRider,</span>
+<span class="nc" id="L408">                lsSQL,</span>
+<span class="nc" id="L409">                value,</span>
+<span class="nc" id="L410">                &quot;Employee ID»Salesman&quot;,</span>
+<span class="nc" id="L411">                &quot;sEmployID»sFullName&quot;,</span>
+<span class="nc" id="L412">                &quot;a.sEmployID»concat(a.sLastName,', ',a.sFrstName, ' ',a.sMiddName)&quot;,</span>
+<span class="nc bnc" id="L413" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L415" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L416">            return poModel.openRecord((String) poJSON.get(&quot;sEmployID&quot;));</span>

@@ -90,7 +90,7 @@ import ph.com.guanzongroup.cas.clt.ui.ClientGUI;
 <span class="nc" id="L90">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L91">            poJSON.put(&quot;message&quot;, MiscUtil.getException(ex));</span>
 <span class="nc" id="L92">            return poJSON;</span>
-<span class="nc" id="L93">        }</span>
+        }
 <span class="nc" id="L94">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L95">        return poJSON;</span>
     }
@@ -264,7 +264,7 @@ import ph.com.guanzongroup.cas.clt.ui.ClientGUI;
 
 <span class="nc bnc" id="L265" title="All 2 branches missed.">        if (lbConfirm) {</span>
 <span class="nc" id="L266">            poJSON.put(&quot;message&quot;, &quot;Transaction cancelled successfully.&quot;);</span>
-        } else {
+<span class="nc" id="L267">        } else {</span>
 <span class="nc" id="L268">            poJSON.put(&quot;message&quot;, &quot;Transaction cancelled request submitted successfully.&quot;);</span>
         }
 
@@ -341,7 +341,7 @@ import ph.com.guanzongroup.cas.clt.ui.ClientGUI;
 
 <span class="nc bnc" id="L342" title="All 2 branches missed.">        if (lbConfirm) {</span>
 <span class="nc" id="L343">            poJSON.put(&quot;message&quot;, &quot;Transaction confirmed successfully.&quot;);</span>
-        } else {
+<span class="nc" id="L344">        } else {</span>
 <span class="nc" id="L345">            poJSON.put(&quot;message&quot;, &quot;Transaction confirmation request submitted successfully.&quot;);</span>
         }
 
@@ -477,7 +477,7 @@ import ph.com.guanzongroup.cas.clt.ui.ClientGUI;
 
             //load record
 <span class="nc" id="L479">            CommonUtils.showModal(loClient);</span>
-        } else {
+<span class="nc" id="L480">        } else {</span>
 <span class="nc" id="L481">            poJSON = new JSONObject();</span>
             //Maynard 2026-10-07
 <span class="nc" id="L483">            poJSON = addClient();</span>
@@ -575,12 +575,12 @@ import ph.com.guanzongroup.cas.clt.ui.ClientGUI;
 <span class="nc" id="L575">            return poJSON;</span>
         }
 <span class="nc" id="L577">        poJSON = object.searchRecord(</span>
-                value,
-                byCode,
-                null,
-                brand,
-                industry,
-                category
+<span class="nc" id="L578">                value,</span>
+<span class="nc" id="L579">                byCode,</span>
+<span class="nc" id="L580">                null,</span>
+<span class="nc" id="L581">                brand,</span>
+<span class="nc" id="L582">                industry,</span>
+<span class="nc" id="L583">                category</span>
         );
 
 <span class="nc bnc" id="L586" title="All 2 branches missed.">        if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
@@ -620,12 +620,12 @@ import ph.com.guanzongroup.cas.clt.ui.ClientGUI;
 <span class="nc" id="L620">            return poJSON;</span>
         }
 <span class="nc" id="L622">        poJSON = object.searchRecord(</span>
-                value,
-                byCode,
-                null,
-                brand,
-                industry,
-                category
+<span class="nc" id="L623">                value,</span>
+<span class="nc" id="L624">                byCode,</span>
+<span class="nc" id="L625">                null,</span>
+<span class="nc" id="L626">                brand,</span>
+<span class="nc" id="L627">                industry,</span>
+<span class="nc" id="L628">                category</span>
         );
 
 <span class="nc bnc" id="L631" title="All 2 branches missed.">        if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
@@ -665,12 +665,12 @@ import ph.com.guanzongroup.cas.clt.ui.ClientGUI;
 <span class="nc" id="L665">            return poJSON;</span>
         }
 <span class="nc" id="L667">        poJSON = object.searchRecord(</span>
-                value,
-                byCode,
-                null,
-                brand,
-                industry,
-                category
+<span class="nc" id="L668">                value,</span>
+<span class="nc" id="L669">                byCode,</span>
+<span class="nc" id="L670">                null,</span>
+<span class="nc" id="L671">                brand,</span>
+<span class="nc" id="L672">                industry,</span>
+<span class="nc" id="L673">                category</span>
         );
 
 <span class="nc bnc" id="L676" title="All 2 branches missed.">        if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
@@ -741,7 +741,7 @@ import ph.com.guanzongroup.cas.clt.ui.ClientGUI;
 <span class="nc" id="L741">                lsTransStat += &quot;, &quot; + SQLUtil.toSQL(Character.toString(psTranStat.charAt(lnCtr)));</span>
             }
 <span class="nc" id="L743">            lsTransStat = &quot; AND a.cTranStat IN (&quot; + lsTransStat.substring(2) + &quot;)&quot;;</span>
-        } else {
+<span class="nc" id="L744">        } else {</span>
 <span class="nc" id="L745">            lsTransStat = &quot; AND a.cTranStat = &quot; + SQLUtil.toSQL(psTranStat);</span>
         }
 
@@ -755,10 +755,10 @@ import ph.com.guanzongroup.cas.clt.ui.ClientGUI;
 <span class="nc bnc" id="L755" title="All 2 branches missed.">        if (!fsValue.isEmpty()) {</span>
 <span class="nc bnc" id="L756" title="All 2 branches missed.">            if (Master().getClientID() == null) {</span>
 <span class="nc" id="L757">                lsSQL = lsSQL + &quot; AND d.sCompnyNm LIKE &quot; + SQLUtil.toSQL(&quot;%&quot; + fsValue + &quot;%&quot;);</span>
-            } else {
+<span class="nc" id="L758">            } else {</span>
 <span class="nc" id="L759">                lsSQL = lsSQL + &quot; AND a.sClientID = &quot; + SQLUtil.toSQL(Master().getClientID());</span>
             }
-        } else {
+<span class="nc" id="L761">        } else {</span>
 <span class="nc" id="L762">            lsSQL = lsSQL + &quot; AND d.sCompnyNm LIKE &quot; + SQLUtil.toSQL(&quot;%&quot; + fsValue + &quot;%&quot;);</span>
         }
 
@@ -776,12 +776,12 @@ import ph.com.guanzongroup.cas.clt.ui.ClientGUI;
 <span class="nc" id="L776">            return poJSON;</span>
         }
 <span class="nc" id="L778">        poJSON = ShowDialogFX.Browse(poGRider,</span>
-                lsSQL,
-                fsValue,
-                &quot;Transaction Date»Transaction No»Customer Name»Branch&quot;,
-                &quot;a.dTransact»a.sTransNox»d.sCompnyNm»c.sBranchNm&quot;,
-                &quot;a.dTransact»a.sTransNox»d.sCompnyNm»ecsBranchNm&quot;,
-                1);
+<span class="nc" id="L779">                lsSQL,</span>
+<span class="nc" id="L780">                fsValue,</span>
+<span class="nc" id="L781">                &quot;Transaction Date»Transaction No»Customer Name»Branch&quot;,</span>
+<span class="nc" id="L782">                &quot;a.dTransact»a.sTransNox»d.sCompnyNm»c.sBranchNm&quot;,</span>
+<span class="nc" id="L783">                &quot;a.dTransact»a.sTransNox»d.sCompnyNm»ecsBranchNm&quot;,</span>
+<span class="nc" id="L784">                1);</span>
 
 <span class="nc bnc" id="L786" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L787">            return OpenTransaction((String) poJSON.get(&quot;sTransNox&quot;));</span>
@@ -802,7 +802,7 @@ import ph.com.guanzongroup.cas.clt.ui.ClientGUI;
 <span class="nc" id="L802">                lsTransStat += &quot;, &quot; + SQLUtil.toSQL(Character.toString(psTranStat.charAt(lnCtr)));</span>
             }
 <span class="nc" id="L804">            lsTransStat = &quot; AND a.cTranStat IN (&quot; + lsTransStat.substring(2) + &quot;)&quot;;</span>
-        } else {
+<span class="nc" id="L805">        } else {</span>
 <span class="nc" id="L806">            lsTransStat = &quot; AND a.cTranStat = &quot; + SQLUtil.toSQL(psTranStat);</span>
         }
 
@@ -816,13 +816,13 @@ import ph.com.guanzongroup.cas.clt.ui.ClientGUI;
 <span class="nc bnc" id="L816" title="All 2 branches missed.">        if (fsByCode) {</span>
 <span class="nc bnc" id="L817" title="All 2 branches missed.">            if (!fsValue.isEmpty()) {</span>
 <span class="nc" id="L818">                lsSQL = lsSQL + &quot; AND a.sTransNox = &quot; + SQLUtil.toSQL(fsValue);</span>
-            } else {
+<span class="nc" id="L819">            } else {</span>
 <span class="nc" id="L820">                lsSQL = lsSQL + &quot;  AND a.sTransNox LIKE '%' &quot;;</span>
             }
-        } else {
+<span class="nc" id="L822">        } else {</span>
 <span class="nc bnc" id="L823" title="All 2 branches missed.">            if (!fsValue.isEmpty()) {</span>
 <span class="nc" id="L824">                lsSQL = lsSQL + &quot; AND d.sCompnyNm LIKE &quot; + SQLUtil.toSQL(&quot;%&quot; + fsValue);</span>
-            } else {
+<span class="nc" id="L825">            } else {</span>
 <span class="nc" id="L826">                lsSQL = lsSQL + &quot; AND d.sCompnyNm LIKE '%'&quot;;</span>
             }
         }
@@ -840,13 +840,13 @@ import ph.com.guanzongroup.cas.clt.ui.ClientGUI;
 <span class="nc" id="L840">            poJSON.put(&quot;message&quot;, &quot;withUI&quot;);</span>
 <span class="nc" id="L841">            return poJSON;</span>
         }
-<span class="nc bnc" id="L843" title="All 2 branches missed.">        poJSON = ShowDialogFX.Browse(poGRider,</span>
-                lsSQL,
-                fsValue,
-                &quot;Transaction Date»Transaction No»Customer Name»Branch&quot;,
-                &quot;a.dTransact»a.sTransNox»d.sCompnyNm»c.sBranchNm&quot;,
-                &quot;a.dTransact»a.sTransNox»d.sCompnyNm»ecsBranchNm&quot;,
-                fsByCode ? 1 : 2);
+<span class="nc" id="L843">        poJSON = ShowDialogFX.Browse(poGRider,</span>
+<span class="nc" id="L844">                lsSQL,</span>
+<span class="nc" id="L845">                fsValue,</span>
+<span class="nc" id="L846">                &quot;Transaction Date»Transaction No»Customer Name»Branch&quot;,</span>
+<span class="nc" id="L847">                &quot;a.dTransact»a.sTransNox»d.sCompnyNm»c.sBranchNm&quot;,</span>
+<span class="nc" id="L848">                &quot;a.dTransact»a.sTransNox»d.sCompnyNm»ecsBranchNm&quot;,</span>
+<span class="nc bnc" id="L849" title="All 2 branches missed.">                fsByCode ? 1 : 2);</span>
 
 <span class="nc bnc" id="L851" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L852">            return OpenTransaction((String) poJSON.get(&quot;sTransNox&quot;));</span>
@@ -901,11 +901,11 @@ import ph.com.guanzongroup.cas.clt.ui.ClientGUI;
 <span class="nc" id="L901">                            throw new AssertionError();</span>
                     }
                 }
-<span class="nc" id="L904">            } else {</span>
+            } else {
 <span class="nc" id="L905">                paDetailRemoved.add(item); // track removed</span>
 <span class="nc" id="L906">                detail.remove();</span>
             }
-<span class="nc" id="L908">        }</span>
+        }
 
         // Re-number remaining details
 <span class="nc bnc" id="L911" title="All 2 branches missed.">        for (int lnCtr = 0; lnCtr &lt; getDetailCount(); lnCtr++) {</span>
@@ -1007,7 +1007,7 @@ import ph.com.guanzongroup.cas.clt.ui.ClientGUI;
 <span class="nc" id="L1007">            lsSQL.append(&quot; UNION ALL &quot;);</span>
         }
 <span class="nc" id="L1009">        lsSQL.append(</span>
-                &quot;SELECT &quot;
+<span class="nc" id="L1010">                &quot;SELECT &quot;</span>
                 + &quot; a.sTransNox, &quot;
                 + &quot; a.dTransact, &quot;
                 + &quot; 'Inquiry' AS source, &quot;
@@ -1028,7 +1028,7 @@ import ph.com.guanzongroup.cas.clt.ui.ClientGUI;
 <span class="nc" id="L1028">            lsSQL.append(&quot; UNION ALL &quot;);</span>
         }
 <span class="nc" id="L1030">        lsSQL.append(</span>
-                &quot;SELECT &quot;
+<span class="nc" id="L1031">                &quot;SELECT &quot;</span>
                 + &quot; b.sTransNox, &quot;
                 + &quot; b.dTransact, &quot;
                 + &quot; 'Quotation' AS source, &quot;
@@ -1037,7 +1037,7 @@ import ph.com.guanzongroup.cas.clt.ui.ClientGUI;
                 + &quot; b.sCategrCd AS Category &quot;
                 + &quot; FROM Sales_Quotation_Master b &quot;
                 + &quot; WHERE b.cTranStat = '&quot; + Sales_Reservation_Static.CONFIRMED + &quot;' &quot;
-                + &quot; AND b.sIndstCdx = '&quot; + psIndustryId + &quot;' &quot;
+<span class="nc" id="L1040">                + &quot; AND b.sIndstCdx = '&quot; + psIndustryId + &quot;' &quot;</span>
 <span class="nc" id="L1041">                + &quot; AND b.sCompnyID = '&quot; + Master().getCompanyID() + &quot;'&quot;</span>
 <span class="nc" id="L1042">                + &quot; AND b.sCategrCd = '&quot; + Master().getCategoryCode() + &quot;'&quot;</span>
 <span class="nc bnc" id="L1043" title="All 4 branches missed.">                + &quot; AND b.sClientID LIKE '&quot; + (Master().getClientID() == null || Master().getClientID().isEmpty() ? &quot;%&quot; : Master().getClientID()) + &quot;'&quot;</span>
@@ -1068,13 +1068,13 @@ import ph.com.guanzongroup.cas.clt.ui.ClientGUI;
 
 <span class="nc" id="L1069">                dataArray.add(record);</span>
 <span class="nc" id="L1070">                lnctr++;</span>
-<span class="nc" id="L1071">            }</span>
+            }
 
 <span class="nc bnc" id="L1073" title="All 2 branches missed.">            if (lnctr &gt; 0) {</span>
 <span class="nc" id="L1074">                loJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L1075">                loJSON.put(&quot;message&quot;, &quot;Record(s) loaded successfully.&quot;);</span>
 <span class="nc" id="L1076">                loJSON.put(&quot;data&quot;, dataArray);</span>
-            } else {
+<span class="nc" id="L1077">            } else {</span>
 <span class="nc" id="L1078">                loJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L1079">                loJSON.put(&quot;message&quot;, &quot;No records found.&quot;);</span>
 <span class="nc" id="L1080">                loJSON.put(&quot;data&quot;, new JSONArray());</span>
@@ -1085,7 +1085,7 @@ import ph.com.guanzongroup.cas.clt.ui.ClientGUI;
 <span class="nc" id="L1085">        } catch (SQLException e) {</span>
 <span class="nc" id="L1086">            loJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L1087">            loJSON.put(&quot;message&quot;, e.getMessage());</span>
-<span class="nc" id="L1088">        }</span>
+        }
 
 <span class="nc" id="L1090">        return loJSON;</span>
     }
@@ -1187,7 +1187,7 @@ import ph.com.guanzongroup.cas.clt.ui.ClientGUI;
 <span class="nc bnc" id="L1187" title="All 2 branches missed.">        if (insertedCount == 0) {</span>
 <span class="nc" id="L1188">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L1189">            poJSON.put(&quot;message&quot;, &quot;The selected transaction has already been inserted.&quot;);</span>
-        } else {
+<span class="nc" id="L1190">        } else {</span>
 <span class="nc" id="L1191">            poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L1192">            poJSON.put(&quot;message&quot;, insertedCount + &quot; detail(s) added successfully.&quot;);</span>
         }
@@ -1203,7 +1203,7 @@ import ph.com.guanzongroup.cas.clt.ui.ClientGUI;
 <span class="nc" id="L1203">                lsTransStat += &quot;, &quot; + SQLUtil.toSQL(Character.toString(psTranStat.charAt(lnCtr)));</span>
             }
 <span class="nc" id="L1205">            lsTransStat = &quot; AND a.cTranStat IN (&quot; + lsTransStat.substring(2) + &quot;)&quot;;</span>
-        } else {
+<span class="nc" id="L1206">        } else {</span>
 <span class="nc" id="L1207">            lsTransStat = &quot; AND a.cTranStat = &quot; + SQLUtil.toSQL(psTranStat);</span>
         }
 
@@ -1235,7 +1235,7 @@ import ph.com.guanzongroup.cas.clt.ui.ClientGUI;
             }
 <span class="nc" id="L1236">            loJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L1237">            loJSON.put(&quot;message&quot;, &quot;Record loaded successfully.&quot;);</span>
-        } else {
+<span class="nc" id="L1238">        } else {</span>
 <span class="nc" id="L1239">            poSalesReservationMaster = new ArrayList&lt;&gt;();</span>
 <span class="nc" id="L1240">            poSalesReservationMaster.add(SalesReservationMasterList());</span>
 <span class="nc" id="L1241">            loJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
@@ -1286,10 +1286,10 @@ import ph.com.guanzongroup.cas.clt.ui.ClientGUI;
 
         // Ask user if they want to proceed
 <span class="nc" id="L1288">        boolean proceed = ShowMessageFX.YesNo(</span>
-                &quot;Updating a confirmed transaction requires system user approval.\n&quot;
+<span class="nc" id="L1289">                &quot;Updating a confirmed transaction requires system user approval.\n&quot;</span>
                 + &quot;Do you want to proceed?&quot;,
-                &quot;Computerized Accounting System&quot;,
-                null
+<span class="nc" id="L1291">                &quot;Computerized Accounting System&quot;,</span>
+<span class="nc" id="L1292">                null</span>
         );
 
 <span class="nc bnc" id="L1295" title="All 2 branches missed.">        if (!proceed) {</span>
@@ -1350,8 +1350,8 @@ import ph.com.guanzongroup.cas.clt.ui.ClientGUI;
 
 <span class="nc" id="L1351">        String lsSQL = &quot;SELECT sTransNox FROM Sales_Reservation_Master WHERE &quot;</span>
 <span class="nc" id="L1352">                + &quot;sBranchCd = &quot; + SQLUtil.toSQL(Master().getBranchCode()) + &quot; AND &quot;</span>
-                + &quot;sSourceNo = '&quot; + sourceNo + &quot;' AND &quot;
-                + &quot;sSourceCd = '&quot; + sourceCode + &quot;' AND &quot;
+<span class="nc" id="L1353">                + &quot;sSourceNo = '&quot; + sourceNo + &quot;' AND &quot;</span>
+<span class="nc" id="L1354">                + &quot;sSourceCd = '&quot; + sourceCode + &quot;' AND &quot;</span>
                 + &quot;cTranStat = '&quot; + Sales_Reservation_Static.CONFIRMED + &quot;' &quot;
                 + &quot;ORDER BY sTransNox DESC LIMIT 1&quot;;
 
@@ -1427,9 +1427,9 @@ import ph.com.guanzongroup.cas.clt.ui.ClientGUI;
                 break;
             case Sales_Reservation_Static.Source.source_qoutation:
 <span class="nc" id="L1429">                ShowMessageFX.Error(</span>
-                        &quot;This feature is currently disabled because its core object is not yet implemented.&quot;,
-                        &quot;Feature Under Development&quot;,
-                        null
+<span class="nc" id="L1430">                        &quot;This feature is currently disabled because its core object is not yet implemented.&quot;,</span>
+<span class="nc" id="L1431">                        &quot;Feature Under Development&quot;,</span>
+<span class="nc" id="L1432">                        null</span>
                 );
 <span class="nc" id="L1434">                break;</span>
             default:
@@ -1523,9 +1523,9 @@ import ph.com.guanzongroup.cas.clt.ui.ClientGUI;
 <span class="nc" id="L1523">                              Detail(i).Inventory().getCost().toString());</span>
 
 <span class="nc" id="L1525">        result.add(new StockSummary(</span>
-            stockId,
-            netQty,
-            unitCost,
+<span class="nc" id="L1526">            stockId,</span>
+<span class="nc" id="L1527">            netQty,</span>
+<span class="nc" id="L1528">            unitCost,</span>
 <span class="nc" id="L1529">            Detail(i).Inventory().getDescription()</span>
         ));
     }
@@ -1539,10 +1539,10 @@ import ph.com.guanzongroup.cas.clt.ui.ClientGUI;
         private final double unitPrice;
         private final String description;
 
-        public StockSummary(String stockId,
+<span class="nc" id="L1542">        public StockSummary(String stockId,</span>
                 double netQty,
                 double unitPrice,
-<span class="nc" id="L1545">                String description) {</span>
+                String description) {
 <span class="nc" id="L1546">            this.stockId = stockId;</span>
 <span class="nc" id="L1547">            this.netQty = netQty;</span>
 <span class="nc" id="L1548">            this.unitPrice = unitPrice;</span>
@@ -1645,7 +1645,7 @@ import ph.com.guanzongroup.cas.clt.ui.ClientGUI;
 <span class="nc bnc" id="L1645" title="All 4 branches missed.">                if(loRS.getString(&quot;sModified&quot;) != null &amp;&amp; !&quot;&quot;.equals(loRS.getString(&quot;sModified&quot;))){</span>
 <span class="nc bnc" id="L1646" title="All 2 branches missed.">                    if(loRS.getString(&quot;sModified&quot;).length() &gt; 10){</span>
 <span class="nc" id="L1647">                        lsEntry = getSysUser(poGRider.Decrypt(loRS.getString(&quot;sModified&quot;))); </span>
-                    } else {
+<span class="nc" id="L1648">                    } else {</span>
 <span class="nc" id="L1649">                        lsEntry = getSysUser(loRS.getString(&quot;sModified&quot;)); </span>
                     }
                     // Get the LocalDateTime from your result set
@@ -1660,7 +1660,7 @@ import ph.com.guanzongroup.cas.clt.ui.ClientGUI;
 <span class="nc" id="L1660">          poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L1661">          poJSON.put(&quot;message&quot;, e.getMessage());</span>
 <span class="nc" id="L1662">          return poJSON;</span>
-<span class="nc" id="L1663">        } </span>
+        } 
         
 <span class="nc" id="L1665">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L1666">        poJSON.put(&quot;sCompnyNm&quot;, lsEntry);</span>
@@ -1683,7 +1683,7 @@ import ph.com.guanzongroup.cas.clt.ui.ClientGUI;
 <span class="nc" id="L1683">        } catch (SQLException e) {</span>
 <span class="nc" id="L1684">          poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L1685">          poJSON.put(&quot;message&quot;, e.getMessage());</span>
-<span class="nc" id="L1686">        } </span>
+        } 
 <span class="nc" id="L1687">        return lsEntry;</span>
     }
 

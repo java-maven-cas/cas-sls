@@ -103,7 +103,7 @@ import ph.com.guanzongroup.cas.sls.ui.utility.JFXUtil;
 <span class="nc" id="L103">        } catch (SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L104">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
 <span class="nc" id="L105">            ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));</span>
-<span class="nc" id="L106">        }</span>
+        }
         //user access: hide the buttons of the actions this user may not use (keys as in SalesScreens)
 <span class="nc" id="L108">        ScreenAccess.of(oApp, this)</span>
 <span class="nc" id="L109">                .action(&quot;NEW&quot;, btnNew)</span>
@@ -173,10 +173,10 @@ import ph.com.guanzongroup.cas.sls.ui.utility.JFXUtil;
 <span class="nc" id="L173">        } catch (ExceptionInInitializerError | SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L174">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
 <span class="nc" id="L175">            ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));</span>
-<span class="nc" id="L176">        }</span>
+        }
 <span class="nc" id="L177">    }</span>
 <span class="nc" id="L178">    ChangeListener&lt;Boolean&gt; txtMaster_Focus = JFXUtil.FocusListener(TextField.class,</span>
-            (lsID, lsValue) -&gt; {
+<span class="nc" id="L179">            (lsID, lsValue) -&gt; {</span>
 <span class="nc bnc" id="L180" title="All 2 branches missed.">                switch (lsID) {</span>
                     case &quot;tfDescription&quot;:
 <span class="nc" id="L182">                        poJSON = poController.getModel().setDescription(lsValue);</span>
@@ -189,7 +189,7 @@ import ph.com.guanzongroup.cas.sls.ui.utility.JFXUtil;
 <span class="nc" id="L189">            });</span>
 
 <span class="nc" id="L191">    ChangeListener&lt;Boolean&gt; txtBrowse_Focus = JFXUtil.FocusListener(TextField.class,</span>
-            (lsID, lsValue) -&gt; {
+<span class="nc" id="L192">            (lsID, lsValue) -&gt; {</span>
                 try {
 <span class="nc bnc" id="L194" title="All 2 branches missed.">                    switch (lsID) {</span>
                         case &quot;tfSearchDescription&quot;:
@@ -209,7 +209,7 @@ import ph.com.guanzongroup.cas.sls.ui.utility.JFXUtil;
 <span class="nc" id="L209">                } catch (ExceptionInInitializerError | SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L210">                    Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
 <span class="nc" id="L211">                    ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));</span>
-<span class="nc" id="L212">                }</span>
+                }
 <span class="nc" id="L213">            });</span>
 
     public void initTextFields() {
@@ -232,7 +232,7 @@ import ph.com.guanzongroup.cas.sls.ui.utility.JFXUtil;
 <span class="nc" id="L232">            faActivate.setGlyphName(&quot;CLOSE&quot;);</span>
 <span class="nc" id="L233">            btnActivate.setText(&quot;Deactivate&quot;);</span>
 //            btnActivate.setGraphic(icon);
-        } else {
+<span class="nc" id="L235">        } else {</span>
 <span class="nc" id="L236">            faActivate.setGlyphName(&quot;CHECK&quot;);</span>
 <span class="nc" id="L237">            btnActivate.setText(&quot;Activate&quot;);</span>
         }
@@ -304,7 +304,7 @@ import ph.com.guanzongroup.cas.sls.ui.utility.JFXUtil;
 <span class="nc" id="L304">                                ShowMessageFX.Information(null, pxeModuleName, (String) poJSON.get(&quot;message&quot;));</span>
 <span class="nc" id="L305">                                btnNew.fire();</span>
                             }
-                        } else {
+<span class="nc" id="L307">                        } else {</span>
 <span class="nc" id="L308">                            return;</span>
                         }
                         break;
@@ -315,14 +315,14 @@ import ph.com.guanzongroup.cas.sls.ui.utility.JFXUtil;
 <span class="nc bnc" id="L315" title="All 2 branches missed.">                        if (poController.getModel().isActive()) {</span>
 <span class="nc" id="L316">                            lsStat = &quot;deactivate&quot;;</span>
 <span class="nc" id="L317">                            btnActivate.setText(&quot;Deactivate&quot;);</span>
-                        } else {
+<span class="nc" id="L318">                        } else {</span>
 <span class="nc" id="L319">                            lsStat = &quot;activate&quot;;</span>
 <span class="nc" id="L320">                            btnActivate.setText(&quot;Activate&quot;);</span>
                         }
 <span class="nc bnc" id="L322" title="All 2 branches missed.">                        if (ShowMessageFX.YesNo(null, pxeModuleName, &quot;Are you sure you want to &quot; + lsStat + &quot; the transaction?&quot;) == true) {</span>
 <span class="nc bnc" id="L323" title="All 2 branches missed.">                            if (poController.getModel().isActive()) {</span>
 <span class="nc" id="L324">                                poJSON = ScreenSignals.changed(poController.DeactivateRecord());</span>
-                            } else {
+<span class="nc" id="L325">                            } else {</span>
 <span class="nc" id="L326">                                poJSON = ScreenSignals.changed(poController.ActivateRecord());</span>
                             }
 <span class="nc bnc" id="L328" title="All 2 branches missed.">                            if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
@@ -334,14 +334,14 @@ import ph.com.guanzongroup.cas.sls.ui.utility.JFXUtil;
 <span class="nc" id="L334">                                poController.setRecordStatus(&quot;0123&quot;);</span>
                             }
 <span class="nc" id="L336">                            pnEditMode = poController.getEditMode();</span>
-                        } else {
+<span class="nc" id="L337">                        } else {</span>
 <span class="nc" id="L338">                            return;</span>
                         }
                         break;
                     case &quot;btnClose&quot;:
 <span class="nc bnc" id="L342" title="All 2 branches missed.">                        if (ShowMessageFX.OkayCancel(null, &quot;Close Tab&quot;, &quot;Are you sure you want to close this Tab?&quot;) == true) {</span>
 <span class="nc" id="L343">                            closeScreen(AnchorMain);</span>
-                        } else {
+<span class="nc" id="L344">                        } else {</span>
 <span class="nc" id="L345">                            return;</span>
                         }
                         break;
@@ -354,7 +354,7 @@ import ph.com.guanzongroup.cas.sls.ui.utility.JFXUtil;
 <span class="nc" id="L354">            } catch (CloneNotSupportedException | SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L355">                Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
 <span class="nc" id="L356">                ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));</span>
-<span class="nc" id="L357">            }</span>
+            }
         }
 <span class="nc" id="L359">    }</span>
 
