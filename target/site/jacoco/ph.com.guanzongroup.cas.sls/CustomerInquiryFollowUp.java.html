@@ -19,15 +19,15 @@
 package ph.com.guanzongroup.cas.sls;
 
 import org.apache.commons.codec.binary.Base64;
-import org.guanzon.appdriver.agent.ShowDialogFX;
-import org.guanzon.appdriver.agent.services.Parameter;
-import org.guanzon.appdriver.agent.systables.SysTableContollers;
-import org.guanzon.appdriver.agent.systables.TransactionAttachment;
-import org.guanzon.appdriver.base.*;
-import org.guanzon.appdriver.constant.EditMode;
-import org.guanzon.appdriver.constant.RecordStatus;
-import org.guanzon.appdriver.constant.UserRight;
-import org.guanzon.appdriver.token.RequestAccess;
+import ph.com.guanzongroup.appdriver.agent.ShowDialogFX;
+import ph.com.guanzongroup.appdriver.agent.services.Parameter;
+import ph.com.guanzongroup.appdriver.agent.systables.SysTableContollers;
+import ph.com.guanzongroup.appdriver.agent.systables.TransactionAttachment;
+import ph.com.guanzongroup.appdriver.base.*;
+import ph.com.guanzongroup.appdriver.constant.EditMode;
+import ph.com.guanzongroup.appdriver.constant.RecordStatus;
+import ph.com.guanzongroup.appdriver.constant.UserRight;
+import ph.com.guanzongroup.appdriver.token.RequestAccess;
 import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
@@ -112,10 +112,10 @@ import java.util.logging.Logger;
 <span class="nc bnc" id="L112" title="All 2 branches missed.">        if (paAttachments.isEmpty()) {</span>
 <span class="nc" id="L113">            paAttachments.add(TransactionAttachment());</span>
 <span class="nc" id="L114">            poJSON = paAttachments.get(getTransactionAttachmentCount() - 1).newRecord();</span>
-        } else {
+<span class="nc" id="L115">        } else {</span>
 <span class="nc bnc" id="L116" title="All 2 branches missed.">            if (!paAttachments.get(paAttachments.size() - 1).getModel().getTransactionNo().isEmpty()) {</span>
 <span class="nc" id="L117">                paAttachments.add(TransactionAttachment());</span>
-            } else {
+<span class="nc" id="L118">            } else {</span>
 <span class="nc" id="L119">                poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L120">                poJSON.put(&quot;message&quot;, &quot;Unable to add transaction attachment.&quot;);</span>
 <span class="nc" id="L121">                return poJSON;</span>
@@ -134,7 +134,7 @@ import java.util.logging.Logger;
 
 <span class="nc bnc" id="L135" title="All 2 branches missed.">        if(paAttachments.get(fnRow).getEditMode() == EditMode.ADDNEW){</span>
 <span class="nc" id="L136">            paAttachments.remove(fnRow);</span>
-        } else {
+<span class="nc" id="L137">        } else {</span>
 <span class="nc" id="L138">            paAttachments.get(fnRow).getModel().setRecordStatus(RecordStatus.INACTIVE);</span>
         }
 
@@ -169,11 +169,11 @@ import java.util.logging.Logger;
 
             // Copy file into the target directory
 <span class="nc" id="L171">            Files.copy(source, targetDir.resolve(source.getFileName()),</span>
-                    StandardCopyOption.REPLACE_EXISTING);
+<span class="nc" id="L172">                    StandardCopyOption.REPLACE_EXISTING);</span>
 
 <span class="nc" id="L174">        } catch (Exception e) {</span>
 <span class="nc" id="L175">            e.printStackTrace();</span>
-<span class="nc" id="L176">        }</span>
+        }
 <span class="nc" id="L177">    }</span>
 
     public JSONObject loadAttachments()
@@ -195,19 +195,19 @@ import java.util.logging.Logger;
 
             //Download Attachments
 <span class="nc" id="L197">            poJSON = WebFile.DownloadFile(WebFile.getAccessToken(System.getProperty(&quot;sys.default.access.token&quot;))</span>
-                    , &quot;0032&quot; //Constant
-                    , &quot;&quot; //Empty
+<span class="nc" id="L198">                    , &quot;0032&quot; //Constant</span>
+<span class="nc" id="L199">                    , &quot;&quot; //Empty</span>
 <span class="nc" id="L200">                    , paAttachments.get(getTransactionAttachmentCount() - 1).getModel().getFileName()</span>
-                    , SOURCE_CODE
+<span class="nc" id="L201">                    , SOURCE_CODE</span>
 <span class="nc" id="L202">                    , paAttachments.get(getTransactionAttachmentCount() - 1).getModel().getSourceNo()</span>
-                    , &quot;&quot;);
+<span class="nc" id="L203">                    , &quot;&quot;);</span>
 <span class="nc bnc" id="L204" title="All 2 branches missed.">            if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
 
 <span class="nc" id="L206">                poJSON = (JSONObject) poJSON.get(&quot;payload&quot;);</span>
-<span class="nc bnc" id="L207" title="All 2 branches missed.">                if(WebFile.Base64ToFile((String) poJSON.get(&quot;data&quot;)</span>
+<span class="nc" id="L207">                if(WebFile.Base64ToFile((String) poJSON.get(&quot;data&quot;)</span>
 <span class="nc" id="L208">                        , (String) poJSON.get(&quot;hash&quot;)</span>
 <span class="nc" id="L209">                        , System.getProperty(&quot;sys.default.path.temp.attachments&quot;) + &quot;/&quot;</span>
-<span class="nc" id="L210">                        , (String) poJSON.get(&quot;filename&quot;))){</span>
+<span class="nc bnc" id="L210" title="All 2 branches missed.">                        , (String) poJSON.get(&quot;filename&quot;))){</span>
                 } else {
 <span class="nc" id="L212">                    poJSON = (JSONObject) poJSON.get(&quot;error&quot;);</span>
 <span class="nc" id="L213">                    poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
@@ -417,10 +417,10 @@ import java.util.logging.Logger;
 <span class="nc" id="L417">                        int dotIndex = TransactionAttachmentList(lnCtr).getModel().getFileName().lastIndexOf(&quot;.&quot;);</span>
 <span class="nc bnc" id="L418" title="All 2 branches missed.">                        if (dotIndex == -1) {</span>
 <span class="nc" id="L419">                            lsNewFileName = TransactionAttachmentList(lnCtr).getModel().getFileName() +&quot;_&quot;+lnCopies;</span>
-                        } else {
+<span class="nc" id="L420">                        } else {</span>
 <span class="nc" id="L421">                            lsNewFileName = TransactionAttachmentList(lnCtr).getModel().getFileName().substring(0, dotIndex) +&quot;_&quot;+ lnCopies +TransactionAttachmentList(lnCtr).getModel().getFileName().substring(dotIndex);</span>
                         }
-<span class="nc" id="L423">                    }</span>
+                    }
 
 <span class="nc bnc" id="L425" title="All 2 branches missed.">                    if(lnCopies &gt; 0){</span>
 <span class="nc" id="L426">                        Path source = Paths.get(fsFilePath);</span>
@@ -438,7 +438,7 @@ import java.util.logging.Logger;
 <span class="nc" id="L438">                            TransactionAttachmentList(lnCtr).getModel().setFileName(lsNewFileName);</span>
 <span class="nc" id="L439">                        } catch (Exception e) {</span>
 <span class="nc" id="L440">                            e.printStackTrace();</span>
-<span class="nc" id="L441">                        }</span>
+                        }
                     }
                 }
 
@@ -452,12 +452,12 @@ import java.util.logging.Logger;
                     }
 <span class="nc" id="L453">                } catch (Exception ex) {</span>
 <span class="nc" id="L454">                    Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
-<span class="nc" id="L455">                }</span>
+                }
 
             }
 <span class="nc" id="L458">        } catch (CloneNotSupportedException e) {</span>
 <span class="nc" id="L459">            throw new RuntimeException(e);</span>
-<span class="nc" id="L460">        }</span>
+        }
 <span class="nc" id="L461">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L462">        return this.poJSON;</span>
     }
@@ -488,15 +488,15 @@ import java.util.logging.Logger;
         }
 
 <span class="nc" id="L490">        JSONObject result = WebFile.UploadFile(getAccessToken(access)</span>
-                , &quot;0032&quot;
-                , &quot;&quot;
+<span class="nc" id="L491">                , &quot;0032&quot;</span>
+<span class="nc" id="L492">                , &quot;&quot;</span>
 <span class="nc" id="L493">                , paAttachments.get(fnRow).getModel().getFileName()</span>
 <span class="nc" id="L494">                , instance.getBranchCode()</span>
-                , hash
+<span class="nc" id="L495">                , hash</span>
 <span class="nc" id="L496">                , encodeFileToBase64Binary(file)</span>
 <span class="nc" id="L497">                , paAttachments.get(fnRow).getModel().getSourceCode()</span>
 <span class="nc" id="L498">                , paAttachments.get(fnRow).getModel().getSourceNo()</span>
-                , &quot;&quot;);
+<span class="nc" id="L499">                , &quot;&quot;);</span>
 
 <span class="nc bnc" id="L501" title="All 2 branches missed.">        if(&quot;error&quot;.equalsIgnoreCase((String) result.get(&quot;result&quot;))){</span>
 <span class="nc" id="L502">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
@@ -563,7 +563,7 @@ import java.util.logging.Logger;
             }
 <span class="nc" id="L564">            MiscUtil.close(loRS);</span>
 <span class="nc" id="L565">        } catch (SQLException e) {</span>
-<span class="nc" id="L566">        }</span>
+        }
 <span class="nc" id="L567">        return poJSON;</span>
     }
     private JSONObject setValueToOthers()
@@ -627,7 +627,7 @@ import java.util.logging.Logger;
             }
 <span class="nc" id="L628">        } catch (CloneNotSupportedException | ParseException e) {</span>
 <span class="nc" id="L629">            throw new RuntimeException(e);</span>
-<span class="nc" id="L630">        }</span>
+        }
 <span class="nc" id="L631">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L632">        return poJSON;</span>
     }
@@ -665,20 +665,20 @@ import java.util.logging.Logger;
 <span class="nc" id="L665">                    lsCondition += &quot;, &quot; + SQLUtil.toSQL(Character.toString(psRecdStat.charAt(lnCtr)));</span>
                 }
 <span class="nc" id="L667">                lsCondition = &quot; a.cRecdStat IN (&quot; + lsCondition.substring(2) + &quot;)&quot;;</span>
-            } else {
+<span class="nc" id="L668">            } else {</span>
 <span class="nc" id="L669">                lsCondition = &quot; a.cRecdStat = &quot; + SQLUtil.toSQL(psRecdStat);</span>
             }
         }
 
 <span class="nc" id="L673">        String lsSQL = MiscUtil.addCondition(getSQ_Browse(), lsCondition);</span>
 
-<span class="nc bnc" id="L675" title="All 2 branches missed.">        poJSON = ShowDialogFX.Browse(poGRider,</span>
-                lsSQL,
-                value,
-                &quot;Employee ID»Salesman&quot;,
-                &quot;sEmployID»sFullName&quot;,
-                &quot;a.sEmployID»concat(a.sLastName,', ',a.sFrstName, ' ',a.sMiddName)&quot;,
-                byCode ? 0 : 1);
+<span class="nc" id="L675">        poJSON = ShowDialogFX.Browse(poGRider,</span>
+<span class="nc" id="L676">                lsSQL,</span>
+<span class="nc" id="L677">                value,</span>
+<span class="nc" id="L678">                &quot;Employee ID»Salesman&quot;,</span>
+<span class="nc" id="L679">                &quot;sEmployID»sFullName&quot;,</span>
+<span class="nc" id="L680">                &quot;a.sEmployID»concat(a.sLastName,', ',a.sFrstName, ' ',a.sMiddName)&quot;,</span>
+<span class="nc bnc" id="L681" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L683" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L684">            return poModel.openRecord((String) poJSON.get(&quot;sEmployID&quot;));</span>
@@ -915,7 +915,7 @@ import java.util.logging.Logger;
 <span class="nc bnc" id="L915" title="All 2 branches missed.">        if (CustomerInquiryFollowUpStatic.InquiryType.SCHEDULED_TODAY.equals(InquiryType)</span>
 <span class="nc bnc" id="L916" title="All 2 branches missed.">                || CustomerInquiryFollowUpStatic.InquiryType.OVER_DUE_SCHEDULED.equals(InquiryType)) {</span>
 <span class="nc" id="L917">            lsDateField = &quot;f.dFollowUp&quot;;</span>
-        } else {
+<span class="nc" id="L918">        } else {</span>
 <span class="nc" id="L919">            lsDateField = &quot;a.dTransact&quot;;</span>
         }
 
@@ -967,9 +967,9 @@ import java.util.logging.Logger;
                         break;
                 }
 <span class="nc" id="L969">                loArray.add(loData);</span>
-<span class="nc" id="L970">            }</span>
+            }
 
-        } finally {
+<span class="nc" id="L972">        } finally {</span>
 <span class="nc" id="L973">            MiscUtil.close(loRS);</span>
         }
 
@@ -977,7 +977,7 @@ import java.util.logging.Logger;
 <span class="nc" id="L977">            loJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L978">            loJSON.put(&quot;message&quot;, &quot;Record loaded successfully.&quot;);</span>
 <span class="nc" id="L979">            loJSON.put(&quot;payload&quot;, loArray);</span>
-        } else {
+<span class="nc" id="L980">        } else {</span>
 <span class="nc" id="L981">            loJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L982">            loJSON.put(&quot;continue&quot;, true);</span>
 <span class="nc" id="L983">            loJSON.put(&quot;message&quot;, &quot;No record found.&quot;);</span>
@@ -1047,9 +1047,9 @@ import java.util.logging.Logger;
 <span class="nc" id="L1047">                        CustomerInquiryFollowUpStatic.getInquiryStatusDescription(</span>
 <span class="nc" id="L1048">                                loRS.getString(&quot;cRecdStat&quot;)));</span>
 <span class="nc" id="L1049">                loArray.add(loData);</span>
-<span class="nc" id="L1050">            }</span>
+            }
 
-        } finally {
+<span class="nc" id="L1052">        } finally {</span>
 <span class="nc" id="L1053">            MiscUtil.close(loRS);</span>
         }
 
@@ -1057,7 +1057,7 @@ import java.util.logging.Logger;
 <span class="nc" id="L1057">            loJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L1058">            loJSON.put(&quot;message&quot;, &quot;Record loaded successfully.&quot;);</span>
 <span class="nc" id="L1059">            loJSON.put(&quot;payload&quot;, loArray);</span>
-        } else {
+<span class="nc" id="L1060">        } else {</span>
 <span class="nc" id="L1061">            loJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L1062">            loJSON.put(&quot;continue&quot;, true);</span>
 <span class="nc" id="L1063">            loJSON.put(&quot;message&quot;, &quot;No record found.&quot;);</span>
@@ -1138,7 +1138,7 @@ import java.util.logging.Logger;
 <span class="nc" id="L1138">                poJSON.put(&quot;SocMedAcct&quot;, loRS.getString(&quot;sAccountx&quot;));</span>
 <span class="nc" id="L1139">                poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 
-            } else {
+<span class="nc" id="L1141">            } else {</span>
 
 <span class="nc" id="L1143">                poJSON.put(&quot;address&quot;, &quot;&quot;);</span>
 <span class="nc" id="L1144">                poJSON.put(&quot;contact&quot;, &quot;&quot;);</span>
@@ -1147,7 +1147,7 @@ import java.util.logging.Logger;
 <span class="nc" id="L1147">                poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L1148">                poJSON.put(&quot;message&quot;, &quot;No record found.&quot;);</span>
             }
-        } finally {
+<span class="nc" id="L1150">        } finally {</span>
 <span class="nc" id="L1151">            MiscUtil.close(loRS);</span>
         }
 

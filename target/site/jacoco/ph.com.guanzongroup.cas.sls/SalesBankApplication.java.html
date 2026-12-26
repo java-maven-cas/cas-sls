@@ -15,16 +15,16 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.script.ScriptException;
-import org.guanzon.appdriver.agent.ShowDialogFX;
-import org.guanzon.appdriver.agent.services.Model;
-import org.guanzon.appdriver.agent.services.Transaction;
-import org.guanzon.appdriver.base.GuanzonException;
-import org.guanzon.appdriver.base.MiscUtil;
-import org.guanzon.appdriver.base.SQLUtil;
-import org.guanzon.appdriver.constant.EditMode;
-import org.guanzon.appdriver.constant.RecordStatus;
-import org.guanzon.appdriver.constant.UserRight;
-import org.guanzon.appdriver.iface.GValidator;
+import ph.com.guanzongroup.appdriver.agent.ShowDialogFX;
+import ph.com.guanzongroup.appdriver.agent.services.Model;
+import ph.com.guanzongroup.appdriver.agent.services.Transaction;
+import ph.com.guanzongroup.appdriver.base.GuanzonException;
+import ph.com.guanzongroup.appdriver.base.MiscUtil;
+import ph.com.guanzongroup.appdriver.base.SQLUtil;
+import ph.com.guanzongroup.appdriver.constant.EditMode;
+import ph.com.guanzongroup.appdriver.constant.RecordStatus;
+import ph.com.guanzongroup.appdriver.constant.UserRight;
+import ph.com.guanzongroup.appdriver.iface.GValidator;
 import ph.com.guanzongroup.cas.param.controller.Banks;
 import ph.com.guanzongroup.cas.param.services.ParamControllers;
 import org.json.simple.JSONObject;
@@ -39,8 +39,8 @@ import ph.com.guanzongroup.cas.sls.validator.BankApplication;
 import javax.sql.rowset.CachedRowSet;
 import javax.sql.rowset.RowSetFactory;
 import javax.sql.rowset.RowSetProvider;
-import org.guanzon.appdriver.agent.systables.SysTableContollers;
-import org.guanzon.appdriver.agent.systables.TransactionStatusHistory;
+import ph.com.guanzongroup.appdriver.agent.systables.SysTableContollers;
+import ph.com.guanzongroup.appdriver.agent.systables.TransactionStatusHistory;
 
 /**
  *
@@ -127,7 +127,7 @@ import org.guanzon.appdriver.agent.systables.TransactionStatusHistory;
                 }
 
 <span class="nc" id="L129">                paDetail.add(loDetail);</span>
-<span class="nc" id="L130">            }</span>
+            }
 
 <span class="nc" id="L132">            pnEditMode = 1;</span>
 <span class="nc" id="L133">            pbRecordExist = true;</span>
@@ -307,7 +307,7 @@ import org.guanzon.appdriver.agent.systables.TransactionStatusHistory;
 <span class="nc" id="L307">                poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L308">                poJSON.put(&quot;message&quot;, e.getMessage());</span>
 <span class="nc" id="L309">                return poJSON;</span>
-<span class="nc" id="L310">            }</span>
+            }
         }
 
 <span class="nc bnc" id="L313" title="All 2 branches missed.">        for(int lnCtr = 0; lnCtr &lt; faObject.size(); lnCtr++){</span>
@@ -406,7 +406,7 @@ import org.guanzon.appdriver.agent.systables.TransactionStatusHistory;
 <span class="nc" id="L406">                        lsTransStat += &quot;, &quot; + SQLUtil.toSQL(Character.toString(psTranStat.charAt(lnCtr)));</span>
                     }
 <span class="nc" id="L408">                    lsTransStat = &quot; AND a.cTranStat IN (&quot; + lsTransStat.substring(2) + &quot;)&quot;;</span>
-                } else {
+<span class="nc" id="L409">                } else {</span>
 <span class="nc" id="L410">                    lsTransStat = &quot; AND a.cTranStat = &quot; + SQLUtil.toSQL(psTranStat);</span>
                 }
             }
@@ -449,7 +449,7 @@ import org.guanzon.appdriver.agent.systables.TransactionStatusHistory;
 
 <span class="nc" id="L450">                poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L451">                poJSON.put(&quot;message&quot;, &quot;Record loaded successfully.&quot;);</span>
-            } else {
+<span class="nc" id="L452">            } else {</span>
 <span class="nc" id="L453">                paMasterList = new ArrayList&lt;&gt;();</span>
 <span class="nc" id="L454">                paMasterList.add(SalesInquiryMaster());</span>
 <span class="nc" id="L455">                poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
@@ -464,7 +464,7 @@ import org.guanzon.appdriver.agent.systables.TransactionStatusHistory;
 <span class="nc" id="L464">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 <span class="nc" id="L465">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L466">            poJSON.put(&quot;message&quot;, MiscUtil.getException(ex));</span>
-<span class="nc" id="L467">        }</span>
+        }
 <span class="nc" id="L468">        return poJSON;</span>
     }
 
@@ -679,7 +679,7 @@ import org.guanzon.appdriver.agent.systables.TransactionStatusHistory;
             }
             
 <span class="nc bnc" id="L681" title="All 2 branches missed.">            if ((getDetailCount() - 1) &gt;= 0) {</span>
-<span class="nc" id="L682">                if (</span>
+                if (
 <span class="nc bnc" id="L683" title="All 4 branches missed.">                        (Detail(getDetailCount() - 1).getBankId() != null &amp;&amp; !&quot;&quot;.equals(Detail(getDetailCount() - 1).getBankId()))</span>
 <span class="nc bnc" id="L684" title="All 4 branches missed.">                        &amp;&amp; (Detail(getDetailCount() - 1).getApplicationNo() != null &amp;&amp; !&quot;&quot;.equals(Detail(getDetailCount() - 1).getApplicationNo()))</span>
                         ) {
@@ -697,7 +697,7 @@ import org.guanzon.appdriver.agent.systables.TransactionStatusHistory;
 <span class="nc" id="L697">            Detail(getDetailCount() - 1).setSourceNo(Master().getTransactionNo());</span>
 <span class="nc" id="L698">        } catch (SQLException ex) {</span>
 <span class="nc" id="L699">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
-<span class="nc" id="L700">        }</span>
+        }
 <span class="nc" id="L701">    }</span>
     
     @Override
@@ -717,7 +717,7 @@ import org.guanzon.appdriver.agent.systables.TransactionStatusHistory;
 <span class="nc bnc" id="L717" title="All 4 branches missed.">            if ((item.getValue(&quot;sBankIDxx&quot;) == null || &quot;&quot;.equals(item.getValue(&quot;sBankIDxx&quot;)))) {</span>
 <span class="nc" id="L718">                detail.remove();</span>
             }
-<span class="nc" id="L720">        }</span>
+        }
         //Validate detail after removing all zero qty and empty stock Id
 <span class="nc bnc" id="L722" title="All 2 branches missed.">        if (getDetailCount() &lt;= 0) {</span>
 <span class="nc" id="L723">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
@@ -780,7 +780,7 @@ import org.guanzon.appdriver.agent.systables.TransactionStatusHistory;
 <span class="nc" id="L780">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L781">            poJSON.put(&quot;message&quot;, MiscUtil.getException(ex));</span>
 <span class="nc" id="L782">            return poJSON;</span>
-<span class="nc" id="L783">        }</span>
+        }
 
 <span class="nc" id="L785">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L786">        return poJSON;</span>
@@ -961,7 +961,7 @@ import org.guanzon.appdriver.agent.systables.TransactionStatusHistory;
 <span class="nc bnc" id="L961" title="All 4 branches missed.">                    if(loRS.getString(&quot;sModified&quot;) != null &amp;&amp; !&quot;&quot;.equals(loRS.getString(&quot;sModified&quot;))){</span>
 <span class="nc bnc" id="L962" title="All 2 branches missed.">                        if(loRS.getString(&quot;sModified&quot;).length() &gt; 10){</span>
 <span class="nc" id="L963">                            lsEntry = getSysUser(poGRider.Decrypt(loRS.getString(&quot;sModified&quot;)), false);</span>
-                        } else {
+<span class="nc" id="L964">                        } else {</span>
 <span class="nc" id="L965">                            lsEntry = getSysUser(loRS.getString(&quot;sModified&quot;), false);</span>
                         }
                         // Get the LocalDateTime from your result set
@@ -976,7 +976,7 @@ import org.guanzon.appdriver.agent.systables.TransactionStatusHistory;
 <span class="nc" id="L976">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L977">            poJSON.put(&quot;message&quot;, e.getMessage());</span>
 <span class="nc" id="L978">            return poJSON;</span>
-<span class="nc" id="L979">        }</span>
+        }
 
 <span class="nc" id="L981">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L982">        poJSON.put(&quot;sCompnyNm&quot;, lsEntry);</span>
@@ -995,7 +995,7 @@ import org.guanzon.appdriver.agent.systables.TransactionStatusHistory;
 <span class="nc bnc" id="L995" title="All 2 branches missed.">                if (loRS.next()) {</span>
 <span class="nc bnc" id="L996" title="All 2 branches missed.">                    if(fbIsID) {</span>
 <span class="nc" id="L997">                        lsEntry = loRS.getString(&quot;sEmployNo&quot;);</span>
-                    } else {
+<span class="nc" id="L998">                    } else {</span>
 <span class="nc" id="L999">                        lsEntry = loRS.getString(&quot;sCompnyNm&quot;);</span>
                     }
                 }
@@ -1004,7 +1004,7 @@ import org.guanzon.appdriver.agent.systables.TransactionStatusHistory;
 <span class="nc" id="L1004">        } catch (SQLException e) {</span>
 <span class="nc" id="L1005">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L1006">            poJSON.put(&quot;message&quot;, e.getMessage());</span>
-<span class="nc" id="L1007">        }</span>
+        }
 <span class="nc" id="L1008">        return lsEntry;</span>
     }
 }

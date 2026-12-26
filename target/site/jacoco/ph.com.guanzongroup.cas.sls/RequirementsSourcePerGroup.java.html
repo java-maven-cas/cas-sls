@@ -11,15 +11,15 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import org.guanzon.appdriver.agent.ShowDialogFX;
-import org.guanzon.appdriver.agent.services.Model;
-import org.guanzon.appdriver.agent.services.Parameter;
-import org.guanzon.appdriver.base.GuanzonException;
-import org.guanzon.appdriver.base.MiscUtil;
-import org.guanzon.appdriver.base.SQLUtil;
-import org.guanzon.appdriver.constant.EditMode;
-import org.guanzon.appdriver.constant.RecordStatus;
-import org.guanzon.appdriver.constant.UserRight;
+import ph.com.guanzongroup.appdriver.agent.ShowDialogFX;
+import ph.com.guanzongroup.appdriver.agent.services.Model;
+import ph.com.guanzongroup.appdriver.agent.services.Parameter;
+import ph.com.guanzongroup.appdriver.base.GuanzonException;
+import ph.com.guanzongroup.appdriver.base.MiscUtil;
+import ph.com.guanzongroup.appdriver.base.SQLUtil;
+import ph.com.guanzongroup.appdriver.constant.EditMode;
+import ph.com.guanzongroup.appdriver.constant.RecordStatus;
+import ph.com.guanzongroup.appdriver.constant.UserRight;
 import org.json.simple.JSONObject;
 import ph.com.guanzongroup.cas.sls.model.Model_Requirement_Source_PerGroup;
 import ph.com.guanzongroup.cas.sls.services.SalesControllers;
@@ -141,7 +141,7 @@ import ph.com.guanzongroup.cas.sls.services.SalesModels;
 <span class="nc" id="L141">                poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L142">                poJSON.put(&quot;message&quot;, poModel.RequirementSource().getDescription()+ &quot; already exists.&quot;);</span>
             }
-        } else {
+<span class="nc" id="L144">        } else {</span>
 <span class="nc" id="L145">            poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L146">            poJSON.put(&quot;continue&quot;, true);</span>
 <span class="nc" id="L147">            poJSON.put(&quot;message&quot;, &quot;No record found.&quot;);</span>
@@ -161,7 +161,7 @@ import ph.com.guanzongroup.cas.sls.services.SalesModels;
 <span class="nc" id="L161">                    lsCondition += &quot;, &quot; + SQLUtil.toSQL(Character.toString(psRecdStat.charAt(lnCtr)));</span>
                 }
 <span class="nc" id="L163">                lsCondition = &quot; a.cRecdStat IN (&quot; + lsCondition.substring(2) + &quot;)&quot;;</span>
-            } else {
+<span class="nc" id="L164">            } else {</span>
 <span class="nc" id="L165">                lsCondition = &quot; a.cRecdStat = &quot; + SQLUtil.toSQL(psRecdStat);</span>
             }
         }
@@ -172,12 +172,12 @@ import ph.com.guanzongroup.cas.sls.services.SalesModels;
         }
 
 <span class="nc" id="L174">        poJSON = ShowDialogFX.Browse(poGRider,</span>
-                lsSQL,
-                value,
-                &quot;Requirement ID»Description»Customer Group»Payment Mode&quot;,
-                &quot;sRqrmtIDx»sDescript»Customer_Group»PaymentMode&quot;,
-<span class="nc bnc" id="L179" title="All 2 branches missed.">                &quot;a.sRqrmtIDx»b.sDescript»&quot;+getCustomerGroupCase()+&quot;»&quot; + getPaymentModeCase(),</span>
-                byCode ? 0 : 1);
+<span class="nc" id="L175">                lsSQL,</span>
+<span class="nc" id="L176">                value,</span>
+<span class="nc" id="L177">                &quot;Requirement ID»Description»Customer Group»Payment Mode&quot;,</span>
+<span class="nc" id="L178">                &quot;sRqrmtIDx»sDescript»Customer_Group»PaymentMode&quot;,</span>
+<span class="nc" id="L179">                &quot;a.sRqrmtIDx»b.sDescript»&quot;+getCustomerGroupCase()+&quot;»&quot; + getPaymentModeCase(),</span>
+<span class="nc bnc" id="L180" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L182" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L183">            return poModel.openRecord((String) poJSON.get(&quot;sRqrmtIDx&quot;));</span>
@@ -228,7 +228,7 @@ import ph.com.guanzongroup.cas.sls.services.SalesModels;
 <span class="nc" id="L228">                        lsStatus += &quot;, &quot; + SQLUtil.toSQL(Character.toString(psRecdStat.charAt(lnCtr)));</span>
                     }
 <span class="nc" id="L230">                    lsStatus = &quot; AND a.cRecdStat IN (&quot; + lsStatus.substring(2) + &quot;)&quot;;</span>
-                } else {
+<span class="nc" id="L231">                } else {</span>
 <span class="nc" id="L232">                    lsStatus = &quot; AND a.cRecdStat = &quot; + SQLUtil.toSQL(psRecdStat);</span>
                 }
             }
@@ -252,7 +252,7 @@ import ph.com.guanzongroup.cas.sls.services.SalesModels;
 
 <span class="nc" id="L253">                poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L254">                poJSON.put(&quot;message&quot;, &quot;Record loaded successfully.&quot;);</span>
-            } else {
+<span class="nc" id="L255">            } else {</span>
 <span class="nc" id="L256">                paModel = new ArrayList&lt;&gt;();</span>
 <span class="nc" id="L257">                paModel.add(RequirementsSourcePerGroup());</span>
 <span class="nc" id="L258">                poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
@@ -264,7 +264,7 @@ import ph.com.guanzongroup.cas.sls.services.SalesModels;
 <span class="nc" id="L264">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 <span class="nc" id="L265">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L266">            poJSON.put(&quot;message&quot;, MiscUtil.getException(ex));</span>
-<span class="nc" id="L267">        }</span>
+        }
 <span class="nc" id="L268">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L269">        return poJSON;</span>
     }

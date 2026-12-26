@@ -4,12 +4,12 @@
  */
 package ph.com.guanzongroup.cas.sls.model;
 
-import org.guanzon.appdriver.agent.services.Model;
-import org.guanzon.appdriver.agent.services.ReferenceCache;
-import org.guanzon.appdriver.base.GuanzonException;
-import org.guanzon.appdriver.base.MiscUtil;
-import org.guanzon.appdriver.base.SQLUtil;
-import org.guanzon.appdriver.constant.EditMode;
+import ph.com.guanzongroup.appdriver.agent.services.Model;
+import ph.com.guanzongroup.appdriver.agent.services.ReferenceCache;
+import ph.com.guanzongroup.appdriver.base.GuanzonException;
+import ph.com.guanzongroup.appdriver.base.MiscUtil;
+import ph.com.guanzongroup.appdriver.base.SQLUtil;
+import ph.com.guanzongroup.appdriver.constant.EditMode;
 import ph.com.guanzongroup.cas.clt.model.Model_Client_Address;
 import ph.com.guanzongroup.cas.clt.model.Model_Client_Master;
 import ph.com.guanzongroup.cas.clt.model.Model_Client_Mobile;
@@ -81,7 +81,7 @@ import java.util.Date;
 <span class="nc" id="L81">        } catch (SQLException e) {</span>
 <span class="nc" id="L82">            logwrapr.severe(e.getMessage());</span>
 <span class="nc" id="L83">            System.exit(1);</span>
-<span class="nc" id="L84">        }</span>
+        }
 <span class="nc" id="L85">    }</span>
 
     private static String xsDateShort(Date fdValue) {

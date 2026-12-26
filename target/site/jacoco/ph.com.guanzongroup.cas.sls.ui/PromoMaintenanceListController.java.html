@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PromoMaintenanceListController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-sls</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.sls.ui</a> &gt; <span class="el_source">PromoMaintenanceListController.java</span></div><h1>PromoMaintenanceListController.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.sls.ui;
 
-import org.guanzon.appdriver.agent.screen.ScreenFooter;
-import org.guanzon.appdriver.agent.screen.ScreenAccess;
-import org.guanzon.appdriver.agent.screen.ScreenSignals;
-import org.guanzon.appdriver.agent.screen.ScreenInterface;
+import ph.com.guanzongroup.appdriver.agent.screen.ScreenFooter;
+import ph.com.guanzongroup.appdriver.agent.screen.ScreenAccess;
+import ph.com.guanzongroup.appdriver.agent.screen.ScreenSignals;
+import ph.com.guanzongroup.appdriver.agent.screen.ScreenInterface;
 import java.lang.reflect.Field;
 import java.net.URL;
 import java.sql.SQLException;
@@ -57,15 +57,15 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.StackPane;
 import net.sf.jasperreports.engine.JRException;
-import org.guanzon.appdriver.agent.ShowMessageFX;
-import org.guanzon.appdriver.agent.services.Model;
-import org.guanzon.appdriver.base.CommonUtils;
-import org.guanzon.appdriver.base.GRiderCAS;
-import org.guanzon.appdriver.base.GuanzonException;
-import org.guanzon.appdriver.base.LogWrapper;
-import org.guanzon.appdriver.base.MiscUtil;
-import org.guanzon.appdriver.base.SQLUtil;
-import org.guanzon.appdriver.constant.EditMode;
+import ph.com.guanzongroup.appdriver.agent.ShowMessageFX;
+import ph.com.guanzongroup.appdriver.agent.services.Model;
+import ph.com.guanzongroup.appdriver.base.CommonUtils;
+import ph.com.guanzongroup.appdriver.base.GRiderCAS;
+import ph.com.guanzongroup.appdriver.base.GuanzonException;
+import ph.com.guanzongroup.appdriver.base.LogWrapper;
+import ph.com.guanzongroup.appdriver.base.MiscUtil;
+import ph.com.guanzongroup.appdriver.base.SQLUtil;
+import ph.com.guanzongroup.appdriver.constant.EditMode;
 import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 import ph.com.guanzongroup.cas.sls.constant.Model_Shop_Type;
@@ -295,7 +295,7 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 
 <span class="nc" id="L296">            poLogWrapper.severe(psFormName + &quot; :&quot; + e.getMessage());</span>
 
-<span class="nc" id="L298">        }</span>
+        }
         //user access: hide the buttons of the actions this user may not use (keys as in SalesScreens)
 <span class="nc" id="L300">        ScreenAccess.of(poApp, this)</span>
 <span class="nc" id="L301">                .action(&quot;NEW&quot;, btnDuplicate, btnSaveNew)</span>
@@ -336,21 +336,21 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 
 <span class="nc" id="L337">        } catch (CloneNotSupportedException | SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L338">            Logger.getLogger(getClass().getName()).log(</span>
-                    Level.SEVERE,
+<span class="nc" id="L339">                    Level.SEVERE,</span>
 <span class="nc" id="L340">                    MiscUtil.getException(ex),</span>
-                    ex
+<span class="nc" id="L341">                    ex</span>
             );
 
 <span class="nc" id="L344">            ShowMessageFX.Error(</span>
 <span class="nc" id="L345">                    MiscUtil.getException(ex),</span>
-                    psFormName,
-                    null
+<span class="nc" id="L346">                    psFormName,</span>
+<span class="nc" id="L347">                    null</span>
             );
 
 <span class="nc" id="L350">            poLogWrapper.severe(</span>
 <span class="nc" id="L351">                    psFormName + &quot; :&quot; + ex.getMessage()</span>
             );
-<span class="nc" id="L353">        }</span>
+        }
 <span class="nc" id="L354">    }</span>
 
     @FXML
@@ -367,13 +367,13 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 
 <span class="nc" id="L368">            int lnMode = poAppController.getEditMode();</span>
 <span class="nc bnc" id="L369" title="All 4 branches missed.">            if ((lnMode == EditMode.ADDNEW || lnMode == EditMode.UPDATE)</span>
-<span class="nc bnc" id="L370" title="All 2 branches missed.">                    &amp;&amp; !ShowMessageFX.OkayCancel(null, psFormName,</span>
-                            &quot;You have an unsaved transaction. Disregard changes and open the selected promo?&quot;)) {
+<span class="nc" id="L370">                    &amp;&amp; !ShowMessageFX.OkayCancel(null, psFormName,</span>
+<span class="nc bnc" id="L371" title="All 2 branches missed.">                            &quot;You have an unsaved transaction. Disregard changes and open the selected promo?&quot;)) {</span>
 <span class="nc" id="L372">                return;</span>
             }
 
-<span class="nc bnc" id="L375" title="All 2 branches missed.">            if (!isJSONSuccess(poAppController.OpenTransaction(loSelected.getPromoID()),</span>
-                    &quot;Initialize Open Transaction&quot;)) {
+<span class="nc" id="L375">            if (!isJSONSuccess(poAppController.OpenTransaction(loSelected.getPromoID()),</span>
+<span class="nc bnc" id="L376" title="All 2 branches missed.">                    &quot;Initialize Open Transaction&quot;)) {</span>
 <span class="nc" id="L377">                return;</span>
             }
 <span class="nc" id="L379">            getLoadedTransaction();</span>
@@ -387,7 +387,7 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc" id="L387">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 <span class="nc" id="L388">            ShowMessageFX.Error(MiscUtil.getException(ex), psFormName, null);</span>
 <span class="nc" id="L389">            poLogWrapper.severe(psFormName + &quot; :&quot; + ex.getMessage());</span>
-<span class="nc" id="L390">        }</span>
+        }
 <span class="nc" id="L391">    }</span>
 
     @FXML
@@ -484,7 +484,7 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 
 <span class="nc" id="L485">                poLogWrapper.severe(psFormName + &quot; :&quot; + ex.getMessage());</span>
 
-<span class="nc" id="L487">            }</span>
+            }
 
         }
 <span class="nc" id="L490">        return;</span>
@@ -506,7 +506,7 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc" id="L506">            ShowMessageFX.Error(MiscUtil.getException(ex), psFormName, null);</span>
 
 <span class="nc" id="L508">            poLogWrapper.severe(psFormName + &quot; :&quot; + ex.getMessage());</span>
-<span class="nc" id="L509">        }</span>
+        }
 <span class="nc" id="L510">    }</span>
 
     @FXML
@@ -533,13 +533,13 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
                 case &quot;btnSearch&quot;:
 <span class="nc bnc" id="L534" title="All 2 branches missed.">                    if (lastFocusedControl == null) {</span>
 <span class="nc bnc" id="L535" title="All 2 branches missed.">                        if (tfBrand.isDisable()) {</span>
-<span class="nc bnc" id="L536" title="All 4 branches missed.">                            if (!isJSONSuccess(poAppController.searchPromotionByBrand(-1, (tfBrand.getText() == null ? &quot;&quot; : tfBrand.getText()), false),</span>
-                                    &quot;Initialize Search Brand! &quot;)) {
+<span class="nc bnc" id="L536" title="All 2 branches missed.">                            if (!isJSONSuccess(poAppController.searchPromotionByBrand(-1, (tfBrand.getText() == null ? &quot;&quot; : tfBrand.getText()), false),</span>
+<span class="nc bnc" id="L537" title="All 2 branches missed.">                                    &quot;Initialize Search Brand! &quot;)) {</span>
 <span class="nc" id="L538">                                return;</span>
                             }
                         } else {
-<span class="nc bnc" id="L541" title="All 4 branches missed.">                            if (!isJSONSuccess(poAppController.searchPromotionByModel(-1, (tfModel.getText() == null ? &quot;&quot; : tfModel.getText()), false),</span>
-                                    &quot;Initialize Search Model! &quot;)) {
+<span class="nc bnc" id="L541" title="All 2 branches missed.">                            if (!isJSONSuccess(poAppController.searchPromotionByModel(-1, (tfModel.getText() == null ? &quot;&quot; : tfModel.getText()), false),</span>
+<span class="nc bnc" id="L542" title="All 2 branches missed.">                                    &quot;Initialize Search Model! &quot;)) {</span>
 <span class="nc" id="L543">                                return;</span>
                             }
                         }
@@ -554,31 +554,31 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc" id="L554">                            Model loSelected = tblViewModel.getSelectionModel().getSelectedItem();</span>
 <span class="nc bnc" id="L555" title="All 2 branches missed.">                            if (loSelected == null) {</span>
 <span class="nc bnc" id="L556" title="All 2 branches missed.">                                if (lastFocusedControl.getId().equals(tfBrand)) {</span>
-<span class="nc bnc" id="L557" title="All 4 branches missed.">                                    if (!isJSONSuccess(poAppController.searchPromotionByBrand(-1, (tfBrand.getText() == null ? &quot;&quot; : tfBrand.getText()), false),</span>
-                                            &quot;Initialize Search Brand! &quot;)) {
+<span class="nc bnc" id="L557" title="All 2 branches missed.">                                    if (!isJSONSuccess(poAppController.searchPromotionByBrand(-1, (tfBrand.getText() == null ? &quot;&quot; : tfBrand.getText()), false),</span>
+<span class="nc bnc" id="L558" title="All 2 branches missed.">                                            &quot;Initialize Search Brand! &quot;)) {</span>
 <span class="nc" id="L559">                                        return;</span>
                                     }
                                 } else {
-<span class="nc bnc" id="L562" title="All 4 branches missed.">                                    if (!isJSONSuccess(poAppController.searchPromotionByModel(-1, (tfModel.getText() == null ? &quot;&quot; : tfModel.getText()), false),</span>
-                                            &quot;Initialize Search Model! &quot;)) {
+<span class="nc bnc" id="L562" title="All 2 branches missed.">                                    if (!isJSONSuccess(poAppController.searchPromotionByModel(-1, (tfModel.getText() == null ? &quot;&quot; : tfModel.getText()), false),</span>
+<span class="nc bnc" id="L563" title="All 2 branches missed.">                                            &quot;Initialize Search Model! &quot;)) {</span>
 <span class="nc" id="L564">                                        return;</span>
                                     }
                                 }
                             }
 <span class="nc bnc" id="L568" title="All 2 branches missed.">                            if (loSelected instanceof Model_Sales_Promotion_Brand) {</span>
 <span class="nc" id="L569">                                Model_Sales_Promotion_Brand loPromoBrand = (Model_Sales_Promotion_Brand) loSelected;</span>
-<span class="nc bnc" id="L570" title="All 2 branches missed.">                                if (!isJSONSuccess(poAppController.searchPromotionByBrand(pnBrand, tfBrand.getText(), false),</span>
-                                        &quot;Initialize Search Brand! &quot;)) {
+<span class="nc" id="L570">                                if (!isJSONSuccess(poAppController.searchPromotionByBrand(pnBrand, tfBrand.getText(), false),</span>
+<span class="nc bnc" id="L571" title="All 2 branches missed.">                                        &quot;Initialize Search Brand! &quot;)) {</span>
 <span class="nc" id="L572">                                    return;</span>
                                 }
 <span class="nc bnc" id="L574" title="All 2 branches missed.">                            } else if (loSelected instanceof Model_Sales_Promotion_Model) {</span>
-<span class="nc bnc" id="L575" title="All 2 branches missed.">                                if (!isJSONSuccess(poAppController.searchPromotionByModel(pnModel, tfModel.getText(), false),</span>
-                                        &quot;Initialize Search Model! &quot;)) {
+<span class="nc" id="L575">                                if (!isJSONSuccess(poAppController.searchPromotionByModel(pnModel, tfModel.getText(), false),</span>
+<span class="nc bnc" id="L576" title="All 2 branches missed.">                                        &quot;Initialize Search Model! &quot;)) {</span>
 <span class="nc" id="L577">                                    return;</span>
                                 }
 <span class="nc bnc" id="L579" title="All 2 branches missed.">                            } else if (loSelected instanceof Model_Sales_Promotion_Model_Exception) {</span>
-<span class="nc bnc" id="L580" title="All 2 branches missed.">                                if (!isJSONSuccess(poAppController.searchPromotionByModelException(pnModelException, tfModel.getText(), false),</span>
-                                        &quot;Initialize Search Model! &quot;)) {
+<span class="nc" id="L580">                                if (!isJSONSuccess(poAppController.searchPromotionByModelException(pnModelException, tfModel.getText(), false),</span>
+<span class="nc bnc" id="L581" title="All 2 branches missed.">                                        &quot;Initialize Search Model! &quot;)) {</span>
 <span class="nc" id="L582">                                    return;</span>
                                 }
                             }
@@ -586,15 +586,15 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc" id="L586">                            break;</span>
 
                         case &quot;tfBarcode&quot;:
-<span class="nc bnc" id="L589" title="All 4 branches missed.">                            if (!isJSONSuccess(poAppController.searchPromotionByGiveAway(pnGiveAway, (tfBarcode.getText() == null ? &quot;&quot; : tfBarcode.getText()), true),</span>
-                                    &quot;Initialize Search Give Away! &quot;)) {
+<span class="nc bnc" id="L589" title="All 2 branches missed.">                            if (!isJSONSuccess(poAppController.searchPromotionByGiveAway(pnGiveAway, (tfBarcode.getText() == null ? &quot;&quot; : tfBarcode.getText()), true),</span>
+<span class="nc bnc" id="L590" title="All 2 branches missed.">                                    &quot;Initialize Search Give Away! &quot;)) {</span>
 <span class="nc" id="L591">                                return;</span>
                             }
 <span class="nc" id="L593">                            refreshChipBoxes();</span>
 <span class="nc" id="L594">                            break;</span>
                         case &quot;tfDescription&quot;:
-<span class="nc bnc" id="L596" title="All 4 branches missed.">                            if (!isJSONSuccess(poAppController.searchPromotionByGiveAway(pnGiveAway, (tfDescription.getText() == null ? &quot;&quot; : tfDescription.getText()), false),</span>
-                                    &quot;Initialize Search Give Away! &quot;)) {
+<span class="nc bnc" id="L596" title="All 2 branches missed.">                            if (!isJSONSuccess(poAppController.searchPromotionByGiveAway(pnGiveAway, (tfDescription.getText() == null ? &quot;&quot; : tfDescription.getText()), false),</span>
+<span class="nc bnc" id="L597" title="All 2 branches missed.">                                    &quot;Initialize Search Give Away! &quot;)) {</span>
 <span class="nc" id="L598">                                return;</span>
                             }
 
@@ -603,13 +603,13 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 
                         default:
 <span class="nc bnc" id="L605" title="All 2 branches missed.">                            if (tfBrand.isDisable()) {</span>
-<span class="nc bnc" id="L606" title="All 4 branches missed.">                                if (!isJSONSuccess(poAppController.searchPromotionByBrand(-1, (tfBrand.getText() == null ? &quot;&quot; : tfBrand.getText()), false),</span>
-                                        &quot;Initialize Search Brand! &quot;)) {
+<span class="nc bnc" id="L606" title="All 2 branches missed.">                                if (!isJSONSuccess(poAppController.searchPromotionByBrand(-1, (tfBrand.getText() == null ? &quot;&quot; : tfBrand.getText()), false),</span>
+<span class="nc bnc" id="L607" title="All 2 branches missed.">                                        &quot;Initialize Search Brand! &quot;)) {</span>
 <span class="nc" id="L608">                                    return;</span>
                                 }
                             } else {
-<span class="nc bnc" id="L611" title="All 4 branches missed.">                                if (!isJSONSuccess(poAppController.searchPromotionByModel(-1, (tfModel.getText() == null ? &quot;&quot; : tfModel.getText()), false),</span>
-                                        &quot;Initialize Search Model! &quot;)) {
+<span class="nc bnc" id="L611" title="All 2 branches missed.">                                if (!isJSONSuccess(poAppController.searchPromotionByModel(-1, (tfModel.getText() == null ? &quot;&quot; : tfModel.getText()), false),</span>
+<span class="nc bnc" id="L612" title="All 2 branches missed.">                                        &quot;Initialize Search Model! &quot;)) {</span>
 <span class="nc" id="L613">                                    return;</span>
                                 }
                             }
@@ -620,8 +620,8 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc" id="L620">                    break;</span>
                 case &quot;btnBrowse&quot;:
 <span class="nc bnc" id="L622" title="All 2 branches missed.">                    if (lastFocusedControl == null) {</span>
-<span class="nc bnc" id="L623" title="All 2 branches missed.">                        if (!isJSONSuccess(poAppController.searchTransaction(tfPromo.getText(), true, true),</span>
-                                &quot;Initialize Browse Transaction&quot;)) {
+<span class="nc" id="L623">                        if (!isJSONSuccess(poAppController.searchTransaction(tfPromo.getText(), true, true),</span>
+<span class="nc bnc" id="L624" title="All 2 branches missed.">                                &quot;Initialize Browse Transaction&quot;)) {</span>
 <span class="nc" id="L625">                            return;</span>
                         }
 
@@ -633,8 +633,8 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc bnc" id="L633" title="All 3 branches missed.">                    switch (lastFocusedControl.getId()) {</span>
                         case &quot;tfSearchPromoID&quot;:
 
-<span class="nc bnc" id="L636" title="All 4 branches missed.">                            if (!isJSONSuccess(poAppController.searchTransaction(tfSearchPromoID.getText() == null ? &quot;&quot; : tfSearchPromoID.getText(), true, true),</span>
-                                    &quot;Initialize Search Source No! &quot;)) {
+<span class="nc bnc" id="L636" title="All 2 branches missed.">                            if (!isJSONSuccess(poAppController.searchTransaction(tfSearchPromoID.getText() == null ? &quot;&quot; : tfSearchPromoID.getText(), true, true),</span>
+<span class="nc bnc" id="L637" title="All 2 branches missed.">                                    &quot;Initialize Search Source No! &quot;)) {</span>
 <span class="nc" id="L638">                                return;</span>
                             }
 
@@ -643,8 +643,8 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc" id="L643">                            break;</span>
 
                         case &quot;tfSearchDescription&quot;:
-<span class="nc bnc" id="L646" title="All 4 branches missed.">                            if (!isJSONSuccess(poAppController.searchTransaction(tfSearchDescription.getText() == null ? &quot;&quot; : tfSearchDescription.getText(), false, true),</span>
-                                    &quot;Initialize Search Source No! &quot;)) {
+<span class="nc bnc" id="L646" title="All 2 branches missed.">                            if (!isJSONSuccess(poAppController.searchTransaction(tfSearchDescription.getText() == null ? &quot;&quot; : tfSearchDescription.getText(), false, true),</span>
+<span class="nc bnc" id="L647" title="All 2 branches missed.">                                    &quot;Initialize Search Source No! &quot;)) {</span>
 <span class="nc" id="L648">                                return;</span>
                             }
 
@@ -654,8 +654,8 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 
                         default:
                             //Search record
-<span class="nc bnc" id="L657" title="All 2 branches missed.">                            if (!isJSONSuccess(poAppController.searchTransaction(&quot;&quot;, true, true),</span>
-                                    &quot;Initialize Browse Transaction&quot;)) {
+<span class="nc" id="L657">                            if (!isJSONSuccess(poAppController.searchTransaction(&quot;&quot;, true, true),</span>
+<span class="nc bnc" id="L658" title="All 2 branches missed.">                                    &quot;Initialize Browse Transaction&quot;)) {</span>
 <span class="nc" id="L659">                                return;</span>
                             }
 <span class="nc" id="L661">                            getLoadedTransaction();</span>
@@ -747,8 +747,8 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
                 case &quot;btnCancel&quot;:
 <span class="nc bnc" id="L748" title="All 2 branches missed.">                    if (ShowMessageFX.OkayCancel(null, psFormName, &quot;Do you want to disregard changes?&quot;) == true) {</span>
 <span class="nc bnc" id="L749" title="All 2 branches missed.">                        if (poAppController.getEditMode() != EditMode.ADDNEW) {</span>
-<span class="nc bnc" id="L750" title="All 2 branches missed.">                            if (!isJSONSuccess(poAppController.OpenTransaction(tfPromo.getText()),</span>
-                                    &quot;Initialize Open Transaction&quot;)) {
+<span class="nc" id="L750">                            if (!isJSONSuccess(poAppController.OpenTransaction(tfPromo.getText()),</span>
+<span class="nc" id="L751">                                    &quot;Initialize Open Transaction&quot;)) {</span>
 
                             }
 <span class="nc" id="L754">                            getLoadedTransaction();</span>
@@ -781,7 +781,7 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc bnc" id="L781" title="All 2 branches missed.">                    if (ShowMessageFX.OkayCancel(null, &quot;Close Tab&quot;, &quot;Are you sure you want to close this Tab?&quot;)) {</span>
 <span class="nc" id="L782">                        closeScreen(apMainAnchor);</span>
                     }
-                    break;
+<span class="nc" id="L784">                    break;</span>
                 case &quot;btnVoid&quot;:
 <span class="nc bnc" id="L786" title="All 2 branches missed.">                    if (tfPromo.getText().isEmpty()) {</span>
 <span class="nc" id="L787">                        ShowMessageFX.Information(&quot;Please load transaction before proceeding..&quot;, null, &quot;Promo Maintenance&quot;);</span>
@@ -832,7 +832,7 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc" id="L832">            ShowMessageFX.Error(MiscUtil.getException(e), psFormName, null);</span>
 
 <span class="nc" id="L834">            poLogWrapper.severe(psFormName + &quot; :&quot; + e.getMessage());</span>
-<span class="nc" id="L835">        }</span>
+        }
 <span class="nc" id="L836">    }</span>
 <span class="nc" id="L837">    final ChangeListener&lt;? super Boolean&gt; dPicker_Focus = (o, ov, nv) -&gt; {</span>
 <span class="nc" id="L838">        DatePicker loDatePicker = (DatePicker) ((ReadOnlyBooleanPropertyBase) o).getBean();</span>
@@ -919,10 +919,10 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc" id="L919">                            return;</span>
                         }
 <span class="nc" id="L921">                        reloadTableModel();</span>
-<span class="nc" id="L922">                        break;</span>
+                        break;
 
                 }
-            } else {
+<span class="nc" id="L925">            } else {</span>
 <span class="nc" id="L926">                loTextField.selectAll();</span>
             }
 <span class="nc" id="L928">        } catch (SQLException | GuanzonException | CloneNotSupportedException ex) {</span>
@@ -930,7 +930,7 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc" id="L930">            ShowMessageFX.Error(MiscUtil.getException(ex), psFormName, null);</span>
 
 <span class="nc" id="L932">            poLogWrapper.severe(psFormName + &quot; :&quot; + ex.getMessage());</span>
-<span class="nc" id="L933">        }</span>
+        }
 <span class="nc" id="L934">    };</span>
 
 <span class="nc" id="L936">    private final ChangeListener&lt;? super Boolean&gt; txtField_Focus = (o, ov, nv) -&gt; {</span>
@@ -950,7 +950,7 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc bnc" id="L950" title="All 2 branches missed.">                        if (lsValue.isEmpty()) {</span>
 <span class="nc" id="L951">                            poAppController.getMaster().setClientID(lsValue);</span>
                         }
-                        break;
+<span class="nc" id="L953">                        break;</span>
                     case &quot;tfReferenceNo&quot;:
 <span class="nc" id="L955">                        poAppController.getMaster().setReferNo(lsValue);</span>
 <span class="nc" id="L956">                        loadTransactionMaster();</span>
@@ -981,8 +981,8 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc" id="L981">                                double srpThru = Double.parseDouble(tfSRPThru.getText());</span>
 <span class="nc bnc" id="L982" title="All 2 branches missed.">                                if (srpFrom &gt; srpThru) {</span>
 <span class="nc" id="L983">                                    ShowMessageFX.Information(</span>
-                                            &quot;Invalid amount range. SRP From cannot be Higher than SRP Thru.&quot;,
-                                            psFormName, null
+<span class="nc" id="L984">                                            &quot;Invalid amount range. SRP From cannot be Higher than SRP Thru.&quot;,</span>
+<span class="nc" id="L985">                                            psFormName, null</span>
                                     );
 <span class="nc" id="L987">                                    tfSRPFrom.setText(&quot;0.0&quot;);</span>
 <span class="nc" id="L988">                                    poAppController.getMaster().setAmountTo(0.0);</span>
@@ -991,8 +991,8 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 
 <span class="nc bnc" id="L992" title="All 2 branches missed.">                                if (Double.parseDouble(tfSRPFrom.getText()) &lt; 0) {</span>
 <span class="nc" id="L993">                                    ShowMessageFX.Information(</span>
-                                            &quot;Invalid amount&quot;,
-                                            psFormName, null
+<span class="nc" id="L994">                                            &quot;Invalid amount&quot;,</span>
+<span class="nc" id="L995">                                            psFormName, null</span>
                                     );
 <span class="nc" id="L997">                                    tfSRPFrom.setText(&quot;0.0&quot;);</span>
 <span class="nc" id="L998">                                    poAppController.getMaster().setAmountTo(0.0);</span>
@@ -1001,26 +1001,26 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 
 <span class="nc" id="L1002">                            } catch (NumberFormatException e) {</span>
 <span class="nc" id="L1003">                                ShowMessageFX.Information(</span>
-                                        &quot;Invalid input. Please enter a valid numeric SRP&quot;,
-                                        psFormName, null
+<span class="nc" id="L1004">                                        &quot;Invalid input. Please enter a valid numeric SRP&quot;,</span>
+<span class="nc" id="L1005">                                        psFormName, null</span>
                                 );
 <span class="nc" id="L1007">                                tfSRPFrom.setText(&quot;0.0&quot;);</span>
 <span class="nc" id="L1008">                                poAppController.getMaster().setAmountFrom(0.0);</span>
 <span class="nc" id="L1009">                                return;</span>
-<span class="nc" id="L1010">                            }</span>
+                            }
                         } else {
 <span class="nc" id="L1012">                            tfSRPFrom.setText(&quot;0.0&quot;);</span>
 <span class="nc" id="L1013">                            poAppController.getMaster().setAmountFrom(0.0);</span>
                         }
 <span class="nc" id="L1015">                    } catch (NumberFormatException e) {</span>
 <span class="nc" id="L1016">                        ShowMessageFX.Information(</span>
-                                &quot;Invalid input. Please enter a valid numeric SRP&quot;,
-                                psFormName, null
+<span class="nc" id="L1017">                                &quot;Invalid input. Please enter a valid numeric SRP&quot;,</span>
+<span class="nc" id="L1018">                                psFormName, null</span>
                         );
 <span class="nc" id="L1020">                        tfSRPFrom.setText(&quot;0.0&quot;);</span>
 <span class="nc" id="L1021">                        poAppController.getMaster().setAmountTo(0.0);</span>
 <span class="nc" id="L1022">                        return;</span>
-<span class="nc" id="L1023">                    }</span>
+                    }
 <span class="nc" id="L1024">                    poAppController.getMaster().setAmountFrom(Double.parseDouble(lsValue));</span>
 <span class="nc" id="L1025">                    loadTransactionMaster();</span>
 
@@ -1037,8 +1037,8 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc" id="L1037">                                double srpThru = Double.parseDouble(tfSRPThru.getText());</span>
 <span class="nc bnc" id="L1038" title="All 2 branches missed.">                                if (srpFrom &gt; srpThru) {</span>
 <span class="nc" id="L1039">                                    ShowMessageFX.Information(</span>
-                                            &quot;Invalid amount range. SRP Thru cannot be lower that SRP From.&quot;,
-                                            psFormName, null
+<span class="nc" id="L1040">                                            &quot;Invalid amount range. SRP Thru cannot be lower that SRP From.&quot;,</span>
+<span class="nc" id="L1041">                                            psFormName, null</span>
                                     );
 <span class="nc" id="L1043">                                    tfSRPThru.setText(tfSRPFrom.getText());</span>
 <span class="nc" id="L1044">                                    poAppController.getMaster().setAmountTo(srpFrom);</span>
@@ -1046,8 +1046,8 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
                                 }
 <span class="nc bnc" id="L1047" title="All 2 branches missed.">                                if (Double.parseDouble(tfSRPThru.getText()) &lt; 0) {</span>
 <span class="nc" id="L1048">                                    ShowMessageFX.Information(</span>
-                                            &quot;Invalid amount&quot;,
-                                            psFormName, null
+<span class="nc" id="L1049">                                            &quot;Invalid amount&quot;,</span>
+<span class="nc" id="L1050">                                            psFormName, null</span>
                                     );
 <span class="nc" id="L1052">                                    tfSRPThru.setText(tfSRPFrom.getText());</span>
 <span class="nc" id="L1053">                                    poAppController.getMaster().setAmountTo(srpFrom);</span>
@@ -1056,13 +1056,13 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 
 <span class="nc" id="L1057">                            } catch (NumberFormatException e) {</span>
 <span class="nc" id="L1058">                                ShowMessageFX.Information(</span>
-                                        &quot;Invalid input. Please enter a valid numeric SRP&quot;,
-                                        psFormName, null
+<span class="nc" id="L1059">                                        &quot;Invalid input. Please enter a valid numeric SRP&quot;,</span>
+<span class="nc" id="L1060">                                        psFormName, null</span>
                                 );
 <span class="nc" id="L1062">                                tfSRPThru.setText(&quot;0.0&quot;);</span>
 <span class="nc" id="L1063">                                poAppController.getMaster().setAmountTo(0.0);</span>
 <span class="nc" id="L1064">                                return;</span>
-<span class="nc" id="L1065">                            }</span>
+                            }
                         } else {
 <span class="nc" id="L1067">                            tfSRPThru.setText(&quot;0.0&quot;);</span>
 <span class="nc" id="L1068">                            poAppController.getMaster().setAmountTo(0.0);</span>
@@ -1261,10 +1261,10 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
                         }
 <span class="nc" id="L1262">                        reloadTableModel();</span>
 <span class="nc" id="L1263">                        loadSelectedTransactionModel(pnRow);</span>
-<span class="nc" id="L1264">                        break;</span>
+                        break;
 
                 }
-            } else {
+<span class="nc" id="L1267">            } else {</span>
 <span class="nc" id="L1268">                loTextField.selectAll();</span>
             }
 <span class="nc" id="L1270">        } catch (SQLException | GuanzonException | CloneNotSupportedException ex) {</span>
@@ -1273,7 +1273,7 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc" id="L1273">            ShowMessageFX.Error(MiscUtil.getException(ex), psFormName, null);</span>
 
 <span class="nc" id="L1275">            poLogWrapper.severe(psFormName + &quot; :&quot; + ex.getMessage());</span>
-<span class="nc" id="L1276">        }</span>
+        }
 <span class="nc" id="L1277">    };</span>
 
     private void txtField_KeyPressed(KeyEvent event) {
@@ -1282,7 +1282,7 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc" id="L1282">        String lsValue = &quot;&quot;;</span>
 <span class="nc bnc" id="L1283" title="All 2 branches missed.">        if (loTxtField.getText() == null) {</span>
 <span class="nc" id="L1284">            lsValue = &quot;&quot;;</span>
-        } else {
+<span class="nc" id="L1285">        } else {</span>
 <span class="nc" id="L1286">            lsValue = loTxtField.getText();</span>
         }
 <span class="nc bnc" id="L1288" title="All 2 branches missed.">        if (lsValue == null) {</span>
@@ -1300,8 +1300,8 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc" id="L1300">                                CommonUtils.SetNextFocus(loTxtField);</span>
 <span class="nc" id="L1301">                                break;</span>
                             case &quot;tfSearchPromoID&quot;:
-<span class="nc bnc" id="L1303" title="All 2 branches missed.">                                if (!isJSONSuccess(poAppController.searchTransaction(lsValue, true, true),</span>
-                                        &quot;Initialize Search Source No! &quot;)) {
+<span class="nc" id="L1303">                                if (!isJSONSuccess(poAppController.searchTransaction(lsValue, true, true),</span>
+<span class="nc bnc" id="L1304" title="All 2 branches missed.">                                        &quot;Initialize Search Source No! &quot;)) {</span>
 <span class="nc" id="L1305">                                    return;</span>
                                 }
 
@@ -1310,8 +1310,8 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc" id="L1310">                                initButtonDisplay(poAppController.getEditMode());</span>
 <span class="nc" id="L1311">                                break;</span>
                             case &quot;tfSearchDescription&quot;:
-<span class="nc bnc" id="L1313" title="All 2 branches missed.">                                if (!isJSONSuccess(poAppController.searchTransaction(lsValue, false, true),</span>
-                                        &quot;Initialize Search Transaction! &quot;)) {
+<span class="nc" id="L1313">                                if (!isJSONSuccess(poAppController.searchTransaction(lsValue, false, true),</span>
+<span class="nc bnc" id="L1314" title="All 2 branches missed.">                                        &quot;Initialize Search Transaction! &quot;)) {</span>
 <span class="nc" id="L1315">                                    return;</span>
                                 }
 
@@ -1320,8 +1320,8 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc" id="L1320">                                initButtonDisplay(poAppController.getEditMode());</span>
 <span class="nc" id="L1321">                                break;</span>
                             case &quot;tfSupplier&quot;:
-<span class="nc bnc" id="L1323" title="All 2 branches missed.">                                if (!isJSONSuccess(poAppController.searchPromotionBySupplier(lsValue, true),</span>
-                                        &quot;Initialize Search Transaction! &quot;)) {
+<span class="nc" id="L1323">                                if (!isJSONSuccess(poAppController.searchPromotionBySupplier(lsValue, true),</span>
+<span class="nc bnc" id="L1324" title="All 2 branches missed.">                                        &quot;Initialize Search Transaction! &quot;)) {</span>
 <span class="nc" id="L1325">                                    return;</span>
                                 }
 
@@ -1337,31 +1337,31 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc" id="L1337">                                Model loSelected = tblViewModel.getSelectionModel().getSelectedItem();</span>
 <span class="nc bnc" id="L1338" title="All 2 branches missed.">                                if (loSelected == null) {</span>
 <span class="nc bnc" id="L1339" title="All 2 branches missed.">                                    if (txtFieldID.equals(tfBrand)) {</span>
-<span class="nc bnc" id="L1340" title="All 4 branches missed.">                                        if (!isJSONSuccess(poAppController.searchPromotionByBrand(-1, (tfBrand.getText() == null ? &quot;&quot; : tfBrand.getText()), false),</span>
-                                                &quot;Initialize Search Brand! &quot;)) {
+<span class="nc bnc" id="L1340" title="All 2 branches missed.">                                        if (!isJSONSuccess(poAppController.searchPromotionByBrand(-1, (tfBrand.getText() == null ? &quot;&quot; : tfBrand.getText()), false),</span>
+<span class="nc bnc" id="L1341" title="All 2 branches missed.">                                                &quot;Initialize Search Brand! &quot;)) {</span>
 <span class="nc" id="L1342">                                            return;</span>
                                         }
                                     } else {
-<span class="nc bnc" id="L1345" title="All 4 branches missed.">                                        if (!isJSONSuccess(poAppController.searchPromotionByModel(-1, (tfModel.getText() == null ? &quot;&quot; : tfModel.getText()), false),</span>
-                                                &quot;Initialize Search Model! &quot;)) {
+<span class="nc bnc" id="L1345" title="All 2 branches missed.">                                        if (!isJSONSuccess(poAppController.searchPromotionByModel(-1, (tfModel.getText() == null ? &quot;&quot; : tfModel.getText()), false),</span>
+<span class="nc bnc" id="L1346" title="All 2 branches missed.">                                                &quot;Initialize Search Model! &quot;)) {</span>
 <span class="nc" id="L1347">                                            return;</span>
                                         }
                                     }
                                 }
 <span class="nc bnc" id="L1351" title="All 2 branches missed.">                                if (loSelected instanceof Model_Sales_Promotion_Brand) {</span>
 <span class="nc" id="L1352">                                    Model_Sales_Promotion_Brand loPromoBrand = (Model_Sales_Promotion_Brand) loSelected;</span>
-<span class="nc bnc" id="L1353" title="All 2 branches missed.">                                    if (!isJSONSuccess(poAppController.searchPromotionByBrand(pnBrand, tfBrand.getText(), false),</span>
-                                            &quot;Initialize Search Brand! &quot;)) {
+<span class="nc" id="L1353">                                    if (!isJSONSuccess(poAppController.searchPromotionByBrand(pnBrand, tfBrand.getText(), false),</span>
+<span class="nc bnc" id="L1354" title="All 2 branches missed.">                                            &quot;Initialize Search Brand! &quot;)) {</span>
 <span class="nc" id="L1355">                                        return;</span>
                                     }
 <span class="nc bnc" id="L1357" title="All 2 branches missed.">                                } else if (loSelected instanceof Model_Sales_Promotion_Model) {</span>
-<span class="nc bnc" id="L1358" title="All 2 branches missed.">                                    if (!isJSONSuccess(poAppController.searchPromotionByModel(pnModel, tfModel.getText(), false),</span>
-                                            &quot;Initialize Search Model! &quot;)) {
+<span class="nc" id="L1358">                                    if (!isJSONSuccess(poAppController.searchPromotionByModel(pnModel, tfModel.getText(), false),</span>
+<span class="nc bnc" id="L1359" title="All 2 branches missed.">                                            &quot;Initialize Search Model! &quot;)) {</span>
 <span class="nc" id="L1360">                                        return;</span>
                                     }
 <span class="nc bnc" id="L1362" title="All 2 branches missed.">                                } else if (loSelected instanceof Model_Sales_Promotion_Model_Exception) {</span>
-<span class="nc bnc" id="L1363" title="All 2 branches missed.">                                    if (!isJSONSuccess(poAppController.searchPromotionByModelException(pnModelException, tfModel.getText(), false),</span>
-                                            &quot;Initialize Search Model! &quot;)) {
+<span class="nc" id="L1363">                                    if (!isJSONSuccess(poAppController.searchPromotionByModelException(pnModelException, tfModel.getText(), false),</span>
+<span class="nc bnc" id="L1364" title="All 2 branches missed.">                                            &quot;Initialize Search Model! &quot;)) {</span>
 <span class="nc" id="L1365">                                        return;</span>
                                     }
                                 }
@@ -1369,15 +1369,15 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc" id="L1369">                                break;</span>
 
                             case &quot;tfBarcode&quot;:
-<span class="nc bnc" id="L1372" title="All 4 branches missed.">                                if (!isJSONSuccess(poAppController.searchPromotionByGiveAway(pnGiveAway, (tfBarcode.getText() == null ? &quot;&quot; : tfBarcode.getText()), true),</span>
-                                        &quot;Initialize Search Give Away! &quot;)) {
+<span class="nc bnc" id="L1372" title="All 2 branches missed.">                                if (!isJSONSuccess(poAppController.searchPromotionByGiveAway(pnGiveAway, (tfBarcode.getText() == null ? &quot;&quot; : tfBarcode.getText()), true),</span>
+<span class="nc bnc" id="L1373" title="All 2 branches missed.">                                        &quot;Initialize Search Give Away! &quot;)) {</span>
 <span class="nc" id="L1374">                                    return;</span>
                                 }
 <span class="nc" id="L1376">                                refreshChipBoxes();</span>
 <span class="nc" id="L1377">                                break;</span>
                             case &quot;tfDescription&quot;:
-<span class="nc bnc" id="L1379" title="All 4 branches missed.">                                if (!isJSONSuccess(poAppController.searchPromotionByGiveAway(pnGiveAway, (tfDescription.getText() == null ? &quot;&quot; : tfDescription.getText()), false),</span>
-                                        &quot;Initialize Search Give Away! &quot;)) {
+<span class="nc bnc" id="L1379" title="All 2 branches missed.">                                if (!isJSONSuccess(poAppController.searchPromotionByGiveAway(pnGiveAway, (tfDescription.getText() == null ? &quot;&quot; : tfDescription.getText()), false),</span>
+<span class="nc bnc" id="L1380" title="All 2 branches missed.">                                        &quot;Initialize Search Give Away! &quot;)) {</span>
 <span class="nc" id="L1381">                                    return;</span>
                                 }
 
@@ -1393,7 +1393,7 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc" id="L1393">            ShowMessageFX.Error(MiscUtil.getException(ex), psFormName, null);</span>
 
 <span class="nc" id="L1395">            poLogWrapper.severe(psFormName + &quot; :&quot; + ex.getMessage());</span>
-<span class="nc" id="L1396">        }</span>
+        }
 <span class="nc" id="L1397">    }</span>
 
     private void loadComboBoxList() {
@@ -1429,7 +1429,7 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc" id="L1429">            cbTransactionType.getSelectionModel().select(Integer.parseInt(poAppController.getMaster().getTransactionType()));</span>
 <span class="nc bnc" id="L1430" title="All 2 branches missed.">            if (poAppController.getMaster().getTransactionStatus().equals(SalesPromotionStatus.CONFIRMED)) {</span>
 <span class="nc" id="L1431">                btnVoid.setText(&quot;Cancel&quot;);</span>
-            } else {
+<span class="nc" id="L1432">            } else {</span>
 <span class="nc" id="L1433">                btnVoid.setText(&quot;Void&quot;);</span>
             }
 
@@ -1454,7 +1454,7 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 
 <span class="nc" id="L1455">            poLogWrapper.severe(psFormName + &quot; :&quot; + e.getMessage());</span>
 
-<span class="nc" id="L1457">        }</span>
+        }
 <span class="nc" id="L1458">    }</span>
 
     private void loadSelectedTransactionModel(int fnRow) throws SQLException, GuanzonException, CloneNotSupportedException {
@@ -1502,7 +1502,7 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
             }
 
 <span class="nc" id="L1504">            tfIncentiveAmount.setDisable(rbIncentive0.isSelected());</span>
-        } finally {
+<span class="nc" id="L1505">        } finally {</span>
 <span class="nc" id="L1506">            pbSuppressToggleListener = false;</span>
         }
 
@@ -1542,7 +1542,7 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc" id="L1542">                controllerFocusTracker(loControlField);</span>
 <span class="nc" id="L1543">                loControlField.focusedProperty().addListener(dPicker_Focus);</span>
             }
-<span class="nc" id="L1545">        }</span>
+        }
 
 <span class="nc" id="L1547">        cbPromoType.getSelectionModel().selectedIndexProperty().addListener((obs, oldVal, newVal) -&gt; {</span>
 <span class="nc bnc" id="L1548" title="All 2 branches missed.">            if (newVal != null) {</span>
@@ -1600,7 +1600,7 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc" id="L1600">                    cbox.getItems().clear();</span>
                 }
             }
-<span class="nc" id="L1603">        }</span>
+        }
 <span class="nc" id="L1604">        pnEditMode = poAppController.getEditMode();</span>
 <span class="nc" id="L1605">        loadComboBoxList();</span>
 <span class="nc" id="L1606">        loadFilterComboBoxes();</span>
@@ -1625,7 +1625,7 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc" id="L1625">            rbInsurance0.setSelected(true);</span>
 <span class="nc" id="L1626">            rbRegistration0.setSelected(true);</span>
 <span class="nc" id="L1627">            rbIncentive0.setSelected(true);</span>
-        } finally {
+<span class="nc" id="L1628">        } finally {</span>
 <span class="nc" id="L1629">            pbSuppressToggleListener = false;</span>
         }
 <span class="nc" id="L1631">        tfIncentiveAmount.setText(&quot;0.00&quot;);</span>
@@ -1709,7 +1709,7 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 
 <span class="nc" id="L1710">                poLogWrapper.severe(psFormName + &quot; :&quot; + e.getMessage());</span>
                 ;
-<span class="nc" id="L1712">            }</span>
+            }
         }
 <span class="nc" id="L1714">    }</span>
 
@@ -1756,7 +1756,7 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc" id="L1756">                } catch (SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L1757">                    value = &quot;&quot;;</span>
 <span class="nc" id="L1758">                    Logger.getLogger(PromoMaintenanceListController.class.getName()).log(Level.SEVERE, null, ex);</span>
-<span class="nc" id="L1759">                }</span>
+                }
 <span class="nc bnc" id="L1760" title="All 2 branches missed.">            } else if (loModel instanceof Model_Sales_Promotion_Model) {</span>
 <span class="nc" id="L1761">                Model_Sales_Promotion_Model loPromoModel = (Model_Sales_Promotion_Model) loModel;</span>
                 try {
@@ -1764,7 +1764,7 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc" id="L1764">                } catch (SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L1765">                    value = &quot;&quot;;</span>
 <span class="nc" id="L1766">                    Logger.getLogger(PromoMaintenanceListController.class.getName()).log(Level.SEVERE, null, ex);</span>
-<span class="nc" id="L1767">                }</span>
+                }
 <span class="nc bnc" id="L1768" title="All 2 branches missed.">            } else if (loModel instanceof Model_Sales_Promotion_Model_Exception) {</span>
 <span class="nc" id="L1769">                Model_Sales_Promotion_Model_Exception loException = (Model_Sales_Promotion_Model_Exception) loModel;</span>
                 try {
@@ -1772,7 +1772,7 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc" id="L1772">                } catch (SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L1773">                    value = &quot;&quot;;</span>
 <span class="nc" id="L1774">                    Logger.getLogger(PromoMaintenanceListController.class.getName()).log(Level.SEVERE, null, ex);</span>
-<span class="nc" id="L1775">                }</span>
+                }
             }
 
 <span class="nc" id="L1778">            return new SimpleStringProperty(value);</span>
@@ -1789,7 +1789,7 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc" id="L1789">                } catch (SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L1790">                    value = &quot;&quot;;</span>
 <span class="nc" id="L1791">                    Logger.getLogger(PromoMaintenanceListController.class.getName()).log(Level.SEVERE, null, ex);</span>
-<span class="nc" id="L1792">                }</span>
+                }
 <span class="nc bnc" id="L1793" title="All 2 branches missed.">            } else if (loModel instanceof Model_Sales_Promotion_Model) {</span>
 <span class="nc" id="L1794">                Model_Sales_Promotion_Model loPromoModel = (Model_Sales_Promotion_Model) loModel;</span>
                 try {
@@ -1797,7 +1797,7 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc" id="L1797">                } catch (SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L1798">                    value = &quot;&quot;;</span>
 <span class="nc" id="L1799">                    Logger.getLogger(PromoMaintenanceListController.class.getName()).log(Level.SEVERE, null, ex);</span>
-<span class="nc" id="L1800">                }</span>
+                }
 <span class="nc bnc" id="L1801" title="All 2 branches missed.">            } else if (loModel instanceof Model_Sales_Promotion_Model_Exception) {</span>
 <span class="nc" id="L1802">                Model_Sales_Promotion_Model_Exception loException = (Model_Sales_Promotion_Model_Exception) loModel;</span>
                 try {
@@ -1805,7 +1805,7 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc" id="L1805">                } catch (SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L1806">                    value = &quot;&quot;;</span>
 <span class="nc" id="L1807">                    Logger.getLogger(PromoMaintenanceListController.class.getName()).log(Level.SEVERE, null, ex);</span>
-<span class="nc" id="L1808">                }</span>
+                }
             }
 
 <span class="nc" id="L1811">            return new SimpleStringProperty(value);</span>
@@ -1997,20 +1997,20 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc bnc" id="L1997" title="All 2 branches missed.">                    if (loModel instanceof Model_Sales_Promotion_Brand) {</span>
 <span class="nc" id="L1998">                        Model_Sales_Promotion_Brand loBrand = (Model_Sales_Promotion_Brand) loModel;</span>
 <span class="nc" id="L1999">                        Button btnStatus = createStatusActionButton(loModel,</span>
-                                () -&gt; {
+<span class="nc" id="L2000">                                () -&gt; {</span>
 <span class="nc" id="L2001">                                    poAppController.removeSalesPromotionByBrand(loBrand.getEntryNo());</span>
                                     try {
 <span class="nc" id="L2003">                                        refreshChipBoxes();</span>
 <span class="nc" id="L2004">                                    } catch (SQLException | GuanzonException | CloneNotSupportedException ex) {</span>
-<span class="nc" id="L2005">                                    }</span>
+                                    }
 <span class="nc" id="L2006">                                },</span>
-                                (newState) -&gt; {
+<span class="nc" id="L2007">                                (newState) -&gt; {</span>
 <span class="nc" id="L2008">                                    loBrand.isWithActive(newState);</span>
 <span class="nc" id="L2009">                                    reloadTableModel();</span>
                                     try {
 <span class="nc" id="L2011">                                        refreshChipBoxes();</span>
 <span class="nc" id="L2012">                                    } catch (SQLException | GuanzonException | CloneNotSupportedException ex) {</span>
-<span class="nc" id="L2013">                                    }</span>
+                                    }
 
 <span class="nc" id="L2015">                                });</span>
 <span class="nc" id="L2016">                        hbActions.getChildren().add(btnStatus);</span>
@@ -2018,14 +2018,14 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc bnc" id="L2018" title="All 2 branches missed.">                    } else if (loModel instanceof Model_Sales_Promotion_Model) {</span>
 <span class="nc" id="L2019">                        Model_Sales_Promotion_Model loModelItem = (Model_Sales_Promotion_Model) loModel;</span>
 <span class="nc" id="L2020">                        Button btnStatus = createStatusActionButton(loModel,</span>
-                                () -&gt; {
+<span class="nc" id="L2021">                                () -&gt; {</span>
 <span class="nc" id="L2022">                                    poAppController.removeSalesPromotionByModel(loModelItem.getEntryNo());</span>
                                     try {
 <span class="nc" id="L2024">                                        refreshChipBoxes();</span>
 <span class="nc" id="L2025">                                    } catch (SQLException | GuanzonException | CloneNotSupportedException ex) {</span>
-<span class="nc" id="L2026">                                    }</span>
+                                    }
 <span class="nc" id="L2027">                                },</span>
-                                (newState) -&gt; {
+<span class="nc" id="L2028">                                (newState) -&gt; {</span>
 <span class="nc" id="L2029">                                    loModelItem.isWithActive(newState);</span>
 <span class="nc" id="L2030">                                    reloadTableModel();</span>
 <span class="nc" id="L2031">                                });</span>
@@ -2034,20 +2034,20 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc bnc" id="L2034" title="All 2 branches missed.">                    } else if (loModel instanceof Model_Sales_Promotion_Model_Exception) {</span>
 <span class="nc" id="L2035">                        Model_Sales_Promotion_Model_Exception loException = (Model_Sales_Promotion_Model_Exception) loModel;</span>
 <span class="nc" id="L2036">                        Button btnStatus = createStatusActionButton(loModel,</span>
-                                () -&gt; {
+<span class="nc" id="L2037">                                () -&gt; {</span>
 <span class="nc" id="L2038">                                    poAppController.removeSalesPromotionByModelException(loException.getEntryNo());</span>
                                     try {
 <span class="nc" id="L2040">                                        refreshChipBoxes();</span>
 <span class="nc" id="L2041">                                    } catch (SQLException | GuanzonException | CloneNotSupportedException ex) {</span>
-<span class="nc" id="L2042">                                    }</span>
+                                    }
 <span class="nc" id="L2043">                                },</span>
-                                (newState) -&gt; {
+<span class="nc" id="L2044">                                (newState) -&gt; {</span>
 <span class="nc" id="L2045">                                    loException.isWithActive(newState);</span>
 <span class="nc" id="L2046">                                    reloadTableModel();</span>
                                     try {
 <span class="nc" id="L2048">                                        refreshChipBoxes();</span>
 <span class="nc" id="L2049">                                    } catch (SQLException | GuanzonException | CloneNotSupportedException ex) {</span>
-<span class="nc" id="L2050">                                    }</span>
+                                    }
 <span class="nc" id="L2051">                                });</span>
 <span class="nc" id="L2052">                        hbActions.getChildren().add(btnStatus);</span>
                     }
@@ -2091,15 +2091,15 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc bnc" id="L2091" title="All 4 branches missed.">        boolean lbItemIsNew = lbTransactionIsNew || (item.getEditMode() == EditMode.ADDNEW);</span>
 
 <span class="nc" id="L2093">        de.jensd.fx.glyphs.fontawesome.FontAwesomeIconView icon = new de.jensd.fx.glyphs.fontawesome.FontAwesomeIconView();</span>
-<span class="nc bnc" id="L2094" title="All 4 branches missed.">        boolean lbActive = lbItemIsNew || (item instanceof Model_Sales_Promotion_Brand</span>
-<span class="nc bnc" id="L2095" title="All 4 branches missed.">                ? ((Model_Sales_Promotion_Brand) item).isWithActive()</span>
-                : item instanceof Model_Sales_Promotion_Model
-<span class="nc bnc" id="L2097" title="All 4 branches missed.">                        ? ((Model_Sales_Promotion_Model) item).isWithActive()</span>
-                        : item instanceof Model_Sales_Promotion_Model_Exception
-<span class="nc bnc" id="L2099" title="All 4 branches missed.">                                ? ((Model_Sales_Promotion_Model_Exception) item).isWithActive()</span>
-                                : item instanceof Model_Sales_Promotion_GiveAway_Item
+<span class="nc bnc" id="L2094" title="All 2 branches missed.">        boolean lbActive = lbItemIsNew || (item instanceof Model_Sales_Promotion_Brand</span>
+<span class="nc bnc" id="L2095" title="All 2 branches missed.">                ? ((Model_Sales_Promotion_Brand) item).isWithActive()</span>
+<span class="nc bnc" id="L2096" title="All 2 branches missed.">                : item instanceof Model_Sales_Promotion_Model</span>
+<span class="nc bnc" id="L2097" title="All 2 branches missed.">                        ? ((Model_Sales_Promotion_Model) item).isWithActive()</span>
+<span class="nc bnc" id="L2098" title="All 2 branches missed.">                        : item instanceof Model_Sales_Promotion_Model_Exception</span>
+<span class="nc bnc" id="L2099" title="All 2 branches missed.">                                ? ((Model_Sales_Promotion_Model_Exception) item).isWithActive()</span>
+<span class="nc bnc" id="L2100" title="All 2 branches missed.">                                : item instanceof Model_Sales_Promotion_GiveAway_Item</span>
 <span class="nc bnc" id="L2101" title="All 2 branches missed.">                                        ? ((Model_Sales_Promotion_GiveAway_Item) item).isWithActive()</span>
-                                        : true);
+<span class="nc bnc" id="L2102" title="All 2 branches missed.">                                        : true);</span>
 
 <span class="nc bnc" id="L2104" title="All 4 branches missed.">        icon.setGlyphName(lbItemIsNew ? &quot;TRASH&quot; : (lbActive ? &quot;CHECK&quot; : &quot;CLOSE&quot;));</span>
 <span class="nc" id="L2105">        btn.setGraphic(icon);</span>
@@ -2112,7 +2112,7 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc" id="L2112">        btn.setOnAction(e -&gt; {</span>
 <span class="nc bnc" id="L2113" title="All 2 branches missed.">            if (lbItemIsNew) {</span>
 <span class="nc" id="L2114">                removeAction.run();</span>
-            } else {
+<span class="nc" id="L2115">            } else {</span>
 <span class="nc bnc" id="L2116" title="All 2 branches missed.">                toggleActiveAction.accept(!lbActive);</span>
             }
 <span class="nc" id="L2118">        });</span>
@@ -2179,20 +2179,20 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc" id="L2179">                    HBox hbActions = new HBox(5);</span>
 
 <span class="nc" id="L2181">                    Button btnStatus = createStatusActionButton(loGiveAway,</span>
-                            () -&gt; {
+<span class="nc" id="L2182">                            () -&gt; {</span>
 <span class="nc" id="L2183">                                poAppController.removeSalesPromotionByGiveAway(loGiveAway.getEntryNo());</span>
                                 try {
 <span class="nc" id="L2185">                                    refreshChipBoxes();</span>
 <span class="nc" id="L2186">                                } catch (SQLException | GuanzonException | CloneNotSupportedException ex) {</span>
-<span class="nc" id="L2187">                                }</span>
+                                }
 <span class="nc" id="L2188">                            },</span>
-                            (newState) -&gt; {
+<span class="nc" id="L2189">                            (newState) -&gt; {</span>
 <span class="nc" id="L2190">                                loGiveAway.isWithActive(newState);</span>
 <span class="nc" id="L2191">                                reloadTableGiveAway();</span>
                                 try {
 <span class="nc" id="L2193">                                    refreshChipBoxes();</span>
 <span class="nc" id="L2194">                                } catch (SQLException | GuanzonException | CloneNotSupportedException ex) {</span>
-<span class="nc" id="L2195">                                }</span>
+                                }
 <span class="nc" id="L2196">                            });</span>
 <span class="nc" id="L2197">                    hbActions.getChildren().add(btnStatus);</span>
 
@@ -2235,7 +2235,7 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 
         // Restore or select last row
 <span class="nc bnc" id="L2237" title="All 4 branches missed.">        int indexToSelect = (pnRow &gt;= 1 &amp;&amp; pnRow &lt;= paCombined.size())</span>
-                ? pnRow - 1
+<span class="nc" id="L2238">                ? pnRow - 1</span>
 <span class="nc" id="L2239">                : paCombined.size() - 1;</span>
 
 <span class="nc" id="L2241">        tblViewModel.getSelectionModel().select(indexToSelect);</span>
@@ -2263,7 +2263,7 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc bnc" id="L2263" title="All 2 branches missed.">        if (pnRow &lt;= 0) {</span>
 <span class="nc bnc" id="L2264" title="All 2 branches missed.">            if (paCombined.size() &gt; 0) {</span>
 <span class="nc" id="L2265">                pnRow = 1;</span>
-            } else {
+<span class="nc" id="L2266">            } else {</span>
 <span class="nc" id="L2267">                pnModel = -1;</span>
 <span class="nc" id="L2268">                pnBrand = -1;</span>
 <span class="nc" id="L2269">                pnModelException = -1;</span>
@@ -2279,7 +2279,7 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 
         // Restore or select last row
 <span class="nc bnc" id="L2281" title="All 4 branches missed.">        int indexToSelect = (pnGiveAway &gt;= 1 &amp;&amp; pnGiveAway &lt; paGiveAway.size())</span>
-                ? pnGiveAway - 1
+<span class="nc" id="L2282">                ? pnGiveAway - 1</span>
 <span class="nc" id="L2283">                : paGiveAway.size() - 1;</span>
 
 <span class="nc" id="L2285">        tblViewGiveAway.getSelectionModel().select(indexToSelect);</span>
@@ -2288,7 +2288,7 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc bnc" id="L2288" title="All 2 branches missed.">        if (pnGiveAway &lt;= 0) {</span>
 <span class="nc bnc" id="L2289" title="All 2 branches missed.">            if (paGiveAway.size() &gt; 0) {</span>
 <span class="nc" id="L2290">                pnGiveAway = 1;</span>
-            } else {
+<span class="nc" id="L2291">            } else {</span>
 <span class="nc" id="L2292">                clearPromoGiveAway();</span>
             }
         }
@@ -2303,7 +2303,7 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
         }
         // Restore or select last row
 <span class="nc bnc" id="L2305" title="All 4 branches missed.">        int indexToSelect = (pnMasterList &gt;= 1 &amp;&amp; pnMasterList &lt; paMasterList.size())</span>
-                ? pnMasterList - 1
+<span class="nc" id="L2306">                ? pnMasterList - 1</span>
 <span class="nc" id="L2307">                : paMasterList.size() - 1;</span>
 
 <span class="nc" id="L2309">        tblViewMaster.getSelectionModel().select(indexToSelect);</span>
@@ -2327,13 +2327,13 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 
 <span class="nc bnc" id="L2328" title="All 4 branches missed.">        if (pnRow &gt; 0 &amp;&amp; pnRow &lt;= paCombined.size()) {</span>
 <span class="nc" id="L2329">            loadSelectedTransactionModel(pnRow);</span>
-        } else {
+<span class="nc" id="L2330">        } else {</span>
 <span class="nc" id="L2331">            clearPromoDetail();</span>
         }
 
 <span class="nc bnc" id="L2334" title="All 4 branches missed.">        if (pnGiveAway &gt; 0 &amp;&amp; pnGiveAway &lt;= paGiveAway.size()) {</span>
 <span class="nc" id="L2335">            loadSelectedTransactionGiveAway(pnGiveAway);</span>
-        } else {
+<span class="nc" id="L2336">        } else {</span>
 <span class="nc" id="L2337">            clearPromoGiveAway();</span>
         }
 
@@ -2348,7 +2348,7 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc" id="L2348">                poLogWrapper.severe(psFormName + &quot; :&quot; + message);</span>
 <span class="nc bnc" id="L2349" title="All 2 branches missed.">                if (Platform.isFxApplicationThread()) {</span>
 <span class="nc" id="L2350">                    ShowMessageFX.Warning(null, psFormName, message);</span>
-                } else {
+<span class="nc" id="L2351">                } else {</span>
 <span class="nc" id="L2352">                    Platform.runLater(() -&gt; ShowMessageFX.Warning(null, psFormName, message));</span>
                 }
             }
@@ -2360,7 +2360,7 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc bnc" id="L2360" title="All 2 branches missed.">        if (message != null) {</span>
 <span class="nc bnc" id="L2361" title="All 2 branches missed.">            if (Platform.isFxApplicationThread()) {</span>
 <span class="nc" id="L2362">                ShowMessageFX.Information(null, psFormName, message);</span>
-            } else {
+<span class="nc" id="L2363">            } else {</span>
 <span class="nc" id="L2364">                Platform.runLater(() -&gt; ShowMessageFX.Information(null, psFormName, message));</span>
             }
         }
@@ -2391,9 +2391,9 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc" id="L2391">                        localOverlay = stack;</span>
 <span class="nc" id="L2392">                        break;</span>
                     }
-<span class="nc" id="L2394">                }</span>
+                }
             }
-<span class="nc" id="L2396">        }</span>
+        }
 
 <span class="nc bnc" id="L2398" title="All 2 branches missed.">        if (localIndicator == null) {</span>
 <span class="nc" id="L2399">            localIndicator = new ProgressIndicator();</span>
@@ -2424,12 +2424,12 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc" id="L2424">            field.setAccessible(true);</span>
             try {
 <span class="nc" id="L2426">                Object value = field.get(this);</span>
-<span class="nc bnc" id="L2427" title="All 12 branches missed.">                if (value instanceof TextField</span>
-                        || value instanceof TextArea
-                        || value instanceof Button
-                        || value instanceof TableView
-                        || value instanceof DatePicker
-                        || value instanceof ComboBox) {
+<span class="nc bnc" id="L2427" title="All 2 branches missed.">                if (value instanceof TextField</span>
+<span class="nc bnc" id="L2428" title="All 2 branches missed.">                        || value instanceof TextArea</span>
+<span class="nc bnc" id="L2429" title="All 2 branches missed.">                        || value instanceof Button</span>
+<span class="nc bnc" id="L2430" title="All 2 branches missed.">                        || value instanceof TableView</span>
+<span class="nc bnc" id="L2431" title="All 2 branches missed.">                        || value instanceof DatePicker</span>
+<span class="nc bnc" id="L2432" title="All 2 branches missed.">                        || value instanceof ComboBox) {</span>
 <span class="nc" id="L2433">                    controls.add((Control) value);</span>
                 }
 <span class="nc" id="L2435">            } catch (IllegalAccessException e) {</span>
@@ -2437,7 +2437,7 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc" id="L2437">                ShowMessageFX.Error(MiscUtil.getException(e), psFormName, null);</span>
 
 <span class="nc" id="L2439">                poLogWrapper.severe(psFormName + &quot; :&quot; + e.getMessage());</span>
-<span class="nc" id="L2440">            }</span>
+            }
         }
 <span class="nc" id="L2442">        return controls;</span>
     }
@@ -2509,7 +2509,7 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc" id="L2509">                            refreshChipBoxes();</span>
 <span class="nc" id="L2510">                        } catch (SQLException | GuanzonException | CloneNotSupportedException ex) {</span>
 <span class="nc" id="L2511">                            return;</span>
-<span class="nc" id="L2512">                        }</span>
+                        }
                     }
 <span class="nc" id="L2514">                    event.consume();</span>
 <span class="nc" id="L2515">                    break;</span>
@@ -2525,50 +2525,50 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
         try {
 <span class="nc bnc" id="L2526" title="All 8 branches missed.">            switch (idKey) {</span>
                 case &quot;shopType&quot;:
-<span class="nc bnc" id="L2528" title="All 2 branches missed.">                    if (!isJSONSuccess(poAppController.searchPromotionByShop(typedValue, false),</span>
-                            &quot;Initialize Search Shop Type! &quot;)) {
+<span class="nc" id="L2528">                    if (!isJSONSuccess(poAppController.searchPromotionByShop(typedValue, false),</span>
+<span class="nc bnc" id="L2529" title="All 2 branches missed.">                            &quot;Initialize Search Shop Type! &quot;)) {</span>
 <span class="nc" id="L2530">                        return;</span>
                     }
                     break;
 
                 case &quot;brand&quot;:
-<span class="nc bnc" id="L2535" title="All 2 branches missed.">                    if (!isJSONSuccess(poAppController.searchPromotionByBrand(-1, typedValue, false),</span>
-                            &quot;Initialize Search Brand! &quot;)) {
+<span class="nc" id="L2535">                    if (!isJSONSuccess(poAppController.searchPromotionByBrand(-1, typedValue, false),</span>
+<span class="nc bnc" id="L2536" title="All 2 branches missed.">                            &quot;Initialize Search Brand! &quot;)) {</span>
 <span class="nc" id="L2537">                        return;</span>
                     }
                     break;
 
                 case &quot;model&quot;:
-<span class="nc bnc" id="L2542" title="All 2 branches missed.">                    if (!isJSONSuccess(poAppController.searchPromotionByModel(-1, typedValue, false),</span>
-                            &quot;Initialize Search Model! &quot;)) {
+<span class="nc" id="L2542">                    if (!isJSONSuccess(poAppController.searchPromotionByModel(-1, typedValue, false),</span>
+<span class="nc bnc" id="L2543" title="All 2 branches missed.">                            &quot;Initialize Search Model! &quot;)) {</span>
 <span class="nc" id="L2544">                        return;</span>
                     }
 
                     break;
                 case &quot;modelException&quot;:
-<span class="nc bnc" id="L2549" title="All 2 branches missed.">                    if (!isJSONSuccess(poAppController.searchPromotionByModelException(-1, typedValue, false),</span>
-                            &quot;Initialize Search Model Exceptioon! &quot;)) {
+<span class="nc" id="L2549">                    if (!isJSONSuccess(poAppController.searchPromotionByModelException(-1, typedValue, false),</span>
+<span class="nc bnc" id="L2550" title="All 2 branches missed.">                            &quot;Initialize Search Model Exceptioon! &quot;)) {</span>
 <span class="nc" id="L2551">                        return;</span>
                     }
 
                     break;
                 case &quot;province&quot;:
-<span class="nc bnc" id="L2556" title="All 2 branches missed.">                    if (!isJSONSuccess(poAppController.searchPromotionByProvince(typedValue, false),</span>
-                            &quot;Initialize Search Province! &quot;)) {
+<span class="nc" id="L2556">                    if (!isJSONSuccess(poAppController.searchPromotionByProvince(typedValue, false),</span>
+<span class="nc bnc" id="L2557" title="All 2 branches missed.">                            &quot;Initialize Search Province! &quot;)) {</span>
 <span class="nc" id="L2558">                        return;</span>
                     }
 
                     break;
 
                 case &quot;area&quot;:
-<span class="nc bnc" id="L2564" title="All 2 branches missed.">                    if (!isJSONSuccess(poAppController.searchPromotionByBranchArea(typedValue, false),</span>
-                            &quot;Initialize Search Branch Area! &quot;)) {
+<span class="nc" id="L2564">                    if (!isJSONSuccess(poAppController.searchPromotionByBranchArea(typedValue, false),</span>
+<span class="nc bnc" id="L2565" title="All 2 branches missed.">                            &quot;Initialize Search Branch Area! &quot;)) {</span>
 <span class="nc" id="L2566">                        return;</span>
                     }
                     break;
                 case &quot;giveaway&quot;:
-<span class="nc bnc" id="L2570" title="All 2 branches missed.">                    if (!isJSONSuccess(poAppController.searchPromotionByGiveAway(-1, typedValue, false),</span>
-                            &quot;Initialize Search Give Away! &quot;)) {
+<span class="nc" id="L2570">                    if (!isJSONSuccess(poAppController.searchPromotionByGiveAway(-1, typedValue, false),</span>
+<span class="nc bnc" id="L2571" title="All 2 branches missed.">                            &quot;Initialize Search Give Away! &quot;)) {</span>
 <span class="nc" id="L2572">                        return;</span>
                     }
                     break;
@@ -2580,7 +2580,7 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc" id="L2580">        } catch (SQLException | GuanzonException | CloneNotSupportedException ex) {</span>
 <span class="nc" id="L2581">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 <span class="nc" id="L2582">            ShowMessageFX.Error(MiscUtil.getException(ex), psFormName, null);</span>
-<span class="nc" id="L2583">        }</span>
+        }
 <span class="nc" id="L2584">    }</span>
 
     private void refreshChipBoxes() throws SQLException, GuanzonException, CloneNotSupportedException {
@@ -2604,7 +2604,7 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
         // Rebuild Shop Type list from the delimited string on master
 <span class="nc" id="L2605">        String lsShopType = poAppController.getMaster().getShopType();</span>
 <span class="nc bnc" id="L2606" title="All 4 branches missed.">        String[] laShopType = (lsShopType == null || lsShopType.trim().isEmpty())</span>
-                ? new String[0]
+<span class="nc" id="L2607">                ? new String[0]</span>
 <span class="nc" id="L2608">                : lsShopType.split(&quot;»&quot;);</span>
 
 <span class="nc" id="L2610">        List&lt;Model_Shop_Type&gt; loShopTypeList = new ArrayList&lt;&gt;();</span>
@@ -2621,10 +2621,10 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 
 <span class="nc" id="L2622">        hbShopTypeList.setDisable(true);</span>
 <span class="nc" id="L2623">        renderChips(</span>
-                hbShopTypeList,
-                paShopType,
-                Model_Shop_Type::getDescription,
-                (p) -&gt; {
+<span class="nc" id="L2624">                hbShopTypeList,</span>
+<span class="nc" id="L2625">                paShopType,</span>
+<span class="nc" id="L2626">                Model_Shop_Type::getDescription,</span>
+<span class="nc" id="L2627">                (p) -&gt; {</span>
 <span class="nc" id="L2628">                    JSONObject loResult = poAppController.removeSalesPromotionByShop(p.getEntryNo());</span>
 <span class="nc bnc" id="L2629" title="All 2 branches missed.">                    if (!isJSONSuccess(loResult, &quot;Remove Shop Type&quot;)) {</span>
 <span class="nc" id="L2630">                        return;</span>
@@ -2633,10 +2633,10 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
         );
 
 <span class="nc" id="L2635">        renderChips(</span>
-                hbShopType,
-                paShopType,
-                Model_Shop_Type::getDescription,
-                (p) -&gt; {
+<span class="nc" id="L2636">                hbShopType,</span>
+<span class="nc" id="L2637">                paShopType,</span>
+<span class="nc" id="L2638">                Model_Shop_Type::getDescription,</span>
+<span class="nc" id="L2639">                (p) -&gt; {</span>
 <span class="nc" id="L2640">                    JSONObject loResult = poAppController.removeSalesPromotionByShop(p.getEntryNo());</span>
 <span class="nc bnc" id="L2641" title="All 2 branches missed.">                    if (!isJSONSuccess(loResult, &quot;Remove Shop Type&quot;)) {</span>
 <span class="nc" id="L2642">                        return;</span>
@@ -2645,9 +2645,9 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
         );
 
 <span class="nc" id="L2647">        renderStatusChips(</span>
-                hbProvince,
-                paProvince,
-                (p) -&gt; {
+<span class="nc" id="L2648">                hbProvince,</span>
+<span class="nc" id="L2649">                paProvince,</span>
+<span class="nc" id="L2650">                (p) -&gt; {</span>
                     try {
 <span class="nc" id="L2652">                        return p.Province().getDescription();</span>
 <span class="nc" id="L2653">                    } catch (SQLException | GuanzonException ex) {</span>
@@ -2660,9 +2660,9 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
         );
 
 <span class="nc" id="L2662">        renderStatusChips(</span>
-                hbArea,
-                paBranchArea,
-                (p) -&gt; {
+<span class="nc" id="L2663">                hbArea,</span>
+<span class="nc" id="L2664">                paBranchArea,</span>
+<span class="nc" id="L2665">                (p) -&gt; {</span>
                     try {
 <span class="nc" id="L2667">                        return p.BranchArea().getAreaDescription();</span>
 <span class="nc" id="L2668">                    } catch (SQLException | GuanzonException ex) {</span>
@@ -2675,9 +2675,9 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
         );
 
 <span class="nc" id="L2677">        renderStatusChips(</span>
-                hbBrand,
-                paBrand,
-                (p) -&gt; {
+<span class="nc" id="L2678">                hbBrand,</span>
+<span class="nc" id="L2679">                paBrand,</span>
+<span class="nc" id="L2680">                (p) -&gt; {</span>
                     try {
 <span class="nc" id="L2682">                        return p.Brand().getDescription();</span>
 <span class="nc" id="L2683">                    } catch (SQLException | GuanzonException ex) {</span>
@@ -2690,9 +2690,9 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
         );
 
 <span class="nc" id="L2692">        renderStatusChips(</span>
-                hbModel,
-                paModel,
-                (p) -&gt; {
+<span class="nc" id="L2693">                hbModel,</span>
+<span class="nc" id="L2694">                paModel,</span>
+<span class="nc" id="L2695">                (p) -&gt; {</span>
                     try {
 <span class="nc" id="L2697">                        return p.Model().getDescription();</span>
 <span class="nc" id="L2698">                    } catch (SQLException | GuanzonException ex) {</span>
@@ -2705,9 +2705,9 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
         );
 
 <span class="nc" id="L2707">        renderStatusChips(</span>
-                hbModelException,
-                paModelException,
-                (p) -&gt; {
+<span class="nc" id="L2708">                hbModelException,</span>
+<span class="nc" id="L2709">                paModelException,</span>
+<span class="nc" id="L2710">                (p) -&gt; {</span>
                     try {
 <span class="nc" id="L2712">                        return p.Model().getDescription();</span>
 <span class="nc" id="L2713">                    } catch (SQLException | GuanzonException ex) {</span>
@@ -2720,9 +2720,9 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
         );
 
 <span class="nc" id="L2722">        renderStatusChips(</span>
-                hbGiveAway,
-                paGiveAway,
-                (p) -&gt; {
+<span class="nc" id="L2723">                hbGiveAway,</span>
+<span class="nc" id="L2724">                paGiveAway,</span>
+<span class="nc" id="L2725">                (p) -&gt; {</span>
                     try {
 <span class="nc" id="L2727">                        return p.Inventory().getBarCode();</span>
 <span class="nc" id="L2728">                    } catch (SQLException | GuanzonException ex) {</span>
@@ -2778,7 +2778,7 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc" id="L2778">                        refreshChipBoxes();</span>
 <span class="nc" id="L2779">                    } catch (SQLException | GuanzonException | CloneNotSupportedException ex) {</span>
 <span class="nc" id="L2780">                        return;</span>
-<span class="nc" id="L2781">                    }</span>
+                    }
 <span class="nc" id="L2782">                });</span>
 
 <span class="nc" id="L2784">                chipCtrl.setOnToggleActive((newState) -&gt; {</span>
@@ -2787,7 +2787,7 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc" id="L2787">                        refreshChipBoxes();</span>
 <span class="nc" id="L2788">                    } catch (SQLException | GuanzonException | CloneNotSupportedException ex) {</span>
 <span class="nc" id="L2789">                        return;</span>
-<span class="nc" id="L2790">                    }</span>
+                    }
 <span class="nc" id="L2791">                });</span>
 
 <span class="nc" id="L2793">                chipCtrl.setOnSelect(() -&gt; {</span>
@@ -2795,15 +2795,15 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc bnc" id="L2795" title="All 2 branches missed.">                        if (other != chipCtrl) {</span>
 <span class="nc" id="L2796">                            other.setSelected(false);</span>
                         }
-<span class="nc" id="L2798">                    }</span>
+                    }
 <span class="nc" id="L2799">                });</span>
 
 <span class="nc" id="L2801">                chipControllers.add(chipCtrl);</span>
 <span class="nc" id="L2802">                hbox.getChildren().add(chip);</span>
 <span class="nc" id="L2803">            } catch (java.io.IOException ex) {</span>
 <span class="nc" id="L2804">                Logger.getLogger(getClass().getName()).log(Level.SEVERE, &quot;Unable to load APStatus.fxml&quot;, ex);</span>
-<span class="nc" id="L2805">            }</span>
-<span class="nc" id="L2806">        }</span>
+            }
+        }
 <span class="nc" id="L2807">    }</span>
 
     private &lt;T&gt; void renderChips(HBox hbox, List&lt;T&gt; list,
@@ -2828,22 +2828,22 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc" id="L2828">                        refreshChipBoxes();</span>
 <span class="nc" id="L2829">                    } catch (SQLException | GuanzonException | CloneNotSupportedException ex) {</span>
 <span class="nc" id="L2830">                        return;</span>
-<span class="nc" id="L2831">                    }</span>
+                    }
 <span class="nc" id="L2832">                });</span>
 <span class="nc" id="L2833">                chipCtrl.setOnSelect(() -&gt; {</span>
 <span class="nc bnc" id="L2834" title="All 2 branches missed.">                    for (APListController other : chipControllers) {</span>
 <span class="nc bnc" id="L2835" title="All 2 branches missed.">                        if (other != chipCtrl) {</span>
 <span class="nc" id="L2836">                            other.setSelected(false);</span>
                         }
-<span class="nc" id="L2838">                    }</span>
+                    }
 <span class="nc" id="L2839">                });</span>
 
 <span class="nc" id="L2841">                chipControllers.add(chipCtrl);</span>
 <span class="nc" id="L2842">                hbox.getChildren().add(chip);</span>
 <span class="nc" id="L2843">            } catch (java.io.IOException ex) {</span>
 <span class="nc" id="L2844">                Logger.getLogger(getClass().getName()).log(Level.SEVERE, &quot;Unable to load APList.fxml&quot;, ex);</span>
-<span class="nc" id="L2845">            }</span>
-<span class="nc" id="L2846">        }</span>
+            }
+        }
 <span class="nc" id="L2847">    }</span>
 
     private void initRadioGroups() {
@@ -2920,7 +2920,7 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc" id="L2920">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 <span class="nc" id="L2921">            ShowMessageFX.Error(MiscUtil.getException(ex), psFormName, null);</span>
 <span class="nc" id="L2922">            poLogWrapper.severe(psFormName + &quot; :&quot; + ex.getMessage());</span>
-<span class="nc" id="L2923">        }</span>
+        }
 <span class="nc" id="L2924">    }</span>
 
     private double computeNetSRP(double fnSRP, double fnDiscRate, double fnDiscAmount) {
@@ -3000,7 +3000,7 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 
         // search-by-lookup filters (F3 / Enter / Tab)
 <span class="nc bnc" id="L3002" title="All 2 branches missed.">        for (TextField loField : new TextField[]{tfFilterBrand, tfFilterModel, tfFilterArea,</span>
-            tfFilterProvince, tfFilterClient}) {
+<span class="nc" id="L3003">            tfFilterProvince, tfFilterClient}) {</span>
 <span class="nc" id="L3004">            loField.setOnKeyPressed(this::filterKeyPressed);</span>
         }
 
@@ -3080,32 +3080,32 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc bnc" id="L3080" title="All 2 branches missed.">                    if (lbOk) {</span>
 <span class="nc" id="L3081">                        lsDisplay = poAppController.getBrand().getModel().getDescription();</span>
                     }
-                    break;
+<span class="nc" id="L3083">                    break;</span>
                 case &quot;tfFilterModel&quot;:
 <span class="nc" id="L3085">                    lbOk = isJSONSuccess(poAppController.searchFilterByModel(lsValue, false), &quot;Search Filter Model&quot;);</span>
 <span class="nc bnc" id="L3086" title="All 2 branches missed.">                    if (lbOk) {</span>
 <span class="nc" id="L3087">                        lsDisplay = poAppController.getModel().getModel().getDescription();</span>
                     }
-                    break;
+<span class="nc" id="L3089">                    break;</span>
                 case &quot;tfFilterArea&quot;:
 <span class="nc" id="L3091">                    lbOk = isJSONSuccess(poAppController.searchFilterByBranchArea(lsValue, false), &quot;Search Filter Branch Area&quot;);</span>
 <span class="nc bnc" id="L3092" title="All 2 branches missed.">                    if (lbOk) {</span>
 <span class="nc" id="L3093">                        lsDisplay = poAppController.getBranchArea().getModel().getAreaDescription();</span>
                     }
-                    break;
+<span class="nc" id="L3095">                    break;</span>
                 case &quot;tfFilterProvince&quot;:
 <span class="nc" id="L3097">                    lbOk = isJSONSuccess(poAppController.searchFilterByProvince(lsValue, false), &quot;Search Filter Province&quot;);</span>
 <span class="nc bnc" id="L3098" title="All 2 branches missed.">                    if (lbOk) {</span>
 <span class="nc" id="L3099">                        lsDisplay = poAppController.getProvince().getModel().getDescription();</span>
                     }
-                    break;
+<span class="nc" id="L3101">                    break;</span>
                 case &quot;tfFilterClient&quot;:
 <span class="nc" id="L3103">                    JSONObject loJSON = poAppController.searchFilterBySupplier(lsValue, false);</span>
 <span class="nc" id="L3104">                    lbOk = isJSONSuccess(loJSON, &quot;Search Filter Client&quot;);</span>
 <span class="nc bnc" id="L3105" title="All 2 branches missed.">                    if (lbOk) {</span>
 <span class="nc" id="L3106">                        lsDisplay = poAppController.getSourceClient().getModel().Client().getCompanyName();</span>
                     }
-                    break;
+<span class="nc" id="L3108">                    break;</span>
                 default:
 <span class="nc" id="L3110">                    return;</span>
             }
@@ -3117,7 +3117,7 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc" id="L3117">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 <span class="nc" id="L3118">            ShowMessageFX.Error(MiscUtil.getException(ex), psFormName, null);</span>
 <span class="nc" id="L3119">            poLogWrapper.severe(psFormName + &quot; :&quot; + ex.getMessage());</span>
-<span class="nc" id="L3120">        }</span>
+        }
 <span class="nc" id="L3121">    }</span>
 
     private void clearListPreview() {
@@ -3159,7 +3159,7 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc" id="L3159">        } catch (NumberFormatException ex) {</span>
 <span class="nc" id="L3160">            ShowMessageFX.Information(&quot;Invalid input. Please enter a valid numeric SRP.&quot;, psFormName, null);</span>
 <span class="nc" id="L3161">            return false;</span>
-<span class="nc" id="L3162">        }</span>
+        }
 <span class="nc" id="L3163">        poAppController.setSRPFrom(lsFrom);</span>
 <span class="nc" id="L3164">        poAppController.setSRPThru(lsThru);</span>
 <span class="nc" id="L3165">        poAppController.setShopType(shopTypeFilterCode());</span>
@@ -3314,17 +3314,17 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc" id="L3314">        int lnMode = poAppController.getEditMode();</span>
 
 <span class="nc bnc" id="L3316" title="All 4 branches missed.">        if ((lnMode == EditMode.ADDNEW || lnMode == EditMode.UPDATE)</span>
-<span class="nc bnc" id="L3317" title="All 2 branches missed.">                &amp;&amp; !ShowMessageFX.OkayCancel(</span>
-                        null,
-                        psFormName,
-                        &quot;You have an unsaved transaction. &quot;
-                        + &quot;Disregard changes and open the selected promo?&quot;)) {
+<span class="nc" id="L3317">                &amp;&amp; !ShowMessageFX.OkayCancel(</span>
+<span class="nc" id="L3318">                        null,</span>
+<span class="nc" id="L3319">                        psFormName,</span>
+<span class="nc" id="L3320">                        &quot;You have an unsaved transaction. &quot;</span>
+<span class="nc bnc" id="L3321" title="All 2 branches missed.">                        + &quot;Disregard changes and open the selected promo?&quot;)) {</span>
 <span class="nc" id="L3322">            return;</span>
         }
 
-<span class="nc bnc" id="L3325" title="All 2 branches missed.">        if (!isJSONSuccess(</span>
+<span class="nc" id="L3325">        if (!isJSONSuccess(</span>
 <span class="nc" id="L3326">                poAppController.OpenTransaction(loSelected.getPromoID()),</span>
-                &quot;Initialize Open Transaction&quot;)) {
+<span class="nc bnc" id="L3327" title="All 2 branches missed.">                &quot;Initialize Open Transaction&quot;)) {</span>
 <span class="nc" id="L3328">            return;</span>
         }
 
@@ -3348,8 +3348,8 @@ import ph.com.guanzongroup.cas.sls.ui.child.APStatusController;
 <span class="nc" id="L3348">            return false;</span>
         }
 
-<span class="nc bnc" id="L3351" title="All 2 branches missed.">        if (!ShowMessageFX.YesNo(null, psFormName,</span>
-<span class="nc" id="L3352">                loConflict.get(&quot;message&quot;) + &quot;\n\nDo you want to REPLACE the conflicting promo(s) with this one?&quot;)) {</span>
+<span class="nc" id="L3351">        if (!ShowMessageFX.YesNo(null, psFormName,</span>
+<span class="nc bnc" id="L3352" title="All 2 branches missed.">                loConflict.get(&quot;message&quot;) + &quot;\n\nDo you want to REPLACE the conflicting promo(s) with this one?&quot;)) {</span>
 <span class="nc" id="L3353">            return false;</span>
         }
 

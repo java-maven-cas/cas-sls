@@ -4,9 +4,9 @@
  */
 package ph.com.guanzongroup.cas.sls.ui;
 
-import org.guanzon.appdriver.agent.screen.ScreenFooter;
-import org.guanzon.appdriver.agent.screen.ScreenAccess;
-import org.guanzon.appdriver.agent.screen.ScreenInterface;
+import ph.com.guanzongroup.appdriver.agent.screen.ScreenFooter;
+import ph.com.guanzongroup.appdriver.agent.screen.ScreenAccess;
+import ph.com.guanzongroup.appdriver.agent.screen.ScreenInterface;
 import ph.com.guanzongroup.cas.sls.ui.model.ModelSalesReservationDetailx;
 import ph.com.guanzongroup.cas.sls.ui.model.ModelSalesReservationSource;
 import ph.com.guanzongroup.cas.sls.ui.utility.CustomCommonUtil;
@@ -57,15 +57,15 @@ import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.util.Duration;
-import org.guanzon.appdriver.agent.ShowDialogFX;
-import org.guanzon.appdriver.agent.ShowMessageFX;
-import org.guanzon.appdriver.base.CommonUtils;
-import org.guanzon.appdriver.base.GRiderCAS;
-import org.guanzon.appdriver.base.GuanzonException;
-import org.guanzon.appdriver.base.LogWrapper;
-import org.guanzon.appdriver.base.SQLUtil;
-import org.guanzon.appdriver.constant.EditMode;
-import org.guanzon.appdriver.constant.UserRight;
+import ph.com.guanzongroup.appdriver.agent.ShowDialogFX;
+import ph.com.guanzongroup.appdriver.agent.ShowMessageFX;
+import ph.com.guanzongroup.appdriver.base.CommonUtils;
+import ph.com.guanzongroup.appdriver.base.GRiderCAS;
+import ph.com.guanzongroup.appdriver.base.GuanzonException;
+import ph.com.guanzongroup.appdriver.base.LogWrapper;
+import ph.com.guanzongroup.appdriver.base.SQLUtil;
+import ph.com.guanzongroup.appdriver.constant.EditMode;
+import ph.com.guanzongroup.appdriver.constant.UserRight;
 import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.ParseException;
@@ -248,39 +248,39 @@ import ph.com.guanzongroup.cas.sls.constant.Sales_Reservation_Static;
 <span class="nc" id="L248">            ScreenFooter.showCompany(lblSource, poApp, psCompanyID);</span>
 <span class="nc" id="L249">                } catch (SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L250">                    Logger.getLogger(SalesReservation_HistoryMonarchFoodController.class.getName()).log(Level.SEVERE, null, ex);</span>
-<span class="nc" id="L251">                }</span>
+                }
 <span class="nc" id="L252">    }</span>
     
     private void initFields() {
 <span class="nc" id="L255">        Node[] txtFieldInputs = {</span>
-            tfsTransactionNo,
-            tfsCustomerName,
-            tfTransactionNo,
-            tfCustomerName,
-            tfAddress,
-            tfContact,
-            tfReference,
-            tfTotal,
-            tfAmountPaid,
-            tfBrand,
-            tfModel,
-            tfUnitPrice,
-            tfQuantity,
-            tfDownPayment,
-            tfInvType,
-            tfCategory,
-            tfColor
+<span class="nc" id="L256">            tfsTransactionNo,</span>
+<span class="nc" id="L257">            tfsCustomerName,</span>
+<span class="nc" id="L258">            tfTransactionNo,</span>
+<span class="nc" id="L259">            tfCustomerName,</span>
+<span class="nc" id="L260">            tfAddress,</span>
+<span class="nc" id="L261">            tfContact,</span>
+<span class="nc" id="L262">            tfReference,</span>
+<span class="nc" id="L263">            tfTotal,</span>
+<span class="nc" id="L264">            tfAmountPaid,</span>
+<span class="nc" id="L265">            tfBrand,</span>
+<span class="nc" id="L266">            tfModel,</span>
+<span class="nc" id="L267">            tfUnitPrice,</span>
+<span class="nc" id="L268">            tfQuantity,</span>
+<span class="nc" id="L269">            tfDownPayment,</span>
+<span class="nc" id="L270">            tfInvType,</span>
+<span class="nc" id="L271">            tfCategory,</span>
+<span class="nc" id="L272">            tfColor</span>
         };
 
 <span class="nc" id="L275">        Node[] txtAreaInputs = {</span>
-            taRemarks,
-            taNotes
+<span class="nc" id="L276">            taRemarks,</span>
+<span class="nc" id="L277">            taNotes</span>
         };
 
 <span class="nc" id="L280">        TextInputControl[] keyPressFields = {</span>
            
-            tfsTransactionNo,
-            tfsCustomerName
+<span class="nc" id="L282">            tfsTransactionNo,</span>
+<span class="nc" id="L283">            tfsCustomerName</span>
         };
 <span class="nc bnc" id="L285" title="All 2 branches missed.">        for (TextInputControl input : keyPressFields) {</span>
 <span class="nc" id="L286">            input.setOnKeyPressed(this::txtField_KeyPressed);</span>
@@ -297,7 +297,7 @@ import ph.com.guanzongroup.cas.sls.constant.Sales_Reservation_Static;
 <span class="nc" id="L297">        String lsValue = &quot;&quot;;</span>
 <span class="nc bnc" id="L298" title="All 2 branches missed.">        if (lsTxtField.getText() == null) {</span>
 <span class="nc" id="L299">            lsValue = &quot;&quot;;</span>
-        } else {
+<span class="nc" id="L300">        } else {</span>
 <span class="nc" id="L301">            lsValue = lsTxtField.getText();</span>
         }
         try {
@@ -356,7 +356,7 @@ import ph.com.guanzongroup.cas.sls.constant.Sales_Reservation_Static;
             }
 <span class="nc" id="L357">        } catch (ExceptionInInitializerError | NullPointerException | SQLException | GuanzonException | CloneNotSupportedException ex) {</span>
 <span class="nc" id="L358">            Logger.getLogger(SalesReservation_HistoryMonarchFoodController.class.getName()).log(Level.SEVERE, null, ex);</span>
-<span class="nc" id="L359">        } </span>
+        } 
 <span class="nc" id="L360">    }</span>
     private void tableKeyEvents(KeyEvent event) {
 <span class="nc bnc" id="L362" title="All 2 branches missed.">        if (detail_data.size() &gt; 0) {</span>
@@ -388,10 +388,10 @@ import ph.com.guanzongroup.cas.sls.constant.Sales_Reservation_Static;
     
     private void ClickButton() {
 <span class="nc" id="L390">        Button[] buttons = {</span>
-            btnBrowse,
-            btnSearch,
-            btnHistory,
-            btnClose
+<span class="nc" id="L391">            btnBrowse,</span>
+<span class="nc" id="L392">            btnSearch,</span>
+<span class="nc" id="L393">            btnHistory,</span>
+<span class="nc" id="L394">            btnClose</span>
         };
 <span class="nc bnc" id="L396" title="All 2 branches missed.">        for (Button btn : buttons) {</span>
 <span class="nc" id="L397">            btn.setOnAction(this::handleButtonAction);</span>
@@ -406,13 +406,13 @@ import ph.com.guanzongroup.cas.sls.constant.Sales_Reservation_Static;
 <span class="nc" id="L406">                Button clickedButton = (Button) source;</span>
 <span class="nc bnc" id="L407" title="All 4 branches missed.">                switch (clickedButton.getId()) {</span>
                     case &quot;btnClose&quot;:
-<span class="nc bnc" id="L409" title="All 2 branches missed.">                        if (ShowMessageFX.YesNo(&quot;Do you really want to cancel this transaction?&quot;</span>
+<span class="nc" id="L409">                        if (ShowMessageFX.YesNo(&quot;Do you really want to cancel this transaction?&quot;</span>
                                 + &quot; \nAny data collected will not be kept.&quot;,
-                                &quot;Computerized Acounting System&quot;, psFormName)) {
+<span class="nc bnc" id="L411" title="All 2 branches missed.">                                &quot;Computerized Acounting System&quot;, psFormName)) {</span>
                             
 <span class="nc" id="L413">                            closeScreen(AnchorMain);</span>
                         }
-                        break;
+<span class="nc" id="L415">                        break;</span>
                    
                     case &quot;btnBrowse&quot;:
 <span class="nc" id="L418">                        poJSON = poSalesControllers.SalesReservation().initFields();</span>
@@ -431,17 +431,17 @@ import ph.com.guanzongroup.cas.sls.constant.Sales_Reservation_Static;
 <span class="nc" id="L431">                        loadTableDetailList();</span>
 <span class="nc" id="L432">                        pnEditMode = EditMode.READY;</span>
 <span class="nc" id="L433">                        initButton(pnEditMode);</span>
-<span class="nc" id="L434">                        break;</span>
+                        break;
                     
                     case &quot;btnHistory&quot;:
                         
-<span class="nc" id="L438">                        break;</span>
+                        break;
                     case &quot;btnSearch&quot;:
                         break;   
                 }
 <span class="nc" id="L442">            } catch (CloneNotSupportedException | SQLException | GuanzonException  ex) {</span>
 <span class="nc" id="L443">                Logger.getLogger(SalesReservation_HistoryMonarchFoodController.class.getName()).log(Level.SEVERE, null, ex);</span>
-<span class="nc" id="L444">            }</span>
+            }
         }
 <span class="nc" id="L446">    }</span>
     private void initTableDetailList() {
@@ -506,7 +506,7 @@ import ph.com.guanzongroup.cas.sls.constant.Sales_Reservation_Static;
 <span class="nc" id="L506">                    poSalesControllers.SalesReservation().Master().getExpectedDate(), SQLUtil.FORMAT_SHORT_DATE)));</span>
 <span class="nc" id="L507">        } catch (SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L508">            Logger.getLogger(SalesReservation_HistoryMonarchFoodController.class.getName()).log(Level.SEVERE, null, ex);</span>
-<span class="nc" id="L509">        }</span>
+        }
 
 <span class="nc" id="L511">    }</span>
     private void loadRecordDetail(){
@@ -539,7 +539,7 @@ import ph.com.guanzongroup.cas.sls.constant.Sales_Reservation_Static;
            
 <span class="nc" id="L540">        } catch (SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L541">            Logger.getLogger(SalesReservation_HistoryMonarchFoodController.class.getName()).log(Level.SEVERE, null, ex);</span>
-<span class="nc" id="L542">        }</span>
+        }
 <span class="nc" id="L543">    }</span>
     
     private void loadTableDetailList() {
@@ -569,10 +569,10 @@ import ph.com.guanzongroup.cas.sls.constant.Sales_Reservation_Static;
 <span class="nc" id="L569">                                lnNetTotal = poSalesControllers.SalesReservation().Detail(lnCtr).getQuantity() * unitprice;</span>
 <span class="nc" id="L570">                                detail_data.add(new ModelSalesReservationDetailx(String.valueOf(lnCtr + 1),</span>
 <span class="nc" id="L571">                                                poSalesControllers.SalesReservation().Detail(lnCtr).Inventory().getDescription(),</span>
-                                                &quot;F&quot;,
+<span class="nc" id="L572">                                                &quot;F&quot;,</span>
 <span class="nc" id="L573">                                                CustomCommonUtil.setIntegerValueToDecimalFormat(poSalesControllers.SalesReservation().Detail(lnCtr).getQuantity(),false),</span>
 <span class="nc" id="L574">                                                CustomCommonUtil.setIntegerValueToDecimalFormat(poSalesControllers.SalesReservation().Detail(lnCtr).Inventory().getCost(), true),</span>
-                                                &quot;0.0000&quot;,
+<span class="nc" id="L575">                                                &quot;0.0000&quot;,</span>
 <span class="nc" id="L576">                                                CustomCommonUtil.setIntegerValueToDecimalFormat(lnNetTotal, true)</span>
                                         ));
 
@@ -584,14 +584,14 @@ import ph.com.guanzongroup.cas.sls.constant.Sales_Reservation_Static;
 <span class="nc" id="L584">                                pnDetailRow = tblDetailList.getSelectionModel().getSelectedIndex();</span>
 <span class="nc" id="L585">                                loadRecordDetail();</span>
                             }
-                        } else {
+<span class="nc" id="L587">                        } else {</span>
 <span class="nc" id="L588">                            JFXUtil.selectAndFocusRow(tblDetailList, pnDetailRow);</span>
 <span class="nc" id="L589">                            loadRecordDetail();</span>
                         }
 <span class="nc" id="L591">                        loadRecordDetail();</span>
 <span class="nc" id="L592">                    } catch (SQLException | GuanzonException | CloneNotSupportedException ex) {</span>
 <span class="nc" id="L593">                        Logger.getLogger(SalesReservation_HistoryMonarchFoodController.class.getName()).log(Level.SEVERE, null, ex);</span>
-<span class="nc" id="L594">                    }</span>
+                    }
 <span class="nc" id="L595">                });</span>
 <span class="nc" id="L596">                return null;</span>
             }
@@ -600,7 +600,7 @@ import ph.com.guanzongroup.cas.sls.constant.Sales_Reservation_Static;
             protected void succeeded() {
 <span class="nc bnc" id="L601" title="All 4 branches missed.">                if (detail_data == null || detail_data.isEmpty()) {</span>
 <span class="nc" id="L602">                    tblDetailList.setPlaceholder(loading.placeholderLabel);</span>
-                } else {
+<span class="nc" id="L603">                } else {</span>
 <span class="nc" id="L604">                    tblDetailList.toFront();</span>
                 }
 <span class="nc" id="L606">                loading.progressIndicator.setVisible(false);</span>
@@ -658,17 +658,17 @@ import ph.com.guanzongroup.cas.sls.constant.Sales_Reservation_Static;
     private void clearDetail(){
         
 <span class="nc" id="L660">            TextInputControl[] txtFieldInputs = {</span>
-            tfBarcode,
-            tfDescription,
-            tfBrand,
-            tfModel,
-            tfColor,
-            tfCategory,
-            tfInvType,
-            tfMeasure,
-            tfUnitPrice,
-            tfDownPayment,
-            tfQuantity,
+<span class="nc" id="L661">            tfBarcode,</span>
+<span class="nc" id="L662">            tfDescription,</span>
+<span class="nc" id="L663">            tfBrand,</span>
+<span class="nc" id="L664">            tfModel,</span>
+<span class="nc" id="L665">            tfColor,</span>
+<span class="nc" id="L666">            tfCategory,</span>
+<span class="nc" id="L667">            tfInvType,</span>
+<span class="nc" id="L668">            tfMeasure,</span>
+<span class="nc" id="L669">            tfUnitPrice,</span>
+<span class="nc" id="L670">            tfDownPayment,</span>
+<span class="nc" id="L671">            tfQuantity,</span>
         };
 
 <span class="nc bnc" id="L674" title="All 2 branches missed.">        for (TextInputControl txtInput : txtFieldInputs) {</span>
@@ -705,10 +705,10 @@ import ph.com.guanzongroup.cas.sls.constant.Sales_Reservation_Static;
 //                        }
 <span class="nc bnc" id="L706" title="All 2 branches missed.">                        if (selectedLocalDate.isBefore(transactionDate)) {</span>
 <span class="nc" id="L707">                            boolean proceed = ShowMessageFX.YesNo(</span>
-                                    &quot;You are changing the transaction date\n&quot;
+<span class="nc" id="L708">                                    &quot;You are changing the transaction date\n&quot;</span>
                                             + &quot;If YES, seek approval to proceed with the changed date.\n&quot;
                                             + &quot;If NO, the transaction date will be remain.&quot;,
-                                    psFormName, null
+<span class="nc" id="L711">                                    psFormName, null</span>
                             );
 <span class="nc bnc" id="L713" title="All 2 branches missed.">                            if (proceed) {</span>
 <span class="nc bnc" id="L714" title="All 2 branches missed.">                                if (poApp.getUserLevel() &lt;= UserRight.ENCODER) {</span>
@@ -741,10 +741,10 @@ import ph.com.guanzongroup.cas.sls.constant.Sales_Reservation_Static;
                         
 <span class="nc bnc" id="L742" title="All 2 branches missed.">                        if (selectedLocalDate.isBefore(dateNow)) {</span>
 <span class="nc" id="L743">                            boolean proceed = ShowMessageFX.YesNo(</span>
-                                    &quot;You selected a backdate with a reference number.\n\n&quot;
+<span class="nc" id="L744">                                    &quot;You selected a backdate with a reference number.\n\n&quot;</span>
                                             + &quot;If YES, seek approval to proceed with the backdate.\n&quot;
                                             + &quot;If NO, the transaction date will be reset to today.&quot;,
-                                    &quot;Backdate Confirmation&quot;, null
+<span class="nc" id="L747">                                    &quot;Backdate Confirmation&quot;, null</span>
                             );
 <span class="nc bnc" id="L749" title="All 2 branches missed.">                            if (proceed) {</span>
 <span class="nc bnc" id="L750" title="All 2 branches missed.">                                if (poApp.getUserLevel() &lt;= UserRight.ENCODER) {</span>
@@ -768,7 +768,7 @@ import ph.com.guanzongroup.cas.sls.constant.Sales_Reservation_Static;
 <span class="nc bnc" id="L768" title="All 2 branches missed.">                    if (approved) {</span>
 <span class="nc" id="L769">                        poSalesControllers.SalesReservation().Master().setTransactionDate(</span>
 <span class="nc" id="L770">                                SQLUtil.toDate(selectedLocalDate.toString(), SQLUtil.FORMAT_SHORT_DATE));</span>
-                    } else {
+<span class="nc" id="L771">                    } else {</span>
 <span class="nc bnc" id="L772" title="All 2 branches missed.">                        if (pnEditMode == EditMode.ADDNEW) {</span>
 <span class="nc" id="L773">                            dpTransaction.setValue(dateNow);</span>
 <span class="nc" id="L774">                            poSalesControllers.SalesReservation().Master().setTransactionDate(</span>
@@ -785,7 +785,7 @@ import ph.com.guanzongroup.cas.sls.constant.Sales_Reservation_Static;
 <span class="nc" id="L785">                    Logger.getLogger(SalesReservation_HistoryMonarchFoodController.class.getName()).log(Level.SEVERE, null, ex);</span>
 <span class="nc" id="L786">                } catch (GuanzonException ex) {</span>
 <span class="nc" id="L787">                    Logger.getLogger(SalesReservation_HistoryMonarchFoodController.class.getName()).log(Level.SEVERE, null, ex);</span>
-<span class="nc" id="L788">                }</span>
+                }
             }
 <span class="nc" id="L790">        }</span>
         );
@@ -810,7 +810,7 @@ import ph.com.guanzongroup.cas.sls.constant.Sales_Reservation_Static;
 <span class="nc" id="L810">                        poSalesControllers.SalesReservation().Master().setExpectedDate(selectedDate);</span>
 <span class="nc" id="L811">                    } catch (SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L812">                        Logger.getLogger(SalesReservation_HistoryMonarchFoodController.class.getName()).log(Level.SEVERE, null, ex);</span>
-<span class="nc" id="L813">                    }</span>
+                    }
                 }
             }
 <span class="nc" id="L816">        }</span>

@@ -8,11 +8,11 @@ package ph.com.guanzongroup.cas.sls.model;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.Date;
-import org.guanzon.appdriver.agent.services.Model;
-import org.guanzon.appdriver.agent.services.ReferenceCache;
-import org.guanzon.appdriver.base.GuanzonException;
-import org.guanzon.appdriver.base.MiscUtil;
-import org.guanzon.appdriver.constant.EditMode;
+import ph.com.guanzongroup.appdriver.agent.services.Model;
+import ph.com.guanzongroup.appdriver.agent.services.ReferenceCache;
+import ph.com.guanzongroup.appdriver.base.GuanzonException;
+import ph.com.guanzongroup.appdriver.base.MiscUtil;
+import ph.com.guanzongroup.appdriver.constant.EditMode;
 import ph.com.guanzongroup.cas.clt.model.Model_Client_Address;
 import ph.com.guanzongroup.cas.clt.model.Model_Client_Master;
 import ph.com.guanzongroup.cas.clt.services.ClientModels;
@@ -97,7 +97,7 @@ import ph.com.guanzongroup.cas.sls.status.BankApplicationStatus;
 <span class="nc" id="L97">        } catch (SQLException e) {</span>
 <span class="nc" id="L98">            logwrapr.severe(e.getMessage());</span>
 <span class="nc" id="L99">            System.exit(1);</span>
-<span class="nc" id="L100">        }</span>
+        }
 <span class="nc" id="L101">    }</span>
 
     public JSONObject setTransactionNo(String transactionNo) {

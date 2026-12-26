@@ -13,8 +13,8 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import org.guanzon.appdriver.base.GRiderCAS;
-import org.guanzon.appdriver.iface.GValidator;
+import ph.com.guanzongroup.appdriver.base.GRiderCAS;
+import ph.com.guanzongroup.appdriver.iface.GValidator;
 import org.json.simple.JSONObject;
 import ph.com.guanzongroup.cas.sls.model.Model_Bank_Application;
 import ph.com.guanzongroup.cas.sls.status.BankApplicationStatus;
@@ -73,7 +73,7 @@ import ph.com.guanzongroup.cas.sls.status.BankApplicationStatus;
             }
 <span class="nc" id="L74">        } catch (SQLException ex) {</span>
 <span class="nc" id="L75">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
-<span class="nc" id="L76">        }</span>
+        }
         
 <span class="nc" id="L78">        return poJSON;</span>
     }

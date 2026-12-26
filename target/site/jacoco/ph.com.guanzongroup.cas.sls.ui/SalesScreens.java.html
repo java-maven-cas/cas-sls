@@ -2,9 +2,9 @@
 
 import java.util.ArrayList;
 import java.util.List;
-import org.guanzon.appdriver.agent.screen.ScreenAction;
-import org.guanzon.appdriver.agent.screen.ScreenEntry;
-import org.guanzon.appdriver.agent.screen.ScreenProvider;
+import ph.com.guanzongroup.appdriver.agent.screen.ScreenAction;
+import ph.com.guanzongroup.appdriver.agent.screen.ScreenEntry;
+import ph.com.guanzongroup.appdriver.agent.screen.ScreenProvider;
 
 /**
  * The sales screens cas-app opens, by the integsys menu objects
@@ -38,7 +38,7 @@ import org.guanzon.appdriver.agent.screen.ScreenProvider;
 <span class="fc" id="L38">        return &quot;cas-sls&quot;;</span>
     }
 
-    private static ScreenEntry screen(Class&lt;? extends org.guanzon.appdriver.agent.screen.ScreenInterface&gt; foController, String fsFxml) {
+    private static ScreenEntry screen(Class&lt;? extends ph.com.guanzongroup.appdriver.agent.screen.ScreenInterface&gt; foController, String fsFxml) {
 <span class="fc" id="L42">        return ScreenEntry.of(foController, FXML + fsFxml + &quot;.fxml&quot;, INTEGSYS + foController.getSimpleName());</span>
     }
 
@@ -46,7 +46,7 @@ import org.guanzon.appdriver.agent.screen.ScreenProvider;
      * An industry's screen (integsys had one per industry): registered under the integsys menu object of each
      * industry given, e.g. SalesInquiry_Entry + SPCar / SPMC (the two copies were the same screen).
      */
-    private static ScreenEntry industry(Class&lt;? extends org.guanzon.appdriver.agent.screen.ScreenInterface&gt; foController,
+    private static ScreenEntry industry(Class&lt;? extends ph.com.guanzongroup.appdriver.agent.screen.ScreenInterface&gt; foController,
             String fsBase, String... faIndustries) {
 <span class="fc" id="L51">        String[] laKeys = new String[faIndustries.length];</span>
 <span class="fc bfc" id="L52" title="All 2 branches covered.">        for (int lnCtr = 0; lnCtr &lt; faIndustries.length; lnCtr++) {</span>

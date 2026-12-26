@@ -1,7 +1,7 @@
 package ph.com.guanzongroup.cas.sls.validator;
 
-import org.guanzon.appdriver.base.GRiderCAS;
-import org.guanzon.appdriver.iface.GValidator;
+import ph.com.guanzongroup.appdriver.base.GRiderCAS;
+import ph.com.guanzongroup.appdriver.iface.GValidator;
 import org.json.simple.JSONObject;
 import ph.com.guanzongroup.cas.sls.constant.Sales_Reservation_Static;
 import ph.com.guanzongroup.cas.sls.model.Model_Sales_Reservation_Detail;

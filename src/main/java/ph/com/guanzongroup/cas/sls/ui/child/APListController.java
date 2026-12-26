@@ -1,6 +1,6 @@
 package ph.com.guanzongroup.cas.sls.ui.child;
 
-import org.guanzon.appdriver.agent.screen.ScreenInterface;
+import ph.com.guanzongroup.appdriver.agent.screen.ScreenInterface;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.fxml.FXML;

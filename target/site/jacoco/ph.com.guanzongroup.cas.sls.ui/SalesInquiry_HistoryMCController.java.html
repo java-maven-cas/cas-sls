@@ -4,9 +4,9 @@
  */
 package ph.com.guanzongroup.cas.sls.ui;
 
-import org.guanzon.appdriver.agent.screen.ScreenFooter;
-import org.guanzon.appdriver.agent.screen.ScreenAccess;
-import org.guanzon.appdriver.agent.screen.ScreenInterface;
+import ph.com.guanzongroup.appdriver.agent.screen.ScreenFooter;
+import ph.com.guanzongroup.appdriver.agent.screen.ScreenAccess;
+import ph.com.guanzongroup.appdriver.agent.screen.ScreenInterface;
 import ph.com.guanzongroup.cas.sls.ui.model.ModelBankApplications_Detail;
 import ph.com.guanzongroup.cas.sls.ui.model.ModelRequirements_Detail;
 import ph.com.guanzongroup.cas.sls.ui.model.ModelSalesInquiry_Detail;
@@ -49,12 +49,12 @@ import static javafx.scene.input.KeyCode.UP;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
-import org.guanzon.appdriver.agent.ShowMessageFX;
-import org.guanzon.appdriver.base.CommonUtils;
-import org.guanzon.appdriver.base.GuanzonException;
-import org.guanzon.appdriver.base.MiscUtil;
-import org.guanzon.appdriver.constant.EditMode;
-import org.guanzon.appdriver.base.GRiderCAS;
+import ph.com.guanzongroup.appdriver.agent.ShowMessageFX;
+import ph.com.guanzongroup.appdriver.base.CommonUtils;
+import ph.com.guanzongroup.appdriver.base.GuanzonException;
+import ph.com.guanzongroup.appdriver.base.MiscUtil;
+import ph.com.guanzongroup.appdriver.constant.EditMode;
+import ph.com.guanzongroup.appdriver.base.GRiderCAS;
 import org.json.simple.JSONObject;
 import ph.com.guanzongroup.cas.sls.ui.SalesScreenControllers;
 import ph.com.guanzongroup.cas.sls.status.BankApplicationStatus;
@@ -210,7 +210,7 @@ import ph.com.guanzongroup.cas.sls.status.BankApplicationStatus;
                     case &quot;btnClose&quot;:
 <span class="nc bnc" id="L211" title="All 2 branches missed.">                        if (ShowMessageFX.OkayCancel(null, &quot;Close Tab&quot;, &quot;Are you sure you want to close this Tab?&quot;) == true) {</span>
 <span class="nc" id="L212">                            closeScreen(apMainAnchor);</span>
-                        } else {
+<span class="nc" id="L213">                        } else {</span>
 <span class="nc" id="L214">                            return;</span>
                         }
                         break;
@@ -229,7 +229,7 @@ import ph.com.guanzongroup.cas.sls.status.BankApplicationStatus;
 <span class="nc" id="L229">                        } catch (Exception ex) {</span>
 <span class="nc" id="L230">                            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 <span class="nc" id="L231">                            ShowMessageFX.Error(MiscUtil.getException(ex), pxeModuleName, null);</span>
-<span class="nc" id="L232">                        }</span>
+                        }
 <span class="nc" id="L233">                        break;</span>
                     default:
 <span class="nc" id="L235">                        ShowMessageFX.Warning(null, pxeModuleName, &quot;Button with name &quot; + lsButton + &quot; not registered.&quot;);</span>
@@ -262,7 +262,7 @@ import ph.com.guanzongroup.cas.sls.status.BankApplicationStatus;
 <span class="nc" id="L262">            } catch (CloneNotSupportedException | SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L263">                Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 <span class="nc" id="L264">                ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));</span>
-<span class="nc" id="L265">            }</span>
+            }
         }
 <span class="nc" id="L267">    }</span>
 
@@ -270,9 +270,9 @@ import ph.com.guanzongroup.cas.sls.status.BankApplicationStatus;
 <span class="nc" id="L270">        tabpane.getSelectionModel().selectedItemProperty().addListener((obs, oldTab, newTab) -&gt; {</span>
 <span class="nc bnc" id="L271" title="All 2 branches missed.">            if (newTab != null) {</span>
 <span class="nc" id="L272">                String tabTitle = newTab.getText();</span>
-<span class="nc bnc" id="L273" title="All 4 branches missed.">                switch (tabTitle) {</span>
+<span class="nc bnc" id="L273" title="All 3 branches missed.">                switch (tabTitle) {</span>
                     case &quot;Inquiry&quot;:
-<span class="nc" id="L275">                        break;</span>
+                        break;
                     case &quot;Requirements&quot;:
 <span class="nc" id="L277">                        JFXUtil.clearTextFields(apRequirements);</span>
 <span class="nc" id="L278">                        loadTableRequirements.reload();</span>
@@ -317,13 +317,13 @@ import ph.com.guanzongroup.cas.sls.status.BankApplicationStatus;
 <span class="nc" id="L317">                cmbPurchaseType.getSelectionModel().select(Integer.parseInt(poSalesInquiryController.SalesInquiry().Master().getPurchaseType()));</span>
 <span class="nc bnc" id="L318" title="All 4 branches missed.">                if (poSalesInquiryController.SalesInquiry().Master().getClientId() != null &amp;&amp; !&quot;&quot;.equals(poSalesInquiryController.SalesInquiry().Master().getClientId())) {</span>
 <span class="nc" id="L319">                    cmbClientType.getSelectionModel().select(Integer.parseInt(poSalesInquiryController.SalesInquiry().Master().Client().getClientType()));</span>
-                } else {
+<span class="nc" id="L320">                } else {</span>
 <span class="nc" id="L321">                    cmbClientType.getSelectionModel().select(Integer.parseInt(poSalesInquiryController.SalesInquiry().Master().getClientType()));</span>
                 }
 <span class="nc bnc" id="L323" title="All 4 branches missed.">                if (poSalesInquiryController.SalesInquiry().Master().getCategoryType() != null &amp;&amp; !&quot;&quot;.equals(poSalesInquiryController.SalesInquiry().Master().getCategoryType())) {</span>
 <span class="nc" id="L324">                    cmbCategoryType.getSelectionModel().select(Integer.parseInt(poSalesInquiryController.SalesInquiry().Master().getCategoryType()));</span>
                 }
-            } else {
+<span class="nc" id="L326">            } else {</span>
 <span class="nc" id="L327">                cmbPurchaseType.getSelectionModel().select(0);</span>
 <span class="nc" id="L328">                cmbClientType.getSelectionModel().select(0);</span>
 <span class="nc" id="L329">                cmbCategoryType.getSelectionModel().select(0);</span>
@@ -333,7 +333,7 @@ import ph.com.guanzongroup.cas.sls.status.BankApplicationStatus;
 <span class="nc" id="L333">        } catch (SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L334">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 <span class="nc" id="L335">            ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));</span>
-<span class="nc" id="L336">        }</span>
+        }
 <span class="nc" id="L337">    }</span>
 
     public void loadRecordDetail() {
@@ -350,7 +350,7 @@ import ph.com.guanzongroup.cas.sls.status.BankApplicationStatus;
 <span class="nc" id="L350">        } catch (SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L351">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 <span class="nc" id="L352">            ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));</span>
-<span class="nc" id="L353">        }</span>
+        }
 <span class="nc" id="L354">    }</span>
 
     public void loadRecordRequirements() {
@@ -359,7 +359,7 @@ import ph.com.guanzongroup.cas.sls.status.BankApplicationStatus;
 <span class="nc bnc" id="L359" title="All 4 branches missed.">            if (pnEditMode != EditMode.UNKNOWN &amp;&amp; poSalesInquiryController.SalesInquiry().getSalesInquiryRequirementsCount() &gt; 0) {</span>
 <span class="nc bnc" id="L360" title="All 2 branches missed.">                if (!JFXUtil.isObjectEqualTo(poSalesInquiryController.SalesInquiry().SalesInquiryRequimentsList(0).getCustomerGroup(), null, &quot;&quot;)) {</span>
 <span class="nc" id="L361">                    lnCustomerGroup = Integer.parseInt(poSalesInquiryController.SalesInquiry().SalesInquiryRequimentsList(0).getCustomerGroup());</span>
-                } else {
+<span class="nc" id="L362">                } else {</span>
 <span class="nc bnc" id="L363" title="All 2 branches missed.">                    if (poSalesInquiryController.SalesInquiry().getSalesInquiryRequirementsCount() &gt; 0) {</span>
 <span class="nc" id="L364">                        poSalesInquiryController.SalesInquiry().SalesInquiryRequimentsList(0).setCustomerGroup(String.valueOf(0));</span>
                     }
@@ -381,7 +381,7 @@ import ph.com.guanzongroup.cas.sls.status.BankApplicationStatus;
 <span class="nc" id="L381">        } catch (SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L382">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 <span class="nc" id="L383">            ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));</span>
-<span class="nc" id="L384">        }</span>
+        }
 <span class="nc" id="L385">    }</span>
 
 //    public void loadRecordBankApplications() {
@@ -491,15 +491,15 @@ import ph.com.guanzongroup.cas.sls.status.BankApplicationStatus;
 <span class="nc" id="L491">        JFXUtil.setKeyEventFilter(this::tableKeyEvents, tblViewTransDetails, tblViewRequirements, tblViewBankApplications);</span>
 <span class="nc" id="L492">        JFXUtil.adjustColumnForScrollbar(tblViewTransDetails, tblViewRequirements, tblViewBankApplications);  // need to use computed-size in min-width of the column to work</span>
 <span class="nc" id="L493">        JFXUtil.addCheckboxColumns(ModelRequirements_Detail.class, tblViewRequirements, disableRowCheckbox,</span>
-                (row, rowIndex, colIndex, newVal) -&gt; {
+<span class="nc" id="L494">                (row, rowIndex, colIndex, newVal) -&gt; {</span>
 <span class="nc" id="L495">                }, 1, 2);</span>
 <span class="nc" id="L496">    }</span>
 
     public void initLoadTable() {
 <span class="nc" id="L499">        loadTableDetail = new JFXUtil.ReloadableTableTask(</span>
-                tblViewTransDetails,
-                details_data,
-                () -&gt; {
+<span class="nc" id="L500">                tblViewTransDetails,</span>
+<span class="nc" id="L501">                details_data,</span>
+<span class="nc" id="L502">                () -&gt; {</span>
 <span class="nc" id="L503">                    pbEntered = false;</span>
 <span class="nc" id="L504">                    Platform.runLater(() -&gt; {</span>
                         int lnCtr;
@@ -521,7 +521,7 @@ import ph.com.guanzongroup.cas.sls.status.BankApplicationStatus;
 <span class="nc" id="L521">                                    lsModel = poSalesInquiryController.SalesInquiry().Detail(lnCtr).Inventory().Model().getDescription();</span>
 <span class="nc" id="L522">                                    lsModelVariant = &quot; &quot; + poSalesInquiryController.SalesInquiry().Detail(lnCtr).Inventory().Variant().getDescription();</span>
 <span class="nc" id="L523">                                    lsColor = &quot; &quot; + poSalesInquiryController.SalesInquiry().Detail(lnCtr).Inventory().Color().getDescription();</span>
-                                } else {
+<span class="nc" id="L524">                                } else {</span>
 <span class="nc bnc" id="L525" title="All 2 branches missed.">                                    if (poSalesInquiryController.SalesInquiry().Detail(lnCtr).Brand().getDescription() != null) {</span>
 <span class="nc" id="L526">                                        lsBrand = poSalesInquiryController.SalesInquiry().Detail(lnCtr).Brand().getDescription();</span>
                                     }
@@ -536,12 +536,12 @@ import ph.com.guanzongroup.cas.sls.status.BankApplicationStatus;
                                     }
                                 }
 <span class="nc" id="L538">                                lsDescription = lsModel</span>
-                                        + lsModelVariant
-                                        + lsColor;
+<span class="nc" id="L539">                                        + lsModelVariant</span>
+<span class="nc" id="L540">                                        + lsColor;</span>
 <span class="nc" id="L541">                                details_data.add(</span>
-                                        new ModelSalesInquiry_Detail(
+<span class="nc" id="L542">                                        new ModelSalesInquiry_Detail(</span>
 <span class="nc" id="L543">                                                String.valueOf(poSalesInquiryController.SalesInquiry().Detail(lnCtr).getPriority()),</span>
-                                                lsBrand,
+<span class="nc" id="L544">                                                lsBrand,</span>
 <span class="nc" id="L545">                                                lsDescription.trim().replaceAll(&quot;\\r?\\n&quot;, &quot; &quot;)</span>
                                         ));
 <span class="nc" id="L547">                                lsBrand = &quot;&quot;;</span>
@@ -558,7 +558,7 @@ import ph.com.guanzongroup.cas.sls.status.BankApplicationStatus;
 <span class="nc" id="L558">                                    pnDetail = tblViewTransDetails.getSelectionModel().getSelectedIndex();</span>
 <span class="nc" id="L559">                                    loadRecordDetail();</span>
                                 }
-                            } else {
+<span class="nc" id="L561">                            } else {</span>
                                 /* FOCUS ON THE ROW THAT pnRowDetail POINTS TO */
 <span class="nc" id="L563">                                JFXUtil.selectAndFocusRow(tblViewTransDetails, 0);</span>
 <span class="nc" id="L564">                                loadRecordDetail();</span>
@@ -567,13 +567,13 @@ import ph.com.guanzongroup.cas.sls.status.BankApplicationStatus;
 <span class="nc" id="L567">                        } catch (SQLException | GuanzonException | CloneNotSupportedException ex) {</span>
 <span class="nc" id="L568">                            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 <span class="nc" id="L569">                            ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));</span>
-<span class="nc" id="L570">                        }</span>
+                        }
 <span class="nc" id="L571">                    });</span>
 <span class="nc" id="L572">                });</span>
 <span class="nc" id="L573">        loadTableRequirements = new JFXUtil.ReloadableTableTask(</span>
-                tblViewRequirements,
-                requirements_data,
-                () -&gt; {
+<span class="nc" id="L574">                tblViewRequirements,</span>
+<span class="nc" id="L575">                requirements_data,</span>
+<span class="nc" id="L576">                () -&gt; {</span>
 <span class="nc" id="L577">                    Platform.runLater(() -&gt; {</span>
                         int lnCtr;
 <span class="nc" id="L579">                        requirements_data.clear();</span>
@@ -600,7 +600,7 @@ import ph.com.guanzongroup.cas.sls.status.BankApplicationStatus;
 <span class="nc" id="L600">                                    pnRequirements = tblViewRequirements.getSelectionModel().getSelectedIndex();</span>
                                 }
 <span class="nc" id="L602">                                loadRecordRequirements();</span>
-                            } else {
+<span class="nc" id="L603">                            } else {</span>
                                 /* FOCUS ON THE ROW THAT pnRowDetail POINTS TO */
 <span class="nc" id="L605">                                JFXUtil.selectAndFocusRow(tblViewRequirements, pnRequirements);</span>
 <span class="nc" id="L606">                                loadRecordRequirements();</span>
@@ -608,14 +608,14 @@ import ph.com.guanzongroup.cas.sls.status.BankApplicationStatus;
 <span class="nc" id="L608">                        } catch (SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L609">                            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 <span class="nc" id="L610">                            ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));</span>
-<span class="nc" id="L611">                        }</span>
+                        }
 <span class="nc" id="L612">                    });</span>
 <span class="nc" id="L613">                });</span>
 
 <span class="nc" id="L615">        loadTableBankApplications = new JFXUtil.ReloadableTableTask(</span>
-                tblViewBankApplications,
-                bankapplications_data,
-                () -&gt; {
+<span class="nc" id="L616">                tblViewBankApplications,</span>
+<span class="nc" id="L617">                bankapplications_data,</span>
+<span class="nc" id="L618">                () -&gt; {</span>
 <span class="nc" id="L619">                    Platform.runLater(() -&gt; {</span>
                         int lnCtr;
 <span class="nc" id="L621">                        bankapplications_data.clear();</span>
@@ -665,7 +665,7 @@ import ph.com.guanzongroup.cas.sls.status.BankApplicationStatus;
 <span class="nc" id="L665">                        } catch (SQLException | GuanzonException | CloneNotSupportedException ex) {</span>
 <span class="nc" id="L666">                            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 <span class="nc" id="L667">                            ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));</span>
-<span class="nc" id="L668">                        }</span>
+                        }
 <span class="nc" id="L669">                    });</span>
 <span class="nc" id="L670">                });</span>
 <span class="nc" id="L671">    }</span>
@@ -742,7 +742,7 @@ import ph.com.guanzongroup.cas.sls.status.BankApplicationStatus;
                     }
 <span class="nc" id="L743">                    break;</span>
                 default:
-                    break;
+<span class="nc" id="L745">                    break;</span>
             }
 
 <span class="nc bnc" id="L748" title="All 4 branches missed.">            switch (event.getCode()) {</span>
@@ -760,12 +760,12 @@ import ph.com.guanzongroup.cas.sls.status.BankApplicationStatus;
 <span class="nc" id="L760">        } catch (Exception ex) {</span>
 <span class="nc" id="L761">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 <span class="nc" id="L762">            ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));</span>
-<span class="nc" id="L763">        }</span>
+        }
 <span class="nc" id="L764">    }</span>
 
     private void initComboBoxes() {
 <span class="nc" id="L767">        JFXUtil.setComboBoxItems(new JFXUtil.Pairs&lt;&gt;(ClientType, cmbClientType), new JFXUtil.Pairs&lt;&gt;(PurchaseType, cmbPurchaseType),</span>
-                new JFXUtil.Pairs&lt;&gt;(CategoryType, cmbCategoryType), new JFXUtil.Pairs&lt;&gt;(CustomerGroup, cmbCustomerGroup));
+<span class="nc" id="L768">                new JFXUtil.Pairs&lt;&gt;(CategoryType, cmbCategoryType), new JFXUtil.Pairs&lt;&gt;(CustomerGroup, cmbCustomerGroup));</span>
 <span class="nc" id="L769">        JFXUtil.initComboBoxCellDesignColor(&quot;#FF8201&quot;, cmbClientType, cmbPurchaseType, cmbCategoryType, cmbCustomerGroup);</span>
 <span class="nc" id="L770">    }</span>
 
@@ -824,7 +824,7 @@ import ph.com.guanzongroup.cas.sls.status.BankApplicationStatus;
 <span class="nc" id="L824">        } catch (SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L825">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 <span class="nc" id="L826">            ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));</span>
-<span class="nc" id="L827">        }</span>
+        }
 <span class="nc" id="L828">    }</span>
 
     public void clearTextFields() {

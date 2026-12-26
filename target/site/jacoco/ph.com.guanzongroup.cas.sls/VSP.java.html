@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>VSP.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-sls</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.sls</a> &gt; <span class="el_source">VSP.java</span></div><h1>VSP.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.sls;
 
-import org.guanzon.appdriver.agent.ShowDialogFX;
-import org.guanzon.appdriver.agent.ShowMessageFX;
-import org.guanzon.appdriver.agent.services.Model;
-import org.guanzon.appdriver.agent.services.Transaction;
-import org.guanzon.appdriver.base.GuanzonException;
-import org.guanzon.appdriver.base.MiscUtil;
-import org.guanzon.appdriver.base.SQLUtil;
-import org.guanzon.appdriver.constant.EditMode;
-import org.guanzon.appdriver.constant.RecordStatus;
-import org.guanzon.appdriver.constant.UserRight;
-import org.guanzon.appdriver.iface.GValidator;
+import ph.com.guanzongroup.appdriver.agent.ShowDialogFX;
+import ph.com.guanzongroup.appdriver.agent.ShowMessageFX;
+import ph.com.guanzongroup.appdriver.agent.services.Model;
+import ph.com.guanzongroup.appdriver.agent.services.Transaction;
+import ph.com.guanzongroup.appdriver.base.GuanzonException;
+import ph.com.guanzongroup.appdriver.base.MiscUtil;
+import ph.com.guanzongroup.appdriver.base.SQLUtil;
+import ph.com.guanzongroup.appdriver.constant.EditMode;
+import ph.com.guanzongroup.appdriver.constant.RecordStatus;
+import ph.com.guanzongroup.appdriver.constant.UserRight;
+import ph.com.guanzongroup.appdriver.iface.GValidator;
 import ph.com.guanzongroup.cas.clt.controller.Client_Master;
 import ph.com.guanzongroup.cas.clt.services.ClientControllers;
 import ph.com.guanzongroup.cas.invx.Inventory;
@@ -69,7 +69,7 @@ import java.util.logging.Logger;
 <span class="nc" id="L69">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L70">            poJSON.put(&quot;message&quot;, MiscUtil.getException(ex));</span>
 <span class="nc" id="L71">            return poJSON;</span>
-<span class="nc" id="L72">        }</span>
+        }
 <span class="nc" id="L73">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L74">        return poJSON;</span>
     }
@@ -164,7 +164,7 @@ import java.util.logging.Logger;
 
 <span class="nc bnc" id="L165" title="All 2 branches missed.">        if (lbConfirm) {</span>
 <span class="nc" id="L166">            poJSON.put(&quot;message&quot;, &quot;Transaction cancelled successfully.&quot;);</span>
-        } else {
+<span class="nc" id="L167">        } else {</span>
 <span class="nc" id="L168">            poJSON.put(&quot;message&quot;, &quot;Transaction cancelled request submitted successfully.&quot;);</span>
         }
 
@@ -216,7 +216,7 @@ import java.util.logging.Logger;
 <span class="nc" id="L216">                lsTransStat += &quot;, &quot; + SQLUtil.toSQL(Character.toString(psTranStat.charAt(lnCtr)));</span>
             }
 <span class="nc" id="L218">            lsTransStat = &quot; AND a.cTranStat IN (&quot; + lsTransStat.substring(2) + &quot;)&quot;;</span>
-        } else {
+<span class="nc" id="L219">        } else {</span>
 <span class="nc" id="L220">            lsTransStat = &quot; AND a.cTranStat = &quot; + SQLUtil.toSQL(psTranStat);</span>
         }
 
@@ -229,10 +229,10 @@ import java.util.logging.Logger;
 <span class="nc bnc" id="L229" title="All 2 branches missed.">        if (!fsValue.isEmpty()) {</span>
 <span class="nc bnc" id="L230" title="All 2 branches missed.">            if (Master().getClientId() == null) {</span>
 <span class="nc" id="L231">                lsSQL = lsSQL + &quot; AND d.sCompnyNm LIKE &quot; + SQLUtil.toSQL(&quot;%&quot; + fsValue + &quot;%&quot;);</span>
-            } else {
+<span class="nc" id="L232">            } else {</span>
 <span class="nc" id="L233">                lsSQL = lsSQL + &quot; AND a.sClientID = &quot; + SQLUtil.toSQL(Master().getClientId());</span>
             }
-        } else {
+<span class="nc" id="L235">        } else {</span>
 <span class="nc" id="L236">            lsSQL = lsSQL + &quot; AND d.sCompnyNm LIKE &quot; + SQLUtil.toSQL(&quot;%&quot; + fsValue + &quot;%&quot;);</span>
         }
 
@@ -245,12 +245,12 @@ import java.util.logging.Logger;
 
 <span class="nc" id="L246">        lsSQL = lsSQL + &quot; GROUP BY a.sTransNox&quot;;</span>
 <span class="nc" id="L247">        poJSON = ShowDialogFX.Browse(poGRider,</span>
-                lsSQL,
-                fsValue,
-                &quot;Transaction Date»Transaction No»Customer Name»Branch&quot;,
-                &quot;a.dTransact»a.sTransNox»d.sCompnyNm»c.sBranchNm&quot;,
-                &quot;a.dTransact»a.sTransNox»d.sCompnyNm»ecsBranchNm&quot;,
-                1);
+<span class="nc" id="L248">                lsSQL,</span>
+<span class="nc" id="L249">                fsValue,</span>
+<span class="nc" id="L250">                &quot;Transaction Date»Transaction No»Customer Name»Branch&quot;,</span>
+<span class="nc" id="L251">                &quot;a.dTransact»a.sTransNox»d.sCompnyNm»c.sBranchNm&quot;,</span>
+<span class="nc" id="L252">                &quot;a.dTransact»a.sTransNox»d.sCompnyNm»ecsBranchNm&quot;,</span>
+<span class="nc" id="L253">                1);</span>
 
 <span class="nc bnc" id="L255" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L256">            return OpenTransaction((String) poJSON.get(&quot;sTransNox&quot;));</span>
@@ -271,7 +271,7 @@ import java.util.logging.Logger;
 <span class="nc" id="L271">                lsTransStat += &quot;, &quot; + SQLUtil.toSQL(Character.toString(psTranStat.charAt(lnCtr)));</span>
             }
 <span class="nc" id="L273">            lsTransStat = &quot; AND a.cTranStat IN (&quot; + lsTransStat.substring(2) + &quot;)&quot;;</span>
-        } else {
+<span class="nc" id="L274">        } else {</span>
 <span class="nc" id="L275">            lsTransStat = &quot; AND a.cTranStat = &quot; + SQLUtil.toSQL(psTranStat);</span>
         }
 
@@ -284,13 +284,13 @@ import java.util.logging.Logger;
 <span class="nc bnc" id="L284" title="All 2 branches missed.">        if (fsByCode) {</span>
 <span class="nc bnc" id="L285" title="All 2 branches missed.">            if (!fsValue.isEmpty()) {</span>
 <span class="nc" id="L286">                lsSQL = lsSQL + &quot; AND a.sTransNox = &quot; + SQLUtil.toSQL(fsValue);</span>
-            } else {
+<span class="nc" id="L287">            } else {</span>
 <span class="nc" id="L288">                lsSQL = lsSQL + &quot;  AND a.sTransNox LIKE '%' &quot;;</span>
             }
-        } else {
+<span class="nc" id="L290">        } else {</span>
 <span class="nc bnc" id="L291" title="All 2 branches missed.">            if (!fsValue.isEmpty()) {</span>
 <span class="nc" id="L292">                lsSQL = lsSQL + &quot; AND d.sCompnyNm LIKE &quot; + SQLUtil.toSQL(&quot;%&quot; + fsValue);</span>
-            } else {
+<span class="nc" id="L293">            } else {</span>
 <span class="nc" id="L294">                lsSQL = lsSQL + &quot; AND d.sCompnyNm LIKE '%'&quot;;</span>
             }
         }
@@ -303,13 +303,13 @@ import java.util.logging.Logger;
         }
 
 <span class="nc" id="L305">        lsSQL = lsSQL + &quot; GROUP BY a.sTransNox&quot;;</span>
-<span class="nc bnc" id="L306" title="All 2 branches missed.">        poJSON = ShowDialogFX.Browse(poGRider,</span>
-                lsSQL,
-                fsValue,
-                &quot;Transaction Date»Transaction No»Customer Name»Branch&quot;,
-                &quot;a.dTransact»a.sTransNox»d.sCompnyNm»c.sBranchNm&quot;,
-                &quot;a.dTransact»a.sTransNox»d.sCompnyNm»ecsBranchNm&quot;,
-                fsByCode ? 1 : 2);
+<span class="nc" id="L306">        poJSON = ShowDialogFX.Browse(poGRider,</span>
+<span class="nc" id="L307">                lsSQL,</span>
+<span class="nc" id="L308">                fsValue,</span>
+<span class="nc" id="L309">                &quot;Transaction Date»Transaction No»Customer Name»Branch&quot;,</span>
+<span class="nc" id="L310">                &quot;a.dTransact»a.sTransNox»d.sCompnyNm»c.sBranchNm&quot;,</span>
+<span class="nc" id="L311">                &quot;a.dTransact»a.sTransNox»d.sCompnyNm»ecsBranchNm&quot;,</span>
+<span class="nc bnc" id="L312" title="All 2 branches missed.">                fsByCode ? 1 : 2);</span>
 
 <span class="nc bnc" id="L314" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L315">            return OpenTransaction((String) poJSON.get(&quot;sTransNox&quot;));</span>

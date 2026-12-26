@@ -5,15 +5,15 @@
  */
 package ph.com.guanzongroup.cas.sls;
 
-import org.guanzon.appdriver.agent.ShowDialogFX;
-import org.guanzon.appdriver.agent.services.Model;
-import org.guanzon.appdriver.agent.services.Transaction;
-import org.guanzon.appdriver.base.GuanzonException;
-import org.guanzon.appdriver.base.MiscUtil;
-import org.guanzon.appdriver.base.SQLUtil;
-import org.guanzon.appdriver.constant.EditMode;
-import org.guanzon.appdriver.constant.RecordStatus;
-import org.guanzon.appdriver.constant.UserRight;
+import ph.com.guanzongroup.appdriver.agent.ShowDialogFX;
+import ph.com.guanzongroup.appdriver.agent.services.Model;
+import ph.com.guanzongroup.appdriver.agent.services.Transaction;
+import ph.com.guanzongroup.appdriver.base.GuanzonException;
+import ph.com.guanzongroup.appdriver.base.MiscUtil;
+import ph.com.guanzongroup.appdriver.base.SQLUtil;
+import ph.com.guanzongroup.appdriver.constant.EditMode;
+import ph.com.guanzongroup.appdriver.constant.RecordStatus;
+import ph.com.guanzongroup.appdriver.constant.UserRight;
 import ph.com.guanzongroup.cas.param.controller.*;
 import ph.com.guanzongroup.cas.param.services.ParamControllers;
 import org.json.simple.JSONObject;
@@ -292,7 +292,7 @@ import java.util.logging.Logger;
 <span class="nc" id="L292">                    lsTransStat += &quot;, &quot; + SQLUtil.toSQL(Character.toString(psTranStat.charAt(lnCtr)));</span>
                 }
 <span class="nc" id="L294">                lsTransStat = &quot; AND a.cTranStat IN (&quot; + lsTransStat.substring(2) + &quot;)&quot;;</span>
-            } else {
+<span class="nc" id="L295">            } else {</span>
 <span class="nc" id="L296">                lsTransStat = &quot; AND a.cTranStat = &quot; + SQLUtil.toSQL(psTranStat);</span>
             }
         }
@@ -306,12 +306,12 @@ import java.util.logging.Logger;
         }
 
 <span class="nc" id="L308">        poJSON = ShowDialogFX.Browse(poGRider,</span>
-                lsSQL,
-                &quot;&quot;,
-                &quot;Giveaway Code»Description»From Date»Thru Date&quot;,
-                &quot;sGAWayCde»sGAWayDsc»dFromDate»dThruDate&quot;,
-                &quot;a.sGAWayCde»a.sGAWayDsc»a.dFromDate»a.dThruDate&quot;,
-                0);
+<span class="nc" id="L309">                lsSQL,</span>
+<span class="nc" id="L310">                &quot;&quot;,</span>
+<span class="nc" id="L311">                &quot;Giveaway Code»Description»From Date»Thru Date&quot;,</span>
+<span class="nc" id="L312">                &quot;sGAWayCde»sGAWayDsc»dFromDate»dThruDate&quot;,</span>
+<span class="nc" id="L313">                &quot;a.sGAWayCde»a.sGAWayDsc»a.dFromDate»a.dThruDate&quot;,</span>
+<span class="nc" id="L314">                0);</span>
 
 <span class="nc bnc" id="L316" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L317">            return OpenTransaction((String) poJSON.get(&quot;sGAWayCde&quot;));</span>
@@ -341,7 +341,7 @@ import java.util.logging.Logger;
 <span class="nc" id="L341">                    lsTransStat += &quot;, &quot; + SQLUtil.toSQL(Character.toString(psTranStat.charAt(lnCtr)));</span>
                 }
 <span class="nc" id="L343">                lsTransStat = &quot; AND a.cTranStat IN (&quot; + lsTransStat.substring(2) + &quot;)&quot;;</span>
-            } else {
+<span class="nc" id="L344">            } else {</span>
 <span class="nc" id="L345">                lsTransStat = &quot; AND a.cTranStat = &quot; + SQLUtil.toSQL(psTranStat);</span>
             }
         }
@@ -354,13 +354,13 @@ import java.util.logging.Logger;
 <span class="nc" id="L354">            lsSQL = lsSQL + lsTransStat;</span>
         }
 
-<span class="nc bnc" id="L357" title="All 2 branches missed.">        poJSON = ShowDialogFX.Browse(poGRider,</span>
-                lsSQL,
-                &quot;&quot;,
-                &quot;Giveaway Code»Description»From Date»Thru Date&quot;,
-                &quot;sGAWayCde»sGAWayDsc»dFromDate»dThruDate&quot;,
-                &quot;a.sGAWayCde»a.sGAWayDsc»a.dFromDate»a.dThruDate&quot;,
-                byCode ? 0 : 1);
+<span class="nc" id="L357">        poJSON = ShowDialogFX.Browse(poGRider,</span>
+<span class="nc" id="L358">                lsSQL,</span>
+<span class="nc" id="L359">                &quot;&quot;,</span>
+<span class="nc" id="L360">                &quot;Giveaway Code»Description»From Date»Thru Date&quot;,</span>
+<span class="nc" id="L361">                &quot;sGAWayCde»sGAWayDsc»dFromDate»dThruDate&quot;,</span>
+<span class="nc" id="L362">                &quot;a.sGAWayCde»a.sGAWayDsc»a.dFromDate»a.dThruDate&quot;,</span>
+<span class="nc bnc" id="L363" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L365" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L366">            return OpenTransaction((String) poJSON.get(&quot;sGAWayCde&quot;));</span>
@@ -408,13 +408,13 @@ import java.util.logging.Logger;
 <span class="nc" id="L408">                                            + &quot; AND a.sIndstCdx = &quot; + SQLUtil.toSQL(Master().getIndustryId())</span>
                                             );
 <span class="nc" id="L410">        lsSQL = lsSQL + &quot; GROUP BY a.sStockIDx &quot;;</span>
-<span class="nc bnc" id="L411" title="All 2 branches missed.">        poJSON = ShowDialogFX.Browse(poGRider,</span>
-                lsSQL,
-                value,
-                &quot;Barcode»Description»Brand»Model»Variant»UOM&quot;,
-                &quot;sBarCodex»sDescript»xBrandNme»xModelNme»xVrntName»xMeasurNm&quot;,
-                &quot;a.sBarCodex»a.sDescript»IFNULL(b.sDescript, '')»IFNULL(c.sDescript, '')»IFNULL(f.sDescript, '')»IFNULL(e.sDescript, '')&quot;,
-                byCode ? 0 : 1);
+<span class="nc" id="L411">        poJSON = ShowDialogFX.Browse(poGRider,</span>
+<span class="nc" id="L412">                lsSQL,</span>
+<span class="nc" id="L413">                value,</span>
+<span class="nc" id="L414">                &quot;Barcode»Description»Brand»Model»Variant»UOM&quot;,</span>
+<span class="nc" id="L415">                &quot;sBarCodex»sDescript»xBrandNme»xModelNme»xVrntName»xMeasurNm&quot;,</span>
+<span class="nc" id="L416">                &quot;a.sBarCodex»a.sDescript»IFNULL(b.sDescript, '')»IFNULL(c.sDescript, '')»IFNULL(f.sDescript, '')»IFNULL(e.sDescript, '')&quot;,</span>
+<span class="nc bnc" id="L417" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L419" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L420">            String lsStockId = (String) poJSON.get(&quot;sStockIDx&quot;);</span>
@@ -600,14 +600,14 @@ import java.util.logging.Logger;
 <span class="nc" id="L600">            Model item = detail.next();</span>
 <span class="nc bnc" id="L601" title="All 4 branches missed.">            if (item.getValue(&quot;sStockIDx&quot;) == null || &quot;&quot;.equals(item.getValue(&quot;sStockIDx&quot;))) {</span>
 <span class="nc" id="L602">                detail.remove();</span>
-            } else {
+<span class="nc" id="L603">            } else {</span>
 <span class="nc bnc" id="L604" title="All 2 branches missed.">                if(item.getValue(&quot;cReversex&quot;) == &quot;+&quot;){</span>
 <span class="nc bnc" id="L605" title="All 2 branches missed.">                   if(!lbCheckActive){</span>
 <span class="nc" id="L606">                       lbCheckActive = true;</span>
                    }
                 }
             }
-<span class="nc" id="L610">        }</span>
+        }
 
         //Validate detail after removing all zero qty and empty stock Id
 <span class="nc bnc" id="L613" title="All 4 branches missed.">        if (getDetailCount() &lt;= 0 || !lbCheckActive) {</span>
@@ -660,7 +660,7 @@ import java.util.logging.Logger;
 <span class="nc" id="L660">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 <span class="nc" id="L661">            poJSON = setJSON(&quot;error&quot;, MiscUtil.getException(ex));</span>
 <span class="nc" id="L662">            return poJSON;</span>
-<span class="nc" id="L663">        }</span>
+        }
 
 <span class="nc" id="L665">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L666">        return poJSON;</span>
@@ -723,7 +723,7 @@ import java.util.logging.Logger;
 <span class="nc" id="L723">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 <span class="nc" id="L724">            poJSON = setJSON(&quot;error&quot;, MiscUtil.getException(ex));</span>
 <span class="nc" id="L725">            return poJSON;</span>
-<span class="nc" id="L726">        }</span>
+        }
 <span class="nc" id="L727">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L728">        return poJSON;</span>
     }
@@ -763,7 +763,7 @@ import java.util.logging.Logger;
 <span class="nc" id="L763">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 <span class="nc" id="L764">            poJSON = setJSON(&quot;error&quot;, MiscUtil.getException(ex));</span>
 <span class="nc" id="L765">            return poJSON;</span>
-<span class="nc" id="L766">        }</span>
+        }
 
 <span class="nc" id="L768">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L769">        return poJSON;</span>
@@ -899,7 +899,7 @@ import java.util.logging.Logger;
 <span class="nc bnc" id="L899" title="All 4 branches missed.">                    if (loRS.getString(&quot;sModified&quot;) != null &amp;&amp; !&quot;&quot;.equals(loRS.getString(&quot;sModified&quot;))) {</span>
 <span class="nc bnc" id="L900" title="All 2 branches missed.">                        if (loRS.getString(&quot;sModified&quot;).length() &gt; 10) {</span>
 <span class="nc" id="L901">                            lsEntry = getSysUser(poGRider.Decrypt(loRS.getString(&quot;sModified&quot;)));</span>
-                        } else {
+<span class="nc" id="L902">                        } else {</span>
 <span class="nc" id="L903">                            lsEntry = getSysUser(loRS.getString(&quot;sModified&quot;));</span>
                         }
                         // Get the LocalDateTime from your result set
@@ -913,7 +913,7 @@ import java.util.logging.Logger;
 <span class="nc" id="L913">        } catch (SQLException e) {</span>
 <span class="nc" id="L914">            poJSON = setJSON(&quot;error&quot;, e.getMessage());</span>
 <span class="nc" id="L915">            return poJSON;</span>
-<span class="nc" id="L916">        }</span>
+        }
 
 <span class="nc" id="L918">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L919">        poJSON.put(&quot;sCompnyNm&quot;, lsEntry);</span>
@@ -943,7 +943,7 @@ import java.util.logging.Logger;
 <span class="nc" id="L943">            MiscUtil.close(loRS);</span>
 <span class="nc" id="L944">        } catch (SQLException e) {</span>
 <span class="nc" id="L945">            poJSON = setJSON(&quot;error&quot;, e.getMessage());</span>
-<span class="nc" id="L946">        }</span>
+        }
 <span class="nc" id="L947">        return lsEntry;</span>
     }
 

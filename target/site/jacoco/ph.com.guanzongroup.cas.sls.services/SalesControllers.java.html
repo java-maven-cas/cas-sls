@@ -5,10 +5,10 @@ import ph.com.guanzongroup.cas.sls.SalesCommitment;
 import java.sql.SQLException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import org.guanzon.appdriver.base.GRiderCAS;
-import org.guanzon.appdriver.base.GuanzonException;
-import org.guanzon.appdriver.base.LogWrapper;
-import org.guanzon.appdriver.base.MiscUtil;
+import ph.com.guanzongroup.appdriver.base.GRiderCAS;
+import ph.com.guanzongroup.appdriver.base.GuanzonException;
+import ph.com.guanzongroup.appdriver.base.LogWrapper;
+import ph.com.guanzongroup.appdriver.base.MiscUtil;
 import ph.com.guanzongroup.cas.sls.SalesInquiry;
 import ph.com.guanzongroup.cas.sls.SalesInquirySources;
 import ph.com.guanzongroup.cas.sls.Salesman;
@@ -75,7 +75,7 @@ public class SalesControllers {
 <span class="nc" id="L75">        } catch (SQLException | GuanzonException ex) {</span>
             //as SalesControllers: logged, and the controller is returned anyway
 <span class="nc" id="L77">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
-<span class="nc" id="L78">        }</span>
+        }
 <span class="nc" id="L79">        return loController;</span>
     }
 
@@ -92,7 +92,7 @@ public class SalesControllers {
 <span class="nc" id="L92">        } catch (SQLException | GuanzonException ex) {</span>
             //as SalesControllers: logged, and the controller is returned anyway
 <span class="nc" id="L94">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
-<span class="nc" id="L95">        }</span>
+        }
 <span class="nc" id="L96">        return loController;</span>
     }
 
@@ -122,7 +122,7 @@ public class SalesControllers {
 <span class="nc" id="L122">        } catch (SQLException | GuanzonException ex) {</span>
             //as SalesControllers: logged, and the controller is returned anyway
 <span class="nc" id="L124">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
-<span class="nc" id="L125">        }</span>
+        }
 <span class="nc" id="L126">        return loController;</span>
     }
 
@@ -139,7 +139,7 @@ public class SalesControllers {
 <span class="nc" id="L139">        } catch (SQLException | GuanzonException ex) {</span>
             //as SalesControllers: logged, and the controller is returned anyway
 <span class="nc" id="L141">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
-<span class="nc" id="L142">        }</span>
+        }
 <span class="nc" id="L143">        return loController;</span>
     }
 
@@ -169,7 +169,7 @@ public class SalesControllers {
 <span class="nc" id="L169">        } catch (SQLException | GuanzonException ex) {</span>
             //as SalesControllers: logged, and the controller is returned anyway
 <span class="nc" id="L171">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
-<span class="nc" id="L172">        }</span>
+        }
 <span class="nc" id="L173">        return loController;</span>
     }
 

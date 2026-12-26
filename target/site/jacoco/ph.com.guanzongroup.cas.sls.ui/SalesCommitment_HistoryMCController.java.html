@@ -4,9 +4,9 @@
  */
 package ph.com.guanzongroup.cas.sls.ui;
 
-import org.guanzon.appdriver.agent.screen.ScreenFooter;
-import org.guanzon.appdriver.agent.screen.ScreenAccess;
-import org.guanzon.appdriver.agent.screen.ScreenInterface;
+import ph.com.guanzongroup.appdriver.agent.screen.ScreenFooter;
+import ph.com.guanzongroup.appdriver.agent.screen.ScreenAccess;
+import ph.com.guanzongroup.appdriver.agent.screen.ScreenInterface;
 import ph.com.guanzongroup.cas.sls.ui.utility.CustomCommonUtil;
 import ph.com.guanzongroup.cas.sls.ui.utility.JFXUtil;
 import java.net.URL;
@@ -35,15 +35,15 @@ import static javafx.scene.input.KeyCode.UP;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
-import org.guanzon.appdriver.agent.ShowMessageFX;
-import org.guanzon.appdriver.base.CommonUtils;
-import org.guanzon.appdriver.base.GuanzonException;
-import org.guanzon.appdriver.base.MiscUtil;
-import org.guanzon.appdriver.base.SQLUtil;
-import org.guanzon.appdriver.constant.EditMode;
+import ph.com.guanzongroup.appdriver.agent.ShowMessageFX;
+import ph.com.guanzongroup.appdriver.base.CommonUtils;
+import ph.com.guanzongroup.appdriver.base.GuanzonException;
+import ph.com.guanzongroup.appdriver.base.MiscUtil;
+import ph.com.guanzongroup.appdriver.base.SQLUtil;
+import ph.com.guanzongroup.appdriver.constant.EditMode;
 import java.util.concurrent.atomic.AtomicReference;
 import javax.script.ScriptException;
-import org.guanzon.appdriver.base.GRiderCAS;
+import ph.com.guanzongroup.appdriver.base.GRiderCAS;
 import org.json.simple.JSONObject;
 import ph.com.guanzongroup.cas.sls.SalesCommitment;
 import ph.com.guanzongroup.cas.sls.ui.SalesScreenControllers;
@@ -139,7 +139,7 @@ import ph.com.guanzongroup.cas.sls.ui.model.ModelSalesInquiry_Detail;
 <span class="nc" id="L139">            JFXUtil.initKeyClickObject(apMainAnchor, lastFocusedTextField, previousSearchedTextField); // for btnSearch Reference</span>
 <span class="nc" id="L140">        } catch (SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L141">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
-<span class="nc" id="L142">        }</span>
+        }
 <span class="nc" id="L143">    }</span>
 
     @Override
@@ -185,7 +185,7 @@ import ph.com.guanzongroup.cas.sls.ui.model.ModelSalesInquiry_Detail;
                     case &quot;btnClose&quot;:
 <span class="nc bnc" id="L186" title="All 2 branches missed.">                        if (ShowMessageFX.OkayCancel(null, &quot;Close Tab&quot;, &quot;Are you sure you want to close this Tab?&quot;) == true) {</span>
 <span class="nc" id="L187">                            closeScreen(apMainAnchor);</span>
-                        } else {
+<span class="nc" id="L188">                        } else {</span>
 <span class="nc" id="L189">                            return;</span>
                         }
                         break;
@@ -222,7 +222,7 @@ import ph.com.guanzongroup.cas.sls.ui.model.ModelSalesInquiry_Detail;
 <span class="nc" id="L222">                        } catch (Exception ex) {</span>
 <span class="nc" id="L223">                            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 <span class="nc" id="L224">                            ShowMessageFX.Error(MiscUtil.getException(ex), pxeModuleName, null);</span>
-<span class="nc" id="L225">                        }</span>
+                        }
 <span class="nc" id="L226">                        break;</span>
                     case &quot;btnRetrieve&quot;:
 <span class="nc" id="L228">                        retrieveSalesInquiry();</span>
@@ -252,7 +252,7 @@ import ph.com.guanzongroup.cas.sls.ui.model.ModelSalesInquiry_Detail;
 <span class="nc" id="L252">        } catch (CloneNotSupportedException | SQLException | GuanzonException | ScriptException ex) {</span>
 <span class="nc" id="L253">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 <span class="nc" id="L254">            ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));</span>
-<span class="nc" id="L255">        }</span>
+        }
 <span class="nc" id="L256">    }</span>
 
     public void retrieveSalesInquiry() {
@@ -261,12 +261,12 @@ import ph.com.guanzongroup.cas.sls.ui.model.ModelSalesInquiry_Detail;
 <span class="nc" id="L261">            poJSON = poController.loadSalesInquiryList(tfClient.getText());</span>
 <span class="nc bnc" id="L262" title="All 2 branches missed.">            if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
 <span class="nc" id="L263">                ShowMessageFX.Warning(null, pxeModuleName, (String) poJSON.get(&quot;message&quot;));</span>
-            } else {
+<span class="nc" id="L264">            } else {</span>
 <span class="nc" id="L265">                loadTableMain.reload();</span>
             }
 <span class="nc" id="L267">        } catch (SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L268">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
-<span class="nc" id="L269">        }</span>
+        }
 <span class="nc" id="L270">    }</span>
 
     public void loadRecordMaster() {
@@ -316,7 +316,7 @@ import ph.com.guanzongroup.cas.sls.ui.model.ModelSalesInquiry_Detail;
 <span class="nc" id="L316">        } catch (SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L317">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 <span class="nc" id="L318">            ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));</span>
-<span class="nc" id="L319">        }</span>
+        }
 <span class="nc" id="L320">    }</span>
 
     public void loadRecordDetail() {
@@ -333,7 +333,7 @@ import ph.com.guanzongroup.cas.sls.ui.model.ModelSalesInquiry_Detail;
 <span class="nc" id="L333">        } catch (SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L334">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 <span class="nc" id="L335">            ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));</span>
-<span class="nc" id="L336">        }</span>
+        }
 <span class="nc" id="L337">    }</span>
 
     private String getClientType(int index) {
@@ -394,9 +394,9 @@ import ph.com.guanzongroup.cas.sls.ui.model.ModelSalesInquiry_Detail;
 
     public void initLoadTable() {
 <span class="nc" id="L396">        loadTableDetail = new JFXUtil.ReloadableTableTask(</span>
-                tblViewDetailList,
-                details_data,
-                () -&gt; {
+<span class="nc" id="L397">                tblViewDetailList,</span>
+<span class="nc" id="L398">                details_data,</span>
+<span class="nc" id="L399">                () -&gt; {</span>
 <span class="nc" id="L400">                    Platform.runLater(() -&gt; {</span>
                         int lnCtr;
 <span class="nc" id="L402">                        details_data.clear();</span>
@@ -418,16 +418,16 @@ import ph.com.guanzongroup.cas.sls.ui.model.ModelSalesInquiry_Detail;
 <span class="nc" id="L418">                                    lsModelVariant = poController.Detail(lnCtr).Inventory().Variant().getDescription();</span>
 <span class="nc" id="L419">                                    lsColor = poController.Detail(lnCtr).Inventory().Color().getDescription();</span>
                                 }
-<span class="nc bnc" id="L421" title="All 8 branches missed.">                                lsDescription = (lsBrand == null ? &quot;&quot; : lsBrand)</span>
-                                        + (lsModel == null ? &quot;&quot; : &quot; &quot; + lsModel)
-                                        + (lsModelVariant == null ? &quot;&quot; : &quot; &quot; + lsModelVariant)
-                                        + (lsColor == null ? &quot;&quot; : &quot; &quot; + lsColor);
+<span class="nc bnc" id="L421" title="All 2 branches missed.">                                lsDescription = (lsBrand == null ? &quot;&quot; : lsBrand)</span>
+<span class="nc bnc" id="L422" title="All 2 branches missed.">                                        + (lsModel == null ? &quot;&quot; : &quot; &quot; + lsModel)</span>
+<span class="nc bnc" id="L423" title="All 2 branches missed.">                                        + (lsModelVariant == null ? &quot;&quot; : &quot; &quot; + lsModelVariant)</span>
+<span class="nc bnc" id="L424" title="All 2 branches missed.">                                        + (lsColor == null ? &quot;&quot; : &quot; &quot; + lsColor);</span>
 <span class="nc bnc" id="L425" title="All 2 branches missed.">                                if (!poController.Detail(lnCtr).isReversed()) {</span>
 <span class="nc" id="L426">                                    continue;</span>
                                 }
 <span class="nc" id="L428">                                lnRowCount += 1;</span>
 <span class="nc" id="L429">                                details_data.add(</span>
-                                        new ModelSalesCommitment_Detail(
+<span class="nc" id="L430">                                        new ModelSalesCommitment_Detail(</span>
 <span class="nc" id="L431">                                                String.valueOf(lnRowCount),</span>
 <span class="nc" id="L432">                                                lsDescription.trim().replaceAll(&quot;\\r?\\n&quot;, &quot; &quot;),</span>
 <span class="nc" id="L433">                                                String.valueOf(poController.Detail(lnCtr).getUnitPrice()),</span>
@@ -449,8 +449,8 @@ import ph.com.guanzongroup.cas.sls.ui.model.ModelSalesInquiry_Detail;
 <span class="nc" id="L449">                                    int lnRow = Integer.parseInt(details_data.get(0).getIndex06());</span>
 <span class="nc" id="L450">                                    pnDetail = lnRow;</span>
 <span class="nc" id="L451">                                    loadRecordDetail();</span>
-<span class="nc" id="L452">                                }</span>
-                            } else {
+                                }
+<span class="nc" id="L453">                            } else {</span>
                                 /* FOCUS ON THE ROW THAT pnDetailBIR POINTS TO */
 <span class="nc" id="L455">                                JFXUtil.selectAndFocusRow(tblViewDetailList, lnTempRow);</span>
 <span class="nc" id="L456">                                int lnRow = Integer.parseInt(details_data.get(tblViewDetailList.getSelectionModel().getSelectedIndex()).getIndex06());</span>
@@ -461,7 +461,7 @@ import ph.com.guanzongroup.cas.sls.ui.model.ModelSalesInquiry_Detail;
 <span class="nc" id="L461">                        } catch (SQLException | GuanzonException | CloneNotSupportedException ex) {</span>
 <span class="nc" id="L462">                            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 <span class="nc" id="L463">                            ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));</span>
-<span class="nc" id="L464">                        }</span>
+                        }
 <span class="nc" id="L465">                    });</span>
 <span class="nc" id="L466">                });</span>
 
@@ -484,7 +484,7 @@ import ph.com.guanzongroup.cas.sls.ui.model.ModelSalesInquiry_Detail;
 <span class="nc" id="L484">                {poController.Detail(pnDetail).getQuantity(), tfQuantity},}, tfQuantity); // default</span>
 <span class="nc" id="L485">        } catch (SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L486">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
-<span class="nc" id="L487">        }</span>
+        }
 <span class="nc" id="L488">    }</span>
 
     private void txtField_KeyPressed(KeyEvent event) {
@@ -528,7 +528,7 @@ import ph.com.guanzongroup.cas.sls.ui.model.ModelSalesInquiry_Detail;
 <span class="nc" id="L528">        } catch (GuanzonException | SQLException | CloneNotSupportedException | ScriptException ex) {</span>
 <span class="nc" id="L529">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 <span class="nc" id="L530">            ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));</span>
-<span class="nc" id="L531">        }</span>
+        }
 <span class="nc" id="L532">    }</span>
 
     public void initDatePickers() {
@@ -569,7 +569,7 @@ import ph.com.guanzongroup.cas.sls.ui.model.ModelSalesInquiry_Detail;
 <span class="nc" id="L569">        } catch (Exception ex) {</span>
 <span class="nc" id="L570">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 <span class="nc" id="L571">            ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));</span>
-<span class="nc" id="L572">        }</span>
+        }
 <span class="nc" id="L573">    }</span>
 
     public void clearTextFields() {

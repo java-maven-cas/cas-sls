@@ -16,18 +16,18 @@ import java.util.logging.Logger;
 import javax.sql.rowset.CachedRowSet;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.data.JRMapCollectionDataSource;
-import org.guanzon.appdriver.agent.ActionAuthManager;
-import org.guanzon.appdriver.agent.ShowDialogFX;
-import org.guanzon.appdriver.agent.ShowMessageFX;
-import org.guanzon.appdriver.agent.services.Model;
-import org.guanzon.appdriver.agent.services.Transaction;
-import org.guanzon.appdriver.base.GuanzonException;
-import org.guanzon.appdriver.base.MiscUtil;
-import org.guanzon.appdriver.base.SQLUtil;
-import org.guanzon.appdriver.constant.EditMode;
-import org.guanzon.appdriver.constant.RecordStatus;
-import org.guanzon.appdriver.constant.UserRight;
-import org.guanzon.appdriver.iface.GValidator;
+import ph.com.guanzongroup.appdriver.agent.ActionAuthManager;
+import ph.com.guanzongroup.appdriver.agent.ShowDialogFX;
+import ph.com.guanzongroup.appdriver.agent.ShowMessageFX;
+import ph.com.guanzongroup.appdriver.agent.services.Model;
+import ph.com.guanzongroup.appdriver.agent.services.Transaction;
+import ph.com.guanzongroup.appdriver.base.GuanzonException;
+import ph.com.guanzongroup.appdriver.base.MiscUtil;
+import ph.com.guanzongroup.appdriver.base.SQLUtil;
+import ph.com.guanzongroup.appdriver.constant.EditMode;
+import ph.com.guanzongroup.appdriver.constant.RecordStatus;
+import ph.com.guanzongroup.appdriver.constant.UserRight;
+import ph.com.guanzongroup.appdriver.iface.GValidator;
 import ph.com.guanzongroup.cas.clt.controller.AP_Client_Master;
 import ph.com.guanzongroup.cas.clt.services.ClientControllers;
 import ph.com.guanzongroup.cas.invx.InventoryBrowse;
@@ -464,7 +464,7 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc" id="L464">                        lsCondition = lsCondition + &quot;, &quot; + SQLUtil.toSQL(Character.toString(this.psTranStat.charAt(lnCtr)));</span>
                     }
 <span class="nc" id="L466">                    lsCondition = &quot;cTranStat IN (&quot; + lsCondition.substring(2) + &quot;)&quot;;</span>
-                } else {
+<span class="nc" id="L467">                } else {</span>
 <span class="nc" id="L468">                    lsCondition = &quot;cTranStat = &quot; + SQLUtil.toSQL(this.psTranStat);</span>
                 }
 <span class="nc" id="L470">                lsSQL = MiscUtil.addCondition(lsSQL, lsCondition);</span>
@@ -475,13 +475,13 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
             }
 
 <span class="nc" id="L477">            lsSQL = lsSQL + &quot; GROUP BY a.sPromIDxx &quot;;</span>
-<span class="nc bnc" id="L478" title="All 4 branches missed.">            poJSON = ShowDialogFX.Search(poGRider,</span>
-                    lsSQL,
-                    value,
-                    &quot;Promo ID»sPromDesc»Date»From Date»Thru Date&quot;,
-                    &quot;a.sPromIDxx»a.sPromDesc»a.dTransact»a.dFromDate»a.dThruDate&quot;,
-                    &quot;a.sPromIDxx»a.sPromDesc»a.dTransact»a.dFromDate»a.dThruDate&quot;,
-                    byExact ? (byCode ? 0 : 1) : 2);
+<span class="nc" id="L478">            poJSON = ShowDialogFX.Search(poGRider,</span>
+<span class="nc" id="L479">                    lsSQL,</span>
+<span class="nc" id="L480">                    value,</span>
+<span class="nc" id="L481">                    &quot;Promo ID»sPromDesc»Date»From Date»Thru Date&quot;,</span>
+<span class="nc" id="L482">                    &quot;a.sPromIDxx»a.sPromDesc»a.dTransact»a.dFromDate»a.dThruDate&quot;,</span>
+<span class="nc" id="L483">                    &quot;a.sPromIDxx»a.sPromDesc»a.dTransact»a.dFromDate»a.dThruDate&quot;,</span>
+<span class="nc bnc" id="L484" title="All 4 branches missed.">                    byExact ? (byCode ? 0 : 1) : 2);</span>
 
 <span class="nc bnc" id="L486" title="All 2 branches missed.">            if (poJSON != null) {</span>
 <span class="nc bnc" id="L487" title="All 2 branches missed.">                if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
@@ -554,7 +554,7 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc" id="L554">                loDetail.updateRecord();</span>
 
 <span class="nc" id="L556">                paSalesPromotionProvince.add(loDetail);</span>
-<span class="nc" id="L557">            }</span>
+            }
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -579,7 +579,7 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc" id="L579">                loDetail.updateRecord();</span>
 
 <span class="nc" id="L581">                paSalesPromotionBranchArea.add(loDetail);</span>
-<span class="nc" id="L582">            }</span>
+            }
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -604,7 +604,7 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc" id="L604">                loDetail.updateRecord();</span>
 
 <span class="nc" id="L606">                paSalesPromotionBrand.add(loDetail);</span>
-<span class="nc" id="L607">            }</span>
+            }
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -629,7 +629,7 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc" id="L629">                loDetail.updateRecord();</span>
 
 <span class="nc" id="L631">                paSalesPromotionModel.add(loDetail);</span>
-<span class="nc" id="L632">            }</span>
+            }
         }
         ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////
         //Open Model Exception
@@ -653,7 +653,7 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc" id="L653">                loDetail.updateRecord();</span>
 
 <span class="nc" id="L655">                paSalesPromotionModelException.add(loDetail);</span>
-<span class="nc" id="L656">            }</span>
+            }
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -678,7 +678,7 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc" id="L678">                loDetail.updateRecord();</span>
 
 <span class="nc" id="L680">                paSalesPromotionGiveAwayItem.add(loDetail);</span>
-<span class="nc" id="L681">            }</span>
+            }
         }///////////////////////////////////////////////////////////////////////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -818,7 +818,7 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc" id="L818">            Model_Sales_Promotion_Province loDetail = (Model_Sales_Promotion_Province) paSalesPromotionProvince.get(lnCtr);</span>
 <span class="nc bnc" id="L819" title="All 4 branches missed.">            if (loDetail.getProvinceID() == null || loDetail.getProvinceID().isEmpty()) {</span>
 <span class="nc" id="L820">                paSalesPromotionProvince.remove(lnCtr);</span>
-<span class="nc" id="L821">                continue;</span>
+                continue;
             }
         }
 <span class="nc bnc" id="L824" title="All 2 branches missed.">        for (int lnCtr = 0; lnCtr &lt; paSalesPromotionProvince.size(); lnCtr++) {</span>
@@ -833,7 +833,7 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc" id="L833">            Model_Sales_Promotion_Branch_Area loDetail = (Model_Sales_Promotion_Branch_Area) paSalesPromotionBranchArea.get(lnCtr);</span>
 <span class="nc bnc" id="L834" title="All 4 branches missed.">            if (loDetail.getAreaCode() == null || loDetail.getAreaCode().isEmpty()) {</span>
 <span class="nc" id="L835">                paSalesPromotionBranchArea.remove(lnCtr);</span>
-<span class="nc" id="L836">                continue;</span>
+                continue;
             }
         }
 
@@ -850,7 +850,7 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc" id="L850">            Model_Sales_Promotion_Brand loDetail = (Model_Sales_Promotion_Brand) paSalesPromotionBrand.get(lnCtr);</span>
 <span class="nc bnc" id="L851" title="All 4 branches missed.">            if (loDetail.getBrandID() == null || loDetail.getBrandID().isEmpty()) {</span>
 <span class="nc" id="L852">                paSalesPromotionBrand.remove(lnCtr);</span>
-<span class="nc" id="L853">                continue;</span>
+                continue;
             }
         }
 
@@ -866,7 +866,7 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc" id="L866">            Model_Sales_Promotion_Model loDetail = (Model_Sales_Promotion_Model) paSalesPromotionModel.get(lnCtr);</span>
 <span class="nc bnc" id="L867" title="All 4 branches missed.">            if (loDetail.getModelID() == null || loDetail.getModelID().isEmpty()) {</span>
 <span class="nc" id="L868">                paSalesPromotionModel.remove(lnCtr);</span>
-<span class="nc" id="L869">                continue;</span>
+                continue;
             }
         }
 <span class="nc bnc" id="L872" title="All 2 branches missed.">        for (int lnCtr = 0; lnCtr &lt; paSalesPromotionModel.size(); lnCtr++) {</span>
@@ -881,7 +881,7 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc" id="L881">            Model_Sales_Promotion_Model_Exception loDetail = (Model_Sales_Promotion_Model_Exception) paSalesPromotionModelException.get(lnCtr);</span>
 <span class="nc bnc" id="L882" title="All 4 branches missed.">            if (loDetail.getModelID() == null || loDetail.getModelID().isEmpty()) {</span>
 <span class="nc" id="L883">                paSalesPromotionModelException.remove(lnCtr);</span>
-<span class="nc" id="L884">                continue;</span>
+                continue;
             }
         }
 <span class="nc bnc" id="L887" title="All 2 branches missed.">        for (int lnCtr = 0; lnCtr &lt; paSalesPromotionModelException.size(); lnCtr++) {</span>
@@ -896,7 +896,7 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc" id="L896">            Model_Sales_Promotion_GiveAway_Item loDetail = (Model_Sales_Promotion_GiveAway_Item) paSalesPromotionGiveAwayItem.get(lnCtr);</span>
 <span class="nc bnc" id="L897" title="All 4 branches missed.">            if (loDetail.getStockID() == null || loDetail.getStockID().isEmpty()) {</span>
 <span class="nc" id="L898">                paSalesPromotionGiveAwayItem.remove(lnCtr);</span>
-<span class="nc" id="L899">                continue;</span>
+                continue;
             }
         }
 <span class="nc bnc" id="L902" title="All 2 branches missed.">        for (int lnCtr = 0; lnCtr &lt; paSalesPromotionGiveAwayItem.size(); lnCtr++) {</span>
@@ -937,7 +937,7 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc bnc" id="L937" title="All 2 branches missed.">        if (!pbWthParent) {</span>
 <span class="nc" id="L938">            poGRider.beginTrans((String) poEvent.get(&quot;event&quot;),</span>
 <span class="nc" id="L939">                    poMaster.getTable(),</span>
-                    SOURCE_CODE,
+<span class="nc" id="L940">                    SOURCE_CODE,</span>
 <span class="nc" id="L941">                    String.valueOf(poMaster.getValue(1)));</span>
         }
 
@@ -1040,7 +1040,7 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
                     }
                 }
 
-            } else {
+<span class="nc" id="L1043">            } else {</span>
 <span class="nc" id="L1044">                poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L1045">                poJSON.put(&quot;message&quot;, &quot;Edit mode is not allowed to save transaction.&quot;);</span>
 <span class="nc" id="L1046">                return poJSON;</span>
@@ -1214,9 +1214,9 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 
 <span class="nc" id="L1215">        poJSON = statusChange(poMaster.getTable(),</span>
 <span class="nc" id="L1216">                (String) poMaster.getValue(&quot;sPromIDxx&quot;),</span>
-                &quot;&quot;,
-                SalesPromotionStatus.CONFIRMED,
-                false, true);
+<span class="nc" id="L1217">                &quot;&quot;,</span>
+<span class="nc" id="L1218">                SalesPromotionStatus.CONFIRMED,</span>
+<span class="nc" id="L1219">                false, true);</span>
 <span class="nc bnc" id="L1220" title="All 2 branches missed.">        if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
 <span class="nc" id="L1221">            poGRider.rollbackTrans();</span>
 <span class="nc" id="L1222">            return poJSON;</span>
@@ -1257,9 +1257,9 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 
 <span class="nc" id="L1258">        poJSON = statusChange(poMaster.getTable(),</span>
 <span class="nc" id="L1259">                (String) poMaster.getValue(&quot;sPromIDxx&quot;),</span>
-                &quot;&quot;,
-                SalesPromotionStatus.CANCELLED,
-                false, true);
+<span class="nc" id="L1260">                &quot;&quot;,</span>
+<span class="nc" id="L1261">                SalesPromotionStatus.CANCELLED,</span>
+<span class="nc" id="L1262">                false, true);</span>
 <span class="nc bnc" id="L1263" title="All 2 branches missed.">        if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
 <span class="nc" id="L1264">            poGRider.rollbackTrans();</span>
 <span class="nc" id="L1265">            return poJSON;</span>
@@ -1299,9 +1299,9 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 
 <span class="nc" id="L1300">        poJSON = statusChange(poMaster.getTable(),</span>
 <span class="nc" id="L1301">                (String) poMaster.getValue(&quot;sPromIDxx&quot;),</span>
-                &quot;VoidTransaction&quot;,
-                SalesPromotionStatus.VOID,
-                false, true);
+<span class="nc" id="L1302">                &quot;VoidTransaction&quot;,</span>
+<span class="nc" id="L1303">                SalesPromotionStatus.VOID,</span>
+<span class="nc" id="L1304">                false, true);</span>
 <span class="nc bnc" id="L1305" title="All 2 branches missed.">        if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
 <span class="nc" id="L1306">            poGRider.rollbackTrans();</span>
 <span class="nc" id="L1307">            return poJSON;</span>
@@ -1330,7 +1330,7 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc" id="L1330">                    lsCondition = lsCondition + &quot;, &quot; + SQLUtil.toSQL(Character.toString(this.psTranStat.charAt(lnCtr)));</span>
                 }
 <span class="nc" id="L1332">                lsCondition = &quot;cTranStat IN (&quot; + lsCondition.substring(2) + &quot;)&quot;;</span>
-            } else {
+<span class="nc" id="L1333">            } else {</span>
 <span class="nc" id="L1334">                lsCondition = &quot;cTranStat = &quot; + SQLUtil.toSQL(this.psTranStat);</span>
             }
 <span class="nc" id="L1336">            lsSQL = MiscUtil.addCondition(lsSQL, lsCondition);</span>
@@ -1341,8 +1341,8 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
         }
 <span class="nc" id="L1342">        ResultSet loRS = poGRider.executeQuery(lsSQL);</span>
 
-<span class="nc bnc" id="L1344" title="All 2 branches missed.">        if (MiscUtil.RecordCount(loRS)</span>
-                &lt;= 0) {
+<span class="nc" id="L1344">        if (MiscUtil.RecordCount(loRS)</span>
+<span class="nc bnc" id="L1345" title="All 2 branches missed.">                &lt;= 0) {</span>
 <span class="nc" id="L1346">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L1347">            poJSON.put(&quot;message&quot;, &quot;No record found.&quot;);</span>
 <span class="nc" id="L1348">            return poJSON;</span>
@@ -1355,14 +1355,14 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 
 <span class="nc bnc" id="L1356" title="All 2 branches missed.">            if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
 <span class="nc" id="L1357">                paMaster.add((Model) loSalesPromotion);</span>
-            } else {
+<span class="nc" id="L1358">            } else {</span>
 <span class="nc" id="L1359">                return poJSON;</span>
             }
-<span class="nc" id="L1361">        }</span>
+        }
 
 <span class="nc" id="L1363">        poJSON = new JSONObject();</span>
 <span class="nc" id="L1364">        poJSON.put(</span>
-                &quot;result&quot;, &quot;success&quot;);
+<span class="nc" id="L1365">                &quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L1366">        return poJSON;</span>
     }
 
@@ -1392,9 +1392,9 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 
 <span class="nc" id="L1393">        poJSON = statusChange(poMaster.getTable(),</span>
 <span class="nc" id="L1394">                (String) poMaster.getValue(&quot;sPromIDxx&quot;),</span>
-                &quot;PostTransaction&quot;,
-                SalesPromotionStatus.POSTED,
-                false, true);
+<span class="nc" id="L1395">                &quot;PostTransaction&quot;,</span>
+<span class="nc" id="L1396">                SalesPromotionStatus.POSTED,</span>
+<span class="nc" id="L1397">                false, true);</span>
 <span class="nc bnc" id="L1398" title="All 2 branches missed.">        if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
 <span class="nc" id="L1399">            poGRider.rollbackTrans();</span>
 <span class="nc" id="L1400">            return poJSON;</span>
@@ -1490,7 +1490,7 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc bnc" id="L1490" title="All 4 branches missed.">                    if (loRS.getString(&quot;sModified&quot;) != null &amp;&amp; !&quot;&quot;.equals(loRS.getString(&quot;sModified&quot;))) {</span>
 <span class="nc bnc" id="L1491" title="All 2 branches missed.">                        if (loRS.getString(&quot;sModified&quot;).length() &gt; 10) {</span>
 <span class="nc" id="L1492">                            lsEntry = getSysUser(poGRider.Decrypt(loRS.getString(&quot;sModified&quot;)));</span>
-                        } else {
+<span class="nc" id="L1493">                        } else {</span>
 <span class="nc" id="L1494">                            lsEntry = getSysUser(loRS.getString(&quot;sModified&quot;));</span>
 
                         }
@@ -1507,7 +1507,7 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc" id="L1507">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L1508">            poJSON.put(&quot;message&quot;, e.getMessage());</span>
 <span class="nc" id="L1509">            return poJSON;</span>
-<span class="nc" id="L1510">        }</span>
+        }
 
 <span class="nc" id="L1512">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L1513">        poJSON.put(&quot;sCompnyNm&quot;, lsEntry);</span>
@@ -1531,7 +1531,7 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc" id="L1531">        } catch (SQLException e) {</span>
 <span class="nc" id="L1532">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L1533">            poJSON.put(&quot;message&quot;, e.getMessage());</span>
-<span class="nc" id="L1534">        }</span>
+        }
 <span class="nc" id="L1535">        return lsEntry;</span>
     }
 
@@ -1678,11 +1678,11 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc bnc" id="L1678" title="All 2 branches missed.">            for (Object loModel : paSalesPromotionBrand) {</span>
 <span class="nc" id="L1679">                Model_Sales_Promotion_Brand lsValue = (Model_Sales_Promotion_Brand) loModel;</span>
 <span class="nc" id="L1680">                lsCondition += &quot;, &quot; + SQLUtil.toSQL(lsValue.Brand().getBrandId());</span>
-<span class="nc" id="L1681">            }</span>
+            }
         }
 <span class="nc bnc" id="L1683" title="All 2 branches missed.">        if (lsCondition != null) {</span>
 <span class="nc" id="L1684">            poJSON = loBrowse.searchRecordbyIndustryWCondition(value, byCode, psIndustryCode, &quot;b.sBrandIDx IN(&quot; + lsCondition.substring(2) + &quot;)&quot;);</span>
-        } else {
+<span class="nc" id="L1685">        } else {</span>
 <span class="nc" id="L1686">            poJSON = loBrowse.searchRecordbyIndustryWCondition(value, byCode, psIndustryCode, null);</span>
 
         }
@@ -1716,13 +1716,13 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc" id="L1716">                    getSalesPromotionModel(lnRow)</span>
 <span class="nc" id="L1717">                            .setModelID(</span>
 <span class="nc" id="L1718">                                    loBrowse.getModel().getModelId());</span>
-                } else {
+<span class="nc" id="L1719">                } else {</span>
 <span class="nc" id="L1720">                    getSalesPromotionModel(</span>
 <span class="nc" id="L1721">                            getCountSalesPromotionModel() + 1)</span>
 <span class="nc" id="L1722">                            .setModelID(loBrowse.getModel().getModelId()</span>
                             );
                 }
-            } else { // keep adding into detail
+<span class="nc" id="L1725">            } else { // keep adding into detail</span>
 <span class="nc" id="L1726">                getSalesPromotionModel(</span>
 <span class="nc" id="L1727">                        getCountSalesPromotionModel() + 1)</span>
 <span class="nc" id="L1728">                        .setModelID(loBrowse.getModel().getModelId()</span>
@@ -1769,12 +1769,12 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc bnc" id="L1769" title="All 2 branches missed.">            for (Object loModel : paSalesPromotionBrand) {</span>
 <span class="nc" id="L1770">                Model_Sales_Promotion_Brand lsValue = (Model_Sales_Promotion_Brand) loModel;</span>
 <span class="nc" id="L1771">                lsCondition += &quot;, &quot; + SQLUtil.toSQL(lsValue.Brand().getBrandId());</span>
-<span class="nc" id="L1772">            }</span>
+            }
         }
 
 <span class="nc bnc" id="L1775" title="All 2 branches missed.">        if (lsCondition != null) {</span>
 <span class="nc" id="L1776">            poJSON = loBrowse.searchRecordbyIndustryWCondition(value, byCode, psIndustryCode, &quot;b.sBrandIDx IN(&quot; + lsCondition.substring(2) + &quot;)&quot;);</span>
-        } else {
+<span class="nc" id="L1777">        } else {</span>
 <span class="nc" id="L1778">            poJSON = loBrowse.searchRecordbyIndustryWCondition(value, byCode, psIndustryCode, null);</span>
 
         }
@@ -1810,14 +1810,14 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc" id="L1810">                    getSalesPromotionModelException(lnRow)</span>
 <span class="nc" id="L1811">                            .setModelID(</span>
 <span class="nc" id="L1812">                                    loBrowse.getModel().getModelId());</span>
-                } else {
+<span class="nc" id="L1813">                } else {</span>
 <span class="nc" id="L1814">                    getSalesPromotionModelException(</span>
 <span class="nc" id="L1815">                            getCountSalesPromotionModelException() + 1)</span>
 <span class="nc" id="L1816">                            .setModelID(loBrowse.getModel().getModelId()</span>
                             );
 
                 }
-            } else { // keep adding into detail
+<span class="nc" id="L1820">            } else { // keep adding into detail</span>
 <span class="nc" id="L1821">                getSalesPromotionModelException(</span>
 <span class="nc" id="L1822">                        getCountSalesPromotionModelException() + 1)</span>
 <span class="nc" id="L1823">                        .setModelID(loBrowse.getModel().getModelId()</span>
@@ -1891,14 +1891,14 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc" id="L1891">                    getSalesPromotionBrand(lnRow)</span>
 <span class="nc" id="L1892">                            .setBrandID(</span>
 <span class="nc" id="L1893">                                    loBrowse.getModel().getBrandId());</span>
-                } else {
+<span class="nc" id="L1894">                } else {</span>
 <span class="nc" id="L1895">                    getSalesPromotionBrand(</span>
 <span class="nc" id="L1896">                            getCountSalesPromotionBrand() + 1)</span>
 <span class="nc" id="L1897">                            .setBrandID(loBrowse.getModel().getBrandId()</span>
                             );
 
                 }
-            } else { // keep adding into detail
+<span class="nc" id="L1901">            } else { // keep adding into detail</span>
 <span class="nc" id="L1902">                getSalesPromotionBrand(</span>
 <span class="nc" id="L1903">                        getCountSalesPromotionBrand() + 1)</span>
 <span class="nc" id="L1904">                        .setBrandID(loBrowse.getModel().getBrandId()</span>
@@ -1932,7 +1932,7 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc" id="L1932">                poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L1933">                poJSON.put(&quot;message&quot;, ex.getMessage());</span>
 <span class="nc" id="L1934">                return poJSON;</span>
-<span class="nc" id="L1935">            }</span>
+            }
         }
         //realign entry no
 <span class="nc bnc" id="L1938" title="All 2 branches missed.">        for (int lnCtr = 0; lnCtr &lt; paSalesPromotionModelException.size(); lnCtr++) {</span>
@@ -1990,14 +1990,14 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc" id="L1990">                    getSalesPromotionGiveAway(lnRow)</span>
 <span class="nc" id="L1991">                            .setStockID(</span>
 <span class="nc" id="L1992">                                    loBrowse.getModelInventory().getStockId());</span>
-                } else {
+<span class="nc" id="L1993">                } else {</span>
 <span class="nc" id="L1994">                    getSalesPromotionGiveAway(</span>
 <span class="nc" id="L1995">                            getCountSalesPromotionGiveAwayItem() + 1)</span>
 <span class="nc" id="L1996">                            .setStockID(</span>
 <span class="nc" id="L1997">                                    loBrowse.getModelInventory().getStockId());</span>
                 }
 
-            } else { // keep adding into detail
+<span class="nc" id="L2000">            } else { // keep adding into detail</span>
 <span class="nc" id="L2001">                getSalesPromotionGiveAway(</span>
 <span class="nc" id="L2002">                        getCountSalesPromotionGiveAwayItem() + 1)</span>
 <span class="nc" id="L2003">                        .setStockID(</span>
@@ -2053,14 +2053,14 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc" id="L2053">        String lscolName = &quot;cShopType»xShopType»&quot;;</span>
 <span class="nc" id="L2054">        String lscolCriteria = &quot;ShopType»xShopType&quot;;</span>
 
-<span class="nc bnc" id="L2056" title="All 2 branches missed.">        this.poJSON = ShowDialogFX.Search(</span>
-                poGRider,
-                lsSQL,
-                value,
-                lscolHeader,
-                lscolName,
-                lscolCriteria,
-                byCode ? 0 : 1);
+<span class="nc" id="L2056">        this.poJSON = ShowDialogFX.Search(</span>
+<span class="nc" id="L2057">                poGRider,</span>
+<span class="nc" id="L2058">                lsSQL,</span>
+<span class="nc" id="L2059">                value,</span>
+<span class="nc" id="L2060">                lscolHeader,</span>
+<span class="nc" id="L2061">                lscolName,</span>
+<span class="nc" id="L2062">                lscolCriteria,</span>
+<span class="nc bnc" id="L2063" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L2065" title="All 2 branches missed.">        if (this.poJSON == null) {</span>
 <span class="nc" id="L2066">            this.poJSON = new JSONObject();</span>
@@ -2078,7 +2078,7 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
         // Build array of existing shop types
 <span class="nc" id="L2079">        String lsExisting = getMaster().getShopType();</span>
 <span class="nc bnc" id="L2080" title="All 4 branches missed.">        String[] laShopType = (lsExisting == null || lsExisting.trim().isEmpty())</span>
-                ? new String[0]
+<span class="nc" id="L2081">                ? new String[0]</span>
 <span class="nc" id="L2082">                : lsExisting.split(&quot;»&quot;);</span>
 
         // Check for duplicate before appending
@@ -2092,8 +2092,8 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
         }
 
         // Append safely (no leading » on first entry)
-<span class="nc bnc" id="L2095" title="All 2 branches missed.">        getMaster().setShopType(</span>
-<span class="nc bnc" id="L2096" title="All 2 branches missed.">                (lsExisting == null || lsExisting.trim().isEmpty())</span>
+<span class="nc" id="L2095">        getMaster().setShopType(</span>
+<span class="nc bnc" id="L2096" title="All 4 branches missed.">                (lsExisting == null || lsExisting.trim().isEmpty())</span>
 <span class="nc bnc" id="L2097" title="All 2 branches missed.">                ? lsSelected.isEmpty() ? &quot;x&quot; : lsSelected</span>
 <span class="nc bnc" id="L2098" title="All 2 branches missed.">                : lsExisting + &quot;»&quot; + (lsSelected.isEmpty() ? &quot;x&quot; : lsSelected)</span>
         );
@@ -2110,7 +2110,7 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
         // Build array of existing shop types
 <span class="nc" id="L2111">        String lsExisting = getMaster().getShopType();</span>
 <span class="nc bnc" id="L2112" title="All 4 branches missed.">        String[] laShopType = (lsExisting == null || lsExisting.trim().isEmpty())</span>
-                ? new String[0]
+<span class="nc" id="L2113">                ? new String[0]</span>
 <span class="nc" id="L2114">                : lsExisting.split(&quot;»&quot;);</span>
 
         // Validate index (arrayNo should be 0-based; check both bounds)
@@ -2233,13 +2233,13 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc bnc" id="L2233" title="All 2 branches missed.">        for (Model_Sales_Promotion_Province loItem : loOldProvince) {</span>
 <span class="nc" id="L2234">            getSalesPromotionProvince(getCountSalesPromotionProvince() + 1)</span>
 <span class="nc" id="L2235">                    .setProvinceID(loItem.getProvinceID());</span>
-<span class="nc" id="L2236">        }</span>
+        }
 
         // ---- Re-add Branch Area as fresh entries ----
 <span class="nc bnc" id="L2239" title="All 2 branches missed.">        for (Model_Sales_Promotion_Branch_Area loItem : loOldBranchArea) {</span>
 <span class="nc" id="L2240">            getSalesPromotionBranchArea(getCountSalesPromotionBranchArea() + 1)</span>
 <span class="nc" id="L2241">                    .setAreaCode(loItem.getAreaCode());</span>
-<span class="nc" id="L2242">        }</span>
+        }
 
         // ---- Re-add Brand as fresh entries ----
 <span class="nc bnc" id="L2245" title="All 2 branches missed.">        for (Model_Sales_Promotion_Brand loItem : loOldBrand) {</span>
@@ -2254,7 +2254,7 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc" id="L2254">            loNew.isRegistrationFree(loItem.isRegistrationFree());</span>
 <span class="nc" id="L2255">            loNew.isWithIncentive(loItem.isWithIncentive());</span>
 <span class="nc" id="L2256">            loNew.setRemarks(loItem.getRemarks());</span>
-<span class="nc" id="L2257">        }</span>
+        }
 
         // ---- Re-add Model as fresh entries ----
 <span class="nc bnc" id="L2260" title="All 2 branches missed.">        for (Model_Sales_Promotion_Model loItem : loOldModel) {</span>
@@ -2269,13 +2269,13 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc" id="L2269">            loNew.isRegistrationFree(loItem.isRegistrationFree());</span>
 <span class="nc" id="L2270">            loNew.isWithIncentive(loItem.isWithIncentive());</span>
 <span class="nc" id="L2271">            loNew.setRemarks(loItem.getRemarks());</span>
-<span class="nc" id="L2272">        }</span>
+        }
 
         // ---- Re-add Model Exception as fresh entries ----
 <span class="nc bnc" id="L2275" title="All 2 branches missed.">        for (Model_Sales_Promotion_Model_Exception loItem : loOldModelException) {</span>
 <span class="nc" id="L2276">            Model_Sales_Promotion_Model_Exception loNew = getSalesPromotionModelException(getCountSalesPromotionModelException() + 1);</span>
 <span class="nc" id="L2277">            loNew.setModelID(loItem.getModelID());</span>
-<span class="nc" id="L2278">        }</span>
+        }
 
         // ---- Re-add GiveAway Item as fresh entries ----
 <span class="nc bnc" id="L2281" title="All 2 branches missed.">        for (Model_Sales_Promotion_GiveAway_Item loItem : loOldGiveAway) {</span>
@@ -2283,7 +2283,7 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc" id="L2283">            loNew.setStockID(loItem.getStockID());</span>
 <span class="nc" id="L2284">            loNew.setQuantity(loItem.getQuantity());</span>
 <span class="nc" id="L2285">            loNew.setRemarks(loItem.getRemarks());</span>
-<span class="nc" id="L2286">        }</span>
+        }
 
 <span class="nc" id="L2288">        poJSON = new JSONObject();</span>
 <span class="nc" id="L2289">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
@@ -2317,7 +2317,7 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc bnc" id="L2317" title="All 2 branches missed.">        for (Model item : paSalesPromotionBrand) {</span>
 
 <span class="nc" id="L2319">            Model_Sales_Promotion_Brand loBrand</span>
-                    = (Model_Sales_Promotion_Brand) item;
+<span class="nc" id="L2320">                    = (Model_Sales_Promotion_Brand) item;</span>
 <span class="nc bnc" id="L2321" title="All 2 branches missed.">            if (!loBrand.isWithActive()) {</span>
 <span class="nc" id="L2322">                continue;</span>
             }
@@ -2327,7 +2327,7 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc" id="L2327">                brandDesc = loBrand.Brand().getDescription();</span>
 <span class="nc" id="L2328">            } catch (SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L2329">                brandDesc = loBrand.getBrandID();</span>
-<span class="nc" id="L2330">            }</span>
+            }
 
 <span class="nc" id="L2332">            double srp = loBrand.getTotalAmount();</span>
 <span class="nc" id="L2333">            double discRate = loBrand.getDiscountRate();</span>
@@ -2339,14 +2339,14 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 
             // Build complete promotion description
 <span class="nc" id="L2341">            String promoDetail = buildPromoDetail(</span>
-                    srp,
-                    discRate,
-                    discAmt,
+<span class="nc" id="L2342">                    srp,</span>
+<span class="nc" id="L2343">                    discRate,</span>
+<span class="nc" id="L2344">                    discAmt,</span>
 <span class="nc" id="L2345">                    loBrand.isRegistrationFree(),</span>
 <span class="nc" id="L2346">                    loBrand.isInsuranceFree(),</span>
-                    freight,
-                    incentiveAmount,
-                    remarks
+<span class="nc" id="L2347">                    freight,</span>
+<span class="nc" id="L2348">                    incentiveAmount,</span>
+<span class="nc" id="L2349">                    remarks</span>
             );
 
 <span class="nc" id="L2352">            Map&lt;String, Object&gt; row = new HashMap&lt;&gt;();</span>
@@ -2355,7 +2355,7 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc" id="L2355">            row.put(&quot;promoDetail&quot;, promoDetail);</span>
 
 <span class="nc" id="L2357">            brandRows.add(row);</span>
-<span class="nc" id="L2358">        }</span>
+        }
 
         // =====================================================
         // MODEL ROWS
@@ -2363,7 +2363,7 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc bnc" id="L2363" title="All 2 branches missed.">        for (Model item : paSalesPromotionModel) {</span>
 
 <span class="nc" id="L2365">            Model_Sales_Promotion_Model loModel</span>
-                    = (Model_Sales_Promotion_Model) item;
+<span class="nc" id="L2366">                    = (Model_Sales_Promotion_Model) item;</span>
 <span class="nc bnc" id="L2367" title="All 2 branches missed.">            if (!loModel.isWithActive()) {</span>
 <span class="nc" id="L2368">                continue;</span>
             }
@@ -2377,7 +2377,7 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc" id="L2377">            } catch (SQLException | GuanzonException ex) {</span>
 
 <span class="nc" id="L2379">                brandDesc = &quot;&quot;;</span>
-<span class="nc" id="L2380">            }</span>
+            }
 
             String modelDesc;
 
@@ -2388,7 +2388,7 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc" id="L2388">            } catch (SQLException | GuanzonException ex) {</span>
 
 <span class="nc" id="L2390">                modelDesc = loModel.getModelID();</span>
-<span class="nc" id="L2391">            }</span>
+            }
 
 <span class="nc" id="L2393">            double srp = loModel.getTotalAmount();</span>
 <span class="nc" id="L2394">            double discRate = loModel.getDiscountRate();</span>
@@ -2400,14 +2400,14 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 
             // Build complete promotion description
 <span class="nc" id="L2402">            String promoDetail = buildPromoDetail(</span>
-                    srp,
-                    discRate,
-                    discAmt,
+<span class="nc" id="L2403">                    srp,</span>
+<span class="nc" id="L2404">                    discRate,</span>
+<span class="nc" id="L2405">                    discAmt,</span>
 <span class="nc" id="L2406">                    loModel.isRegistrationFree(),</span>
 <span class="nc" id="L2407">                    loModel.isInsuranceFree(),</span>
-                    freight,
-                    incentiveAmount,
-                    remarks
+<span class="nc" id="L2408">                    freight,</span>
+<span class="nc" id="L2409">                    incentiveAmount,</span>
+<span class="nc" id="L2410">                    remarks</span>
             );
 
 <span class="nc" id="L2413">            Map&lt;String, Object&gt; row = new HashMap&lt;&gt;();</span>
@@ -2417,7 +2417,7 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc" id="L2417">            row.put(&quot;promoDetail&quot;, promoDetail);</span>
 
 <span class="nc" id="L2419">            modelRows.add(row);</span>
-<span class="nc" id="L2420">        }</span>
+        }
 
         // =====================================================
         // MODEL EXCEPTION ROWS
@@ -2425,7 +2425,7 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc bnc" id="L2425" title="All 2 branches missed.">        for (Model item : paSalesPromotionModelException) {</span>
 
 <span class="nc" id="L2427">            Model_Sales_Promotion_Model_Exception loException</span>
-                    = (Model_Sales_Promotion_Model_Exception) item;
+<span class="nc" id="L2428">                    = (Model_Sales_Promotion_Model_Exception) item;</span>
 <span class="nc bnc" id="L2429" title="All 2 branches missed.">            if (!loException.isWithActive()) {</span>
 <span class="nc" id="L2430">                continue;</span>
             }
@@ -2439,7 +2439,7 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc" id="L2439">            } catch (SQLException | GuanzonException ex) {</span>
 
 <span class="nc" id="L2441">                brandDesc = &quot;&quot;;</span>
-<span class="nc" id="L2442">            }</span>
+            }
 
             String modelDesc;
 
@@ -2450,7 +2450,7 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc" id="L2450">            } catch (SQLException | GuanzonException ex) {</span>
 
 <span class="nc" id="L2452">                modelDesc = loException.getModelID();</span>
-<span class="nc" id="L2453">            }</span>
+            }
 
 <span class="nc" id="L2455">            Map&lt;String, Object&gt; row = new HashMap&lt;&gt;();</span>
 
@@ -2458,7 +2458,7 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc bnc" id="L2458" title="All 2 branches missed.">            row.put(&quot;model&quot;, modelDesc == null ? &quot;&quot; : modelDesc);</span>
 
 <span class="nc" id="L2460">            exceptionRows.add(row);</span>
-<span class="nc" id="L2461">        }</span>
+        }
 
         // =====================================================
         // GIVE AWAY ROWS
@@ -2466,7 +2466,7 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc bnc" id="L2466" title="All 2 branches missed.">        for (Model item : paSalesPromotionGiveAwayItem) {</span>
 
 <span class="nc" id="L2468">            Model_Sales_Promotion_GiveAway_Item loGiveAway</span>
-                    = (Model_Sales_Promotion_GiveAway_Item) item;
+<span class="nc" id="L2469">                    = (Model_Sales_Promotion_GiveAway_Item) item;</span>
 
 <span class="nc bnc" id="L2471" title="All 2 branches missed.">            if (!loGiveAway.isWithActive()) {</span>
 <span class="nc" id="L2472">                continue;</span>
@@ -2480,7 +2480,7 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc" id="L2480">            } catch (SQLException | GuanzonException ex) {</span>
 
 <span class="nc" id="L2482">                barcode = &quot;&quot;;</span>
-<span class="nc" id="L2483">            }</span>
+            }
 
             String description;
 
@@ -2491,7 +2491,7 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc" id="L2491">            } catch (SQLException | GuanzonException ex) {</span>
 
 <span class="nc" id="L2493">                description = &quot;&quot;;</span>
-<span class="nc" id="L2494">            }</span>
+            }
 
 <span class="nc" id="L2496">            Map&lt;String, Object&gt; row = new HashMap&lt;&gt;();</span>
 
@@ -2499,14 +2499,14 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc" id="L2499">            row.put(&quot;description&quot;, description);</span>
 <span class="nc" id="L2500">            row.put(&quot;quantity&quot;, loGiveAway.getQuantity());</span>
 <span class="nc" id="L2501">            row.put(</span>
-                    &quot;note&quot;,
+<span class="nc" id="L2502">                    &quot;note&quot;,</span>
 <span class="nc bnc" id="L2503" title="All 2 branches missed.">                    loGiveAway.getRemarks() == null</span>
-                    ? &quot;&quot;
+<span class="nc" id="L2504">                    ? &quot;&quot;</span>
 <span class="nc" id="L2505">                    : loGiveAway.getRemarks()</span>
             );
 
 <span class="nc" id="L2508">            giveAwayRows.add(row);</span>
-<span class="nc" id="L2509">        }</span>
+        }
 
         // =====================================================
         // REPORT UTIL
@@ -2584,8 +2584,8 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
                 }
 <span class="nc" id="L2585">            } catch (SQLException | GuanzonException ex) {</span>
                 // skip on lookup failure
-<span class="nc" id="L2587">            }</span>
-<span class="nc" id="L2588">        }</span>
+            }
+        }
 
         // --- Branch Areas ---
 <span class="nc bnc" id="L2591" title="All 2 branches missed.">        for (Model item : paSalesPromotionBranchArea) {</span>
@@ -2597,109 +2597,109 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
                 }
 <span class="nc" id="L2598">            } catch (SQLException | GuanzonException ex) {</span>
                 // skip on lookup failure
-<span class="nc" id="L2600">            }</span>
-<span class="nc" id="L2601">        }</span>
+            }
+        }
 
 <span class="nc bnc" id="L2603" title="All 2 branches missed.">        String lsImplementTo = implementToParts.isEmpty()</span>
-                ? &quot;ALL Branches&quot;
+<span class="nc" id="L2604">                ? &quot;ALL Branches&quot;</span>
 <span class="nc" id="L2605">                : String.join(&quot;, &quot;, implementToParts);</span>
         // =====================================================
         // MASTER PARAMETERS
         // =====================================================
 <span class="nc" id="L2609">        poReportJasper.addParameter(</span>
-                &quot;ImplentTo&quot;,
-                lsImplementTo);
+<span class="nc" id="L2610">                &quot;ImplentTo&quot;,</span>
+<span class="nc" id="L2611">                lsImplementTo);</span>
 
 <span class="nc" id="L2613">        poReportJasper.addParameter(</span>
-                &quot;PromoID&quot;,
+<span class="nc" id="L2614">                &quot;PromoID&quot;,</span>
 <span class="nc" id="L2615">                getMaster().getPromoID());</span>
 
 <span class="nc" id="L2617">        poReportJasper.addParameter(</span>
-                &quot;PromoDescription&quot;,
+<span class="nc" id="L2618">                &quot;PromoDescription&quot;,</span>
 <span class="nc" id="L2619">                getMaster().getPromoDescription());</span>
 
 <span class="nc" id="L2621">        poReportJasper.addParameter(</span>
-                &quot;ReferNo&quot;,
+<span class="nc" id="L2622">                &quot;ReferNo&quot;,</span>
 <span class="nc" id="L2623">                getMaster().getReferNo());</span>
 
 <span class="nc" id="L2625">        poReportJasper.addParameter(</span>
-                &quot;TransactionDate&quot;,
+<span class="nc" id="L2626">                &quot;TransactionDate&quot;,</span>
 <span class="nc" id="L2627">                SQLUtil.dateFormat(</span>
 <span class="nc" id="L2628">                        getMaster().getDate(),</span>
-                        SQLUtil.FORMAT_LONG_DATE));
+<span class="nc" id="L2629">                        SQLUtil.FORMAT_LONG_DATE));</span>
 
 <span class="nc" id="L2631">        poReportJasper.addParameter(</span>
-                &quot;PromoStart&quot;,
+<span class="nc" id="L2632">                &quot;PromoStart&quot;,</span>
 <span class="nc" id="L2633">                SQLUtil.dateFormat(</span>
 <span class="nc" id="L2634">                        getMaster().getFromDate(),</span>
-                        SQLUtil.FORMAT_LONG_DATE));
+<span class="nc" id="L2635">                        SQLUtil.FORMAT_LONG_DATE));</span>
 
 <span class="nc" id="L2637">        poReportJasper.addParameter(</span>
 <span class="nc bnc" id="L2638" title="All 2 branches missed.">                &quot;PromoEnd&quot;, (getMaster().getThruDate() == null ? &quot;&quot;</span>
 <span class="nc" id="L2639">                : SQLUtil.dateFormat(</span>
 <span class="nc" id="L2640">                        getMaster().getThruDate(),</span>
-                        SQLUtil.FORMAT_LONG_DATE))
+<span class="nc" id="L2641">                        SQLUtil.FORMAT_LONG_DATE))</span>
         );
 
 <span class="nc" id="L2644">        poReportJasper.addParameter(</span>
-                &quot;Remarks&quot;,
+<span class="nc" id="L2645">                &quot;Remarks&quot;,</span>
 <span class="nc" id="L2646">                getMaster().getRemarks());</span>
 
 <span class="nc" id="L2648">        poReportJasper.addParameter(</span>
 <span class="nc" id="L2649">                &quot;BranchName&quot;, poGRider.getBranchName());</span>
 
 <span class="nc" id="L2651">        poReportJasper.addParameter(</span>
-                &quot;DatePrinted&quot;,
+<span class="nc" id="L2652">                &quot;DatePrinted&quot;,</span>
 <span class="nc" id="L2653">                SQLUtil.dateFormat(poGRider.getServerDate(), SQLUtil.FORMAT_TIMESTAMP));</span>
 
         // =====================================================
         // BRAND DATASOURCE
         // =====================================================
 <span class="nc" id="L2658">        poReportJasper.addParameter(</span>
-                &quot;BrandDataSource&quot;,
-                new JRMapCollectionDataSource(brandRows));
+<span class="nc" id="L2659">                &quot;BrandDataSource&quot;,</span>
+<span class="nc" id="L2660">                new JRMapCollectionDataSource(brandRows));</span>
 
         // =====================================================
         // MODEL DATASOURCE
         // =====================================================
 <span class="nc" id="L2665">        poReportJasper.addParameter(</span>
-                &quot;ModelDataSource&quot;,
-                new JRMapCollectionDataSource(modelRows));
+<span class="nc" id="L2666">                &quot;ModelDataSource&quot;,</span>
+<span class="nc" id="L2667">                new JRMapCollectionDataSource(modelRows));</span>
 
         // =====================================================
         // MODEL EXCEPTION DATASOURCE
         // =====================================================
 <span class="nc" id="L2672">        poReportJasper.addParameter(</span>
-                &quot;ModelExceptionDataSource&quot;,
-                new JRMapCollectionDataSource(exceptionRows));
+<span class="nc" id="L2673">                &quot;ModelExceptionDataSource&quot;,</span>
+<span class="nc" id="L2674">                new JRMapCollectionDataSource(exceptionRows));</span>
 
         // =====================================================
         // GIVE AWAY DATASOURCE
         // =====================================================
 <span class="nc" id="L2679">        poReportJasper.addParameter(</span>
-                &quot;GiveAwayDataSource&quot;,
-                new JRMapCollectionDataSource(giveAwayRows));
+<span class="nc" id="L2680">                &quot;GiveAwayDataSource&quot;,</span>
+<span class="nc" id="L2681">                new JRMapCollectionDataSource(giveAwayRows));</span>
 
         // =====================================================
         // VISIBILITY
         // =====================================================
 <span class="nc" id="L2686">        poReportJasper.addParameter(</span>
-                &quot;HasBrand&quot;,
+<span class="nc" id="L2687">                &quot;HasBrand&quot;,</span>
 <span class="nc bnc" id="L2688" title="All 2 branches missed.">                !brandRows.isEmpty()</span>
         );
 
 <span class="nc" id="L2691">        poReportJasper.addParameter(</span>
-                &quot;HasModel&quot;,
+<span class="nc" id="L2692">                &quot;HasModel&quot;,</span>
 <span class="nc bnc" id="L2693" title="All 2 branches missed.">                !modelRows.isEmpty()</span>
         );
 
 <span class="nc" id="L2696">        poReportJasper.addParameter(</span>
-                &quot;HasModelException&quot;,
+<span class="nc" id="L2697">                &quot;HasModelException&quot;,</span>
 <span class="nc bnc" id="L2698" title="All 2 branches missed.">                !exceptionRows.isEmpty()</span>
         );
 
 <span class="nc" id="L2701">        poReportJasper.addParameter(</span>
-                &quot;HasGiveAway&quot;,
+<span class="nc" id="L2702">                &quot;HasGiveAway&quot;,</span>
 <span class="nc bnc" id="L2703" title="All 2 branches missed.">                !giveAwayRows.isEmpty()</span>
         );
 
@@ -2751,17 +2751,17 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc" id="L2751">        List&lt;Map&lt;String, ?&gt;&gt; masterRows = new ArrayList&lt;&gt;();</span>
 
 <span class="nc" id="L2753">        masterRows.add(</span>
-                new HashMap&lt;String, Object&gt;());
+<span class="nc" id="L2754">                new HashMap&lt;String, Object&gt;());</span>
 
 <span class="nc" id="L2756">        poReportJasper.setJRBeanCollectionDataSource(</span>
-                new JRMapCollectionDataSource(masterRows));
+<span class="nc" id="L2757">                new JRMapCollectionDataSource(masterRows));</span>
 
         // =====================================================
         // REPORT
         // =====================================================
 <span class="nc" id="L2762">        poReportJasper.setJasperPath(</span>
 <span class="nc" id="L2763">                PromoMaintenancePrint.getJasperReport(</span>
-                        psIndustryCode
+<span class="nc" id="L2764">                        psIndustryCode</span>
                 )
         );
 
@@ -2794,7 +2794,7 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
         // Discount Rate
 <span class="nc bnc" id="L2795" title="All 2 branches missed.">        if (discRate != 0.0) {</span>
 <span class="nc" id="L2796">            details.add(String.format(</span>
-                    &quot;LESS DISCOUNT RATE OF %.2f%%&quot;,
+<span class="nc" id="L2797">                    &quot;LESS DISCOUNT RATE OF %.2f%%&quot;,</span>
 <span class="nc" id="L2798">                    discRate</span>
             ));
         }
@@ -2802,7 +2802,7 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
         // Discount Amount
 <span class="nc bnc" id="L2803" title="All 2 branches missed.">        if (discAmt != 0.0) {</span>
 <span class="nc" id="L2804">            details.add(String.format(</span>
-                    &quot;DISCOUNT AMOUNT OF %,.2f&quot;,
+<span class="nc" id="L2805">                    &quot;DISCOUNT AMOUNT OF %,.2f&quot;,</span>
 <span class="nc" id="L2806">                    discAmt</span>
             ));
         }
@@ -2820,7 +2820,7 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
         // Freight
 <span class="nc bnc" id="L2821" title="All 2 branches missed.">        if (freight != 0.0) {</span>
 <span class="nc" id="L2822">            details.add(String.format(</span>
-                    &quot;FREIGHT OF %,.2f&quot;,
+<span class="nc" id="L2823">                    &quot;FREIGHT OF %,.2f&quot;,</span>
 <span class="nc" id="L2824">                    freight</span>
             ));
         }
@@ -2828,7 +2828,7 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
         // Incentive
 <span class="nc bnc" id="L2829" title="All 2 branches missed.">        if (incentiveAmount != 0.0) {</span>
 <span class="nc" id="L2830">            details.add(String.format(</span>
-                    &quot;INCENTIVE OF %,.2f&quot;,
+<span class="nc" id="L2831">                    &quot;INCENTIVE OF %,.2f&quot;,</span>
 <span class="nc" id="L2832">                    incentiveAmount</span>
             ));
         }
@@ -2927,8 +2927,8 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc" id="L2927">        lsSQL = lsSQL + &quot; GROUP BY a.sPromIDxx &quot;;</span>
 <span class="nc" id="L2928">        ResultSet loRS = poGRider.executeQuery(lsSQL);</span>
 
-<span class="nc bnc" id="L2930" title="All 2 branches missed.">        if (MiscUtil.RecordCount(loRS)</span>
-                &lt;= 0) {
+<span class="nc" id="L2930">        if (MiscUtil.RecordCount(loRS)</span>
+<span class="nc bnc" id="L2931" title="All 2 branches missed.">                &lt;= 0) {</span>
 <span class="nc" id="L2932">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L2933">            poJSON.put(&quot;message&quot;, &quot;No record found.&quot;);</span>
 <span class="nc" id="L2934">            return poJSON;</span>
@@ -2942,7 +2942,7 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc" id="L2942">                loObject.setValue(lsColumnName, loRS.getObject(lnCtr));</span>
             }
 <span class="nc" id="L2944">            paMaster.add((Model) loObject);</span>
-<span class="nc" id="L2945">        }</span>
+        }
 
 <span class="nc" id="L2947">        poJSON = new JSONObject();</span>
 <span class="nc" id="L2948">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
@@ -2961,7 +2961,7 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc" id="L2961">        poJSON = loBrowse.searchRecord(value, byCode);</span>
 <span class="nc bnc" id="L2962" title="All 2 branches missed.">        if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
 <span class="nc" id="L2963">            poProvince = loBrowse;</span>
-        } else {
+<span class="nc" id="L2964">        } else {</span>
 <span class="nc" id="L2965">            poProvince = null;</span>
 
         }
@@ -2979,7 +2979,7 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc" id="L2979">        poJSON = loBrowse.searchRecord(value, byCode);</span>
 <span class="nc bnc" id="L2980" title="All 2 branches missed.">        if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
 <span class="nc" id="L2981">            poBranchArea = loBrowse;</span>
-        } else {
+<span class="nc" id="L2982">        } else {</span>
 <span class="nc" id="L2983">            poBranchArea = null;</span>
 
         }
@@ -2997,7 +2997,7 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc" id="L2997">        poJSON = loBrowse.searchRecord(value, byCode, psIndustryCode);</span>
 <span class="nc bnc" id="L2998" title="All 2 branches missed.">        if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
 <span class="nc" id="L2999">            poBrand = loBrowse;</span>
-        } else {
+<span class="nc" id="L3000">        } else {</span>
 <span class="nc" id="L3001">            poBrand = null;</span>
 
         }
@@ -3020,13 +3020,13 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
         }
 <span class="nc bnc" id="L3021" title="All 2 branches missed.">        if (lsCondition != null) {</span>
 <span class="nc" id="L3022">            poJSON = loBrowse.searchRecordbyIndustryWCondition(value, byCode, psIndustryCode, &quot;b.sBrandIDx = &quot; + SQLUtil.toSQL(lsCondition));</span>
-        } else {
+<span class="nc" id="L3023">        } else {</span>
 <span class="nc" id="L3024">            poJSON = loBrowse.searchRecordbyIndustryWCondition(value, byCode, psIndustryCode, null);</span>
 
         }
 <span class="nc bnc" id="L3027" title="All 2 branches missed.">        if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
 <span class="nc" id="L3028">            poModel = loBrowse;</span>
-        } else {
+<span class="nc" id="L3029">        } else {</span>
 <span class="nc" id="L3030">            poModel = null;</span>
 
         }
@@ -3044,7 +3044,7 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc" id="L3044">        poJSON = loBrowse.searchRecord(value, byCode);</span>
 <span class="nc bnc" id="L3045" title="All 2 branches missed.">        if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
 <span class="nc" id="L3046">            poSourceClient = loBrowse;</span>
-        } else {
+<span class="nc" id="L3047">        } else {</span>
 <span class="nc" id="L3048">            poSourceClient = null;</span>
 
         }
@@ -3265,7 +3265,7 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc" id="L3265">                loItem.put(&quot;reason&quot;, lsReason);</span>
 <span class="nc" id="L3266">                laConflicts.add(loItem);</span>
             }
-<span class="nc" id="L3268">        }</span>
+        }
 <span class="nc" id="L3269">        MiscUtil.close(loRS);</span>
 
 <span class="nc bnc" id="L3271" title="All 2 branches missed.">        if (laConflicts.isEmpty()) {</span>
@@ -3285,7 +3285,7 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc" id="L3285">                    .append(&quot;\nValid: &quot;).append(loItem.get(&quot;from&quot;)).append(&quot; to &quot;)</span>
 <span class="nc bnc" id="L3286" title="All 2 branches missed.">                    .append(((String) loItem.get(&quot;thru&quot;)).isEmpty() ? &quot;open-ended&quot; : loItem.get(&quot;thru&quot;))</span>
 <span class="nc" id="L3287">                    .append(&quot;\n&quot;).append(loItem.get(&quot;reason&quot;));</span>
-<span class="nc" id="L3288">        }</span>
+        }
 
 <span class="nc" id="L3290">        loJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L3291">        loJSON.put(&quot;message&quot;, lsMsg.toString());</span>
@@ -3319,18 +3319,18 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc bnc" id="L3319" title="All 4 branches missed.">            if (x.isWithActive() &amp;&amp; !nz(x.getProvinceID()).isEmpty()) {</span>
 <span class="nc" id="L3320">                loP.paProvince.add(x.getProvinceID());</span>
             }
-<span class="nc" id="L3322">        }</span>
+        }
 <span class="nc bnc" id="L3323" title="All 2 branches missed.">        for (Model_Sales_Promotion_Branch_Area x : foSrc.getSalesPromotionBranchAreaList()) {</span>
 <span class="nc bnc" id="L3324" title="All 4 branches missed.">            if (x.isWithActive() &amp;&amp; !nz(x.getAreaCode()).isEmpty()) {</span>
 <span class="nc" id="L3325">                loP.paArea.add(x.getAreaCode());</span>
             }
-<span class="nc" id="L3327">        }</span>
+        }
 <span class="nc bnc" id="L3328" title="All 2 branches missed.">        for (Model_Sales_Promotion_Brand x : foSrc.getSalesPromotionBrandList()) {</span>
 <span class="nc bnc" id="L3329" title="All 4 branches missed.">            if (x.isWithActive() &amp;&amp; !nz(x.getBrandID()).isEmpty()) {</span>
 <span class="nc" id="L3330">                loP.paBrand.add(x.getBrandID());</span>
 <span class="nc" id="L3331">                loP.paBrandDesc.put(x.getBrandID(), nz(x.Brand().getDescription()));</span>
             }
-<span class="nc" id="L3333">        }</span>
+        }
 <span class="nc bnc" id="L3334" title="All 2 branches missed.">        for (Model_Sales_Promotion_Model x : foSrc.getSalesPromotionModelList()) {</span>
 <span class="nc bnc" id="L3335" title="All 4 branches missed.">            if (x.isWithActive() &amp;&amp; !nz(x.getModelID()).isEmpty()) {</span>
 <span class="nc" id="L3336">                loP.paModel.put(x.getModelID(), nz(x.Model().getBrandId()));</span>
@@ -3338,18 +3338,18 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
                 // brand description for the model's brand (used when the brand isn't a row here)
 <span class="nc" id="L3339">                loP.paBrandDesc.putIfAbsent(nz(x.Model().getBrandId()), nz(x.Model().Brand().getDescription()));</span>
             }
-<span class="nc" id="L3341">        }</span>
+        }
 <span class="nc bnc" id="L3342" title="All 2 branches missed.">        for (Model_Sales_Promotion_Model_Exception x : foSrc.getSalesPromotionModelExceptionList()) {</span>
 <span class="nc bnc" id="L3343" title="All 4 branches missed.">            if (x.isWithActive() &amp;&amp; !nz(x.getModelID()).isEmpty()) {</span>
 <span class="nc" id="L3344">                loP.paException.add(x.getModelID());</span>
 <span class="nc" id="L3345">                loP.paModelDesc.put(x.getModelID(), nz(x.Model().getDescription()));</span>
             }
-<span class="nc" id="L3347">        }</span>
+        }
 <span class="nc bnc" id="L3348" title="All 2 branches missed.">        for (Model_Sales_Promotion_GiveAway_Item x : foSrc.getSalesPromotionGiveAwayItemList()) {</span>
 <span class="nc bnc" id="L3349" title="All 4 branches missed.">            if (x.isWithActive() &amp;&amp; !nz(x.getStockID()).isEmpty()) {</span>
 <span class="nc" id="L3350">                loP.paGiveAway.add(x.getStockID());</span>
             }
-<span class="nc" id="L3352">        }</span>
+        }
 <span class="nc" id="L3353">        return loP;</span>
     }
 
@@ -3429,25 +3429,25 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc bnc" id="L3429" title="All 2 branches missed.">            if (b.paBrand.contains(lsBrand)) {</span>
 <span class="nc" id="L3430">                laHits.add(&quot;Brand &quot; + lsBrand);</span>
             }
-<span class="nc" id="L3432">        }</span>
+        }
         // A brand covers B model unless A excepts that model
 <span class="nc bnc" id="L3434" title="All 2 branches missed.">        for (Map.Entry&lt;String, String&gt; e : b.paModel.entrySet()) {</span>
 <span class="nc bnc" id="L3435" title="All 4 branches missed.">            if (a.paBrand.contains(e.getValue()) &amp;&amp; !a.paException.contains(e.getKey())) {</span>
 <span class="nc" id="L3436">                laHits.add(&quot;Model &quot; + e.getKey() + &quot; (under brand &quot; + e.getValue() + &quot;)&quot;);</span>
             }
-<span class="nc" id="L3438">        }</span>
+        }
         // B brand covers A model unless B excepts that model
 <span class="nc bnc" id="L3440" title="All 2 branches missed.">        for (Map.Entry&lt;String, String&gt; e : a.paModel.entrySet()) {</span>
 <span class="nc bnc" id="L3441" title="All 4 branches missed.">            if (b.paBrand.contains(e.getValue()) &amp;&amp; !b.paException.contains(e.getKey())) {</span>
 <span class="nc" id="L3442">                laHits.add(&quot;Model &quot; + e.getKey() + &quot; (under brand &quot; + e.getValue() + &quot;)&quot;);</span>
             }
-<span class="nc" id="L3444">        }</span>
+        }
         // model vs model
 <span class="nc bnc" id="L3446" title="All 2 branches missed.">        for (String lsModel : a.paModel.keySet()) {</span>
 <span class="nc bnc" id="L3447" title="All 2 branches missed.">            if (b.paModel.containsKey(lsModel)) {</span>
 <span class="nc" id="L3448">                laHits.add(&quot;Model &quot; + lsModel);</span>
             }
-<span class="nc" id="L3450">        }</span>
+        }
 <span class="nc" id="L3451">        return laHits;</span>
     }
 
@@ -3486,14 +3486,14 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc" id="L3486">                lbHasMechanic = true;</span>
 <span class="nc" id="L3487">                break;</span>
             }
-<span class="nc" id="L3489">        }</span>
+        }
 <span class="nc bnc" id="L3490" title="All 2 branches missed.">        if (!lbHasMechanic) {</span>
 <span class="nc bnc" id="L3491" title="All 2 branches missed.">            for (Model_Sales_Promotion_Model x : getSalesPromotionModelList()) {</span>
 <span class="nc bnc" id="L3492" title="All 2 branches missed.">                if (x.isWithActive()) {</span>
 <span class="nc" id="L3493">                    lbHasMechanic = true;</span>
 <span class="nc" id="L3494">                    break;</span>
                 }
-<span class="nc" id="L3496">            }</span>
+            }
         }
 <span class="nc bnc" id="L3498" title="All 2 branches missed.">        if (!lbHasMechanic) {</span>
 <span class="nc bnc" id="L3499" title="All 2 branches missed.">            for (Model_Sales_Promotion_GiveAway_Item x : getSalesPromotionGiveAwayItemList()) {</span>
@@ -3501,7 +3501,7 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc" id="L3501">                    lbHasMechanic = true;</span>
 <span class="nc" id="L3502">                    break;</span>
                 }
-<span class="nc" id="L3504">            }</span>
+            }
         }
 
 <span class="nc bnc" id="L3507" title="All 2 branches missed.">        if (!lbHasMechanic) {</span>
@@ -3517,14 +3517,14 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc" id="L3517">                lbHasProduct = true;</span>
 <span class="nc" id="L3518">                break;</span>
             }
-<span class="nc" id="L3520">        }</span>
+        }
 <span class="nc bnc" id="L3521" title="All 2 branches missed.">        if (!lbHasProduct) {</span>
 <span class="nc bnc" id="L3522" title="All 2 branches missed.">            for (Model_Sales_Promotion_Model x : getSalesPromotionModelList()) {</span>
 <span class="nc bnc" id="L3523" title="All 2 branches missed.">                if (x.isWithActive()) {</span>
 <span class="nc" id="L3524">                    lbHasProduct = true;</span>
 <span class="nc" id="L3525">                    break;</span>
                 }
-<span class="nc" id="L3527">            }</span>
+            }
         }
 <span class="nc bnc" id="L3529" title="All 4 branches missed.">        if (!lbHasProduct &amp;&amp; getCountSalesPromotionModelException() &gt; 0) {</span>
 <span class="nc" id="L3530">            loJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
@@ -3567,7 +3567,7 @@ import ph.com.guanzongroup.cas.sls.mcpromo.services.PromoControllers;
 <span class="nc" id="L3567">                + &quot;  cTranStat = &quot; + SQLUtil.toSQL(SalesPromotionStatus.REPLACED)</span>
 <span class="nc" id="L3568">                + &quot;, sModified = &quot; + SQLUtil.toSQL(poGRider.Encrypt(poGRider.getUserID()))</span>
 <span class="nc" id="L3569">                + &quot;, dModified = &quot; + SQLUtil.toSQL(poGRider.getServerDate())</span>
-                + &quot; WHERE sPromIDxx IN (&quot; + lsIn + &quot;)&quot;;
+<span class="nc" id="L3570">                + &quot; WHERE sPromIDxx IN (&quot; + lsIn + &quot;)&quot;;</span>
 
 <span class="nc bnc" id="L3572" title="All 2 branches missed.">        poGRider.beginTrans(&quot;UPDATE STATUS&quot;, &quot;ReplaceTransaction&quot;, SOURCE_CODE, lsCurrent == null ? &quot;&quot; : lsCurrent);</span>
 

@@ -13,16 +13,16 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import org.guanzon.appdriver.agent.ShowDialogFX;
-import org.guanzon.appdriver.agent.services.Parameter;
-import org.guanzon.appdriver.base.CommonUtils;
-import org.guanzon.appdriver.base.GuanzonException;
-import org.guanzon.appdriver.base.MiscUtil;
-import org.guanzon.appdriver.base.SQLUtil;
-import org.guanzon.appdriver.constant.ClientType;
-import org.guanzon.appdriver.constant.EditMode;
-import org.guanzon.appdriver.constant.RecordStatus;
-import org.guanzon.appdriver.constant.UserRight;
+import ph.com.guanzongroup.appdriver.agent.ShowDialogFX;
+import ph.com.guanzongroup.appdriver.agent.services.Parameter;
+import ph.com.guanzongroup.appdriver.base.CommonUtils;
+import ph.com.guanzongroup.appdriver.base.GuanzonException;
+import ph.com.guanzongroup.appdriver.base.MiscUtil;
+import ph.com.guanzongroup.appdriver.base.SQLUtil;
+import ph.com.guanzongroup.appdriver.constant.ClientType;
+import ph.com.guanzongroup.appdriver.constant.EditMode;
+import ph.com.guanzongroup.appdriver.constant.RecordStatus;
+import ph.com.guanzongroup.appdriver.constant.UserRight;
 import ph.com.guanzongroup.cas.clt.controller.Client_Master;
 import ph.com.guanzongroup.cas.clt.ui.ClientGUI;
 import ph.com.guanzongroup.cas.clt.model.Model_Client_Address;
@@ -104,20 +104,20 @@ import javax.sql.rowset.CachedRowSet;
 <span class="nc" id="L104">                    lsCondition += &quot;, &quot; + SQLUtil.toSQL(Character.toString(psRecdStat.charAt(lnCtr)));</span>
                 }
 <span class="nc" id="L106">                lsCondition = &quot; a.cRecdStat IN (&quot; + lsCondition.substring(2) + &quot;)&quot;;</span>
-            } else {
+<span class="nc" id="L107">            } else {</span>
 <span class="nc" id="L108">                lsCondition = &quot; a.cRecdStat = &quot; + SQLUtil.toSQL(psRecdStat);</span>
             }
         }
 
 <span class="nc" id="L112">        String lsSQL = MiscUtil.addCondition(getSQ_Browse(), lsCondition);</span>
 
-<span class="nc bnc" id="L114" title="All 2 branches missed.">        poJSON = ShowDialogFX.Browse(poGRider,</span>
-                lsSQL,
-                value,
-                &quot;Agent ID»Name&quot;,
-                &quot;sClientID»sCompnyNm&quot;,
-                &quot;a.sClientID»b.sCompnyNm&quot;,
-                byCode ? 0 : 1);
+<span class="nc" id="L114">        poJSON = ShowDialogFX.Browse(poGRider,</span>
+<span class="nc" id="L115">                lsSQL,</span>
+<span class="nc" id="L116">                value,</span>
+<span class="nc" id="L117">                &quot;Agent ID»Name&quot;,</span>
+<span class="nc" id="L118">                &quot;sClientID»sCompnyNm&quot;,</span>
+<span class="nc" id="L119">                &quot;a.sClientID»b.sCompnyNm&quot;,</span>
+<span class="nc bnc" id="L120" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L122" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L123">            return poModel.openRecord((String) poJSON.get(&quot;sClientID&quot;));</span>
@@ -152,7 +152,7 @@ import javax.sql.rowset.CachedRowSet;
 
 <span class="nc" id="L153">                poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L154">                poJSON.put(&quot;message&quot;, &quot;Record loaded successfully.&quot;);</span>
-            } else {
+<span class="nc" id="L155">            } else {</span>
 <span class="nc" id="L156">                paModelList = new ArrayList&lt;&gt;();</span>
 <span class="nc" id="L157">                paModelList.add(SalesmanModel());</span>
 <span class="nc" id="L158">                poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
@@ -167,7 +167,7 @@ import javax.sql.rowset.CachedRowSet;
 <span class="nc" id="L167">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 <span class="nc" id="L168">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L169">            poJSON.put(&quot;message&quot;, MiscUtil.getException(ex));</span>
-<span class="nc" id="L170">        }</span>
+        }
 <span class="nc" id="L171">        return poJSON;</span>
     }
 
@@ -255,11 +255,11 @@ import javax.sql.rowset.CachedRowSet;
 <span class="nc" id="L255">                return poJSON;</span>
             }
 
-<span class="nc bnc" id="L258" title="All 2 branches missed.">            if (Integer.parseInt(poJSON.get(&quot;nUserLevl&quot;).toString())</span>
-                    &lt;= UserRight.ENCODER) {
+<span class="nc" id="L258">            if (Integer.parseInt(poJSON.get(&quot;nUserLevl&quot;).toString())</span>
+<span class="nc bnc" id="L259" title="All 2 branches missed.">                    &lt;= UserRight.ENCODER) {</span>
 <span class="nc" id="L260">                poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L261">                poJSON.put(&quot;message&quot;,</span>
-                        &quot;User is not an authorized approving officer..&quot;);
+<span class="nc" id="L262">                        &quot;User is not an authorized approving officer..&quot;);</span>
 <span class="nc" id="L263">                return poJSON;</span>
             }
         }
@@ -300,8 +300,8 @@ import javax.sql.rowset.CachedRowSet;
         }
 
 <span class="nc" id="L302">        poJSON = statusChange(poModel.getTable(),</span>
-<span class="nc bnc" id="L303" title="All 2 branches missed.">                (String) poModel.getValue(&quot;sClientID&quot;),</span>
-                remarks, lsStatus, !lbConfirm, false);
+<span class="nc" id="L303">                (String) poModel.getValue(&quot;sClientID&quot;),</span>
+<span class="nc bnc" id="L304" title="All 2 branches missed.">                remarks, lsStatus, !lbConfirm, false);</span>
 
 <span class="nc bnc" id="L306" title="All 2 branches missed.">        if (&quot;error&quot;.equals(poJSON.get(&quot;result&quot;))) {</span>
 <span class="nc" id="L307">            return poJSON;</span>
@@ -344,8 +344,8 @@ import javax.sql.rowset.CachedRowSet;
         }
 
 <span class="nc" id="L346">        poJSON = statusChange(poModel.getTable(),</span>
-<span class="nc bnc" id="L347" title="All 2 branches missed.">                (String) poModel.getValue(&quot;sClientID&quot;),</span>
-                remarks, lsStatus, !lbConfirm, false);
+<span class="nc" id="L347">                (String) poModel.getValue(&quot;sClientID&quot;),</span>
+<span class="nc bnc" id="L348" title="All 2 branches missed.">                remarks, lsStatus, !lbConfirm, false);</span>
 
 <span class="nc bnc" id="L350" title="All 2 branches missed.">        if (&quot;error&quot;.equals(poJSON.get(&quot;result&quot;))) {</span>
 <span class="nc" id="L351">            return poJSON;</span>
@@ -388,8 +388,8 @@ import javax.sql.rowset.CachedRowSet;
         }
 
 <span class="nc" id="L390">        poJSON = statusChange(poModel.getTable(),</span>
-<span class="nc bnc" id="L391" title="All 2 branches missed.">                (String) poModel.getValue(&quot;sClientID&quot;),</span>
-                remarks, lsStatus, !lbConfirm, false);
+<span class="nc" id="L391">                (String) poModel.getValue(&quot;sClientID&quot;),</span>
+<span class="nc bnc" id="L392" title="All 2 branches missed.">                remarks, lsStatus, !lbConfirm, false);</span>
 
 <span class="nc bnc" id="L394" title="All 2 branches missed.">        if (&quot;error&quot;.equals(poJSON.get(&quot;result&quot;))) {</span>
 <span class="nc" id="L395">            return poJSON;</span>
@@ -472,7 +472,7 @@ import javax.sql.rowset.CachedRowSet;
 <span class="nc bnc" id="L472" title="All 4 branches missed.">                    if(loRS.getString(&quot;sModified&quot;) != null &amp;&amp; !&quot;&quot;.equals(loRS.getString(&quot;sModified&quot;))){</span>
 <span class="nc bnc" id="L473" title="All 2 branches missed.">                        if(loRS.getString(&quot;sModified&quot;).length() &gt; 10){</span>
 <span class="nc" id="L474">                            lsEntry = getSysUser(poGRider.Decrypt(loRS.getString(&quot;sModified&quot;)));</span>
-                        } else {
+<span class="nc" id="L475">                        } else {</span>
 <span class="nc" id="L476">                            lsEntry = getSysUser(loRS.getString(&quot;sModified&quot;));</span>
                         }
                         // Get the LocalDateTime from your result set
@@ -487,7 +487,7 @@ import javax.sql.rowset.CachedRowSet;
 <span class="nc" id="L487">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L488">            poJSON.put(&quot;message&quot;, e.getMessage());</span>
 <span class="nc" id="L489">            return poJSON;</span>
-<span class="nc" id="L490">        }</span>
+        }
 
 <span class="nc" id="L492">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L493">        poJSON.put(&quot;sCompnyNm&quot;, lsEntry);</span>
@@ -511,7 +511,7 @@ import javax.sql.rowset.CachedRowSet;
 <span class="nc" id="L511">        } catch (SQLException e) {</span>
 <span class="nc" id="L512">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L513">            poJSON.put(&quot;message&quot;, e.getMessage());</span>
-<span class="nc" id="L514">        }</span>
+        }
 <span class="nc" id="L515">        return lsEntry;</span>
     }
     public JSONObject getConfirmedBy() throws SQLException, GuanzonException {
@@ -529,7 +529,7 @@ import javax.sql.rowset.CachedRowSet;
 <span class="nc bnc" id="L529" title="All 4 branches missed.">                    if (loRS.getString(&quot;sModified&quot;) != null &amp;&amp; !&quot;&quot;.equals(loRS.getString(&quot;sModified&quot;))) {</span>
 <span class="nc bnc" id="L530" title="All 2 branches missed.">                        if (loRS.getString(&quot;sModified&quot;).length() &gt; 10) {</span>
 <span class="nc" id="L531">                            lsConfirm = getSysUser(poGRider.Decrypt(loRS.getString(&quot;sModified&quot;)));</span>
-                        } else {
+<span class="nc" id="L532">                        } else {</span>
 <span class="nc" id="L533">                            lsConfirm = getSysUser(loRS.getString(&quot;sModified&quot;));</span>
                         }
                         // Get the LocalDateTime from your result set
@@ -544,7 +544,7 @@ import javax.sql.rowset.CachedRowSet;
 <span class="nc" id="L544">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L545">            poJSON.put(&quot;message&quot;, e.getMessage());</span>
 <span class="nc" id="L546">            return poJSON;</span>
-<span class="nc" id="L547">        }</span>
+        }
 
 <span class="nc" id="L549">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L550">        poJSON.put(&quot;sConfirmed&quot;, lsConfirm);</span>
@@ -609,8 +609,8 @@ import javax.sql.rowset.CachedRowSet;
                 &quot;FROM &quot; +
                 &quot;Sales_Agent&quot;;
 
-<span class="nc bnc" id="L612" title="All 2 branches missed.">        lsSQL = MiscUtil.addCondition(lsSQL,</span>
-<span class="nc" id="L613">                &quot;sClientID = &quot; + SQLUtil.toSQL(fsClientId != null ? fsClientId: &quot;&quot; + &quot; &quot;)</span>
+<span class="nc" id="L612">        lsSQL = MiscUtil.addCondition(lsSQL,</span>
+<span class="nc bnc" id="L613" title="All 2 branches missed.">                &quot;sClientID = &quot; + SQLUtil.toSQL(fsClientId != null ? fsClientId: &quot;&quot; + &quot; &quot;)</span>
         );
 
 <span class="nc" id="L616">        ResultSet loRS = poGRider.executeQuery(lsSQL);</span>
@@ -655,7 +655,7 @@ import javax.sql.rowset.CachedRowSet;
                 &quot;LEFT JOIN Province h ON h.sProvIDxx = d.cProvince&quot;;
 
 <span class="nc" id="L657">        lsSQL = MiscUtil.addCondition(lsSQL,</span>
-                &quot;b.cPrimaryx = '1' &quot; +
+<span class="nc" id="L658">                &quot;b.cPrimaryx = '1' &quot; +</span>
                         &quot;AND c.cPrimaryx = '1' &quot; +
                         &quot;AND d.cPrimaryx = '1' &quot; +
 <span class="nc" id="L661">                        &quot;AND a.sClientID = &quot; + SQLUtil.toSQL(fsClientId));</span>

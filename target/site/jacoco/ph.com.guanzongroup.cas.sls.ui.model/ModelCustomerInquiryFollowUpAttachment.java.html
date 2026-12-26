@@ -4,7 +4,7 @@
  */
 package ph.com.guanzongroup.cas.sls.ui.model;
 
-import org.guanzon.appdriver.agent.screen.ScreenInterface;
+import ph.com.guanzongroup.appdriver.agent.screen.ScreenInterface;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
 import javafx.collections.FXCollections;
@@ -39,7 +39,7 @@ public class ModelCustomerInquiryFollowUpAttachment {
     /*04272026 - Team 1 Removed 'Billing Statement' option in documentType as it dd not exist to options used in DV*/
 <span class="nc" id="L40">    public static ObservableList&lt;String&gt; documentType = FXCollections.observableArrayList(&quot;Miscellaneous&quot;);</span>
 
-    public ModelCustomerInquiryFollowUpAttachment(String index01,
+<span class="nc" id="L42">    public ModelCustomerInquiryFollowUpAttachment(String index01,</span>
                                                   String index02,
                                                   String index03,
                                                   String index04,
@@ -58,7 +58,7 @@ public class ModelCustomerInquiryFollowUpAttachment {
                                                   String index17,
                                                   String index18,
                                                   String index19,
-<span class="nc" id="L61">                                                  String index20) {</span>
+                                                  String index20) {
 
 <span class="nc" id="L63">        this.index01 = new SimpleStringProperty(index01);</span>
 <span class="nc" id="L64">        this.index02 = new SimpleStringProperty(index02);</span>
@@ -82,16 +82,16 @@ public class ModelCustomerInquiryFollowUpAttachment {
 <span class="nc" id="L82">        this.index20 = new SimpleStringProperty(index20);</span>
 <span class="nc" id="L83">    }</span>
 
-    public ModelCustomerInquiryFollowUpAttachment(String index01,
-<span class="nc" id="L86">                                                  String index02) {</span>
+<span class="nc" id="L85">    public ModelCustomerInquiryFollowUpAttachment(String index01,</span>
+                                                  String index02) {
 
 <span class="nc" id="L88">        this.index01 = new SimpleStringProperty(index01);</span>
 <span class="nc" id="L89">        this.index02 = new SimpleStringProperty(index02);</span>
 
 <span class="nc" id="L91">    }</span>
-    public ModelCustomerInquiryFollowUpAttachment(String index01,
+<span class="nc" id="L92">    public ModelCustomerInquiryFollowUpAttachment(String index01,</span>
                                                   String index02,
-<span class="nc" id="L94">                                                  String index03) {</span>
+                                                  String index03) {
 
 <span class="nc" id="L96">        this.index01 = new SimpleStringProperty(index01);</span>
 <span class="nc" id="L97">        this.index02 = new SimpleStringProperty(index02);</span>

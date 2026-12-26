@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SalesInquirySourceController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-sls</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.sls.ui</a> &gt; <span class="el_source">SalesInquirySourceController.java</span></div><h1>SalesInquirySourceController.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.sls.ui;
 
-import org.guanzon.appdriver.agent.screen.ScreenFooter;
-import org.guanzon.appdriver.agent.screen.ScreenAccess;
-import org.guanzon.appdriver.agent.screen.ScreenSignals;
-import org.guanzon.appdriver.agent.screen.ScreenInterface;
+import ph.com.guanzongroup.appdriver.agent.screen.ScreenFooter;
+import ph.com.guanzongroup.appdriver.agent.screen.ScreenAccess;
+import ph.com.guanzongroup.appdriver.agent.screen.ScreenSignals;
+import ph.com.guanzongroup.appdriver.agent.screen.ScreenInterface;
 import ph.com.guanzongroup.cas.sls.ui.utility.JFXUtil;
 import java.net.URL;
 import java.sql.SQLException;
@@ -23,12 +23,12 @@ import javafx.scene.control.TextField;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
-import org.guanzon.appdriver.agent.ShowMessageFX;
-import org.guanzon.appdriver.base.CommonUtils;
-import org.guanzon.appdriver.base.GRiderCAS;
-import org.guanzon.appdriver.base.GuanzonException;
-import org.guanzon.appdriver.base.MiscUtil;
-import org.guanzon.appdriver.constant.EditMode;
+import ph.com.guanzongroup.appdriver.agent.ShowMessageFX;
+import ph.com.guanzongroup.appdriver.base.CommonUtils;
+import ph.com.guanzongroup.appdriver.base.GRiderCAS;
+import ph.com.guanzongroup.appdriver.base.GuanzonException;
+import ph.com.guanzongroup.appdriver.base.MiscUtil;
+import ph.com.guanzongroup.appdriver.constant.EditMode;
 import org.json.simple.JSONObject;
 import ph.com.guanzongroup.cas.sls.ui.SalesScreenControllers;
 import ph.com.guanzongroup.cas.sls.ui.model.ModelResultSet;
@@ -112,7 +112,7 @@ import ph.com.guanzongroup.cas.sls.ui.model.ModelResultSet;
 <span class="nc" id="L112">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
 <span class="nc" id="L113">        } catch (GuanzonException ex) {</span>
 <span class="nc" id="L114">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
-<span class="nc" id="L115">        }</span>
+        }
         //user access: hide the buttons of the actions this user may not use (keys as in SalesScreens)
 <span class="nc" id="L117">        ScreenAccess.of(oApp, this)</span>
 <span class="nc" id="L118">                .action(&quot;NEW&quot;, btnNew)</span>
@@ -156,7 +156,7 @@ import ph.com.guanzongroup.cas.sls.ui.model.ModelResultSet;
 <span class="nc" id="L156">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
 <span class="nc" id="L157">        } catch (GuanzonException ex) {</span>
 <span class="nc" id="L158">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
-<span class="nc" id="L159">        }</span>
+        }
 <span class="nc" id="L160">    }</span>
 
     public void loadRecordSearch() {
@@ -166,7 +166,7 @@ import ph.com.guanzongroup.cas.sls.ui.model.ModelResultSet;
 <span class="nc" id="L166">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
 <span class="nc" id="L167">        } catch (GuanzonException ex) {</span>
 <span class="nc" id="L168">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
-<span class="nc" id="L169">        }</span>
+        }
 <span class="nc" id="L170">        JFXUtil.updateCaretPositions(apBrowse);</span>
 <span class="nc" id="L171">    }</span>
 
@@ -178,7 +178,7 @@ import ph.com.guanzongroup.cas.sls.ui.model.ModelResultSet;
 <span class="nc" id="L178">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
 <span class="nc" id="L179">        } catch (GuanzonException ex) {</span>
 <span class="nc" id="L180">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
-<span class="nc" id="L181">        }</span>
+        }
 <span class="nc" id="L182">    }</span>
 
 <span class="nc" id="L184">    final ChangeListener&lt;? super Boolean&gt; txtMaster_Focus = (o, ov, nv) -&gt; {</span>
@@ -192,11 +192,11 @@ import ph.com.guanzongroup.cas.sls.ui.model.ModelResultSet;
             }
 <span class="nc bnc" id="L193" title="All 2 branches missed.">            if (!nv) {</span>
                 /*Lost Focus*/
-<span class="nc bnc" id="L195" title="All 2 branches missed.">                switch (lsTxtFieldID) {</span>
+<span class="nc bnc" id="L195" title="All 3 branches missed.">                switch (lsTxtFieldID) {</span>
                     case &quot;tfDescription&quot;:
 <span class="nc" id="L197">                        poInquirySourceController.SalesInquirySources().getModel().setDescription(lsValue);</span>
 <span class="nc" id="L198">                        loadRecordMaster();</span>
-<span class="nc" id="L199">                        break;</span>
+                        break;
                     case &quot;tfSearchInquiry&quot;:
                         break;
 
@@ -205,7 +205,7 @@ import ph.com.guanzongroup.cas.sls.ui.model.ModelResultSet;
             }
 <span class="nc" id="L206">        } catch (GuanzonException | SQLException ex) {</span>
 <span class="nc" id="L207">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
-<span class="nc" id="L208">        }</span>
+        }
 <span class="nc" id="L209">    };</span>
 
     public void initTextFields() {
@@ -235,7 +235,7 @@ import ph.com.guanzongroup.cas.sls.ui.model.ModelResultSet;
                     case &quot;btnClose&quot;:
 <span class="nc bnc" id="L236" title="All 2 branches missed.">                        if (ShowMessageFX.OkayCancel(null, &quot;Close Tab&quot;, &quot;Are you sure you want to close this Tab?&quot;) == true) {</span>
 <span class="nc" id="L237">                            closeScreen(apMainAnchor);</span>
-                        } else {
+<span class="nc" id="L238">                        } else {</span>
 <span class="nc" id="L239">                            return;</span>
                         }
                         break;
@@ -282,7 +282,7 @@ import ph.com.guanzongroup.cas.sls.ui.model.ModelResultSet;
 <span class="nc" id="L282">                                ShowMessageFX.Information(null, pxeModuleName, (String) poJSON.get(&quot;message&quot;));</span>
 <span class="nc" id="L283">                                btnNew.fire();</span>
                             }
-                        } else {
+<span class="nc" id="L285">                        } else {</span>
 <span class="nc" id="L286">                            return;</span>
                         }
                         break;
@@ -297,7 +297,7 @@ import ph.com.guanzongroup.cas.sls.ui.model.ModelResultSet;
             }
 <span class="nc" id="L298">        } catch (CloneNotSupportedException | SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L299">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
-<span class="nc" id="L300">        }</span>
+        }
 <span class="nc" id="L301">    }</span>
 
     private void clearTextFields() {

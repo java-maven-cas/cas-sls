@@ -1,6 +1,6 @@
 package ph.com.guanzongroup.cas.sls.validator;
 
-import org.guanzon.appdriver.iface.GValidator;
+import ph.com.guanzongroup.appdriver.iface.GValidator;
 
 public class Sales_Reservation_Validator_Factory {
 

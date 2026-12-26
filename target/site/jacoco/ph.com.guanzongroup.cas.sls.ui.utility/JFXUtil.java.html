@@ -132,12 +132,12 @@ import javafx.util.Pair;
 import javafx.util.StringConverter;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.rendering.PDFRenderer;
-import org.guanzon.appdriver.agent.ShowMessageFX;
-import org.guanzon.appdriver.base.SQLUtil;
-import org.guanzon.appdriver.constant.EditMode;
+import ph.com.guanzongroup.appdriver.agent.ShowMessageFX;
+import ph.com.guanzongroup.appdriver.base.SQLUtil;
+import ph.com.guanzongroup.appdriver.constant.EditMode;
 import org.json.simple.JSONObject;
-import org.guanzon.appdriver.agent.screen.ScreenInterface;
-import org.guanzon.appdriver.base.GRiderCAS;
+import ph.com.guanzongroup.appdriver.agent.screen.ScreenInterface;
+import ph.com.guanzongroup.appdriver.base.GRiderCAS;
 
 /**
  * Date : 4/28/2025 Recent update: 07/24/2026
@@ -187,7 +187,7 @@ import org.guanzon.appdriver.base.GRiderCAS;
 <span class="nc" id="L187">                        foundColumn = column;</span>
 <span class="nc" id="L188">                        break;</span>
                     }
-<span class="nc" id="L190">                }</span>
+                }
 
 <span class="nc bnc" id="L192" title="All 2 branches missed.">                if (foundColumn == null) {</span>
 //                    System.err.println(&quot;NO COLUMN WITH minWidth == 0 (USE_COMPUTED_SIZE) found in table: &quot; + tableView.getId());
@@ -265,7 +265,7 @@ import org.guanzon.appdriver.base.GRiderCAS;
 <span class="nc" id="L265">                        super.updateItem(item, empty);</span>
 <span class="nc bnc" id="L266" title="All 4 branches missed.">                        if (item == null || empty) {</span>
 <span class="nc" id="L267">                            setStyle(&quot;&quot;); // Reset style</span>
-                        } else {
+<span class="nc" id="L268">                        } else {</span>
 <span class="nc" id="L269">                            String key = keyExtractor.apply(item);</span>
 <span class="nc bnc" id="L270" title="All 2 branches missed.">                            if (highlightMap.containsKey(key)) {</span>
 <span class="nc" id="L271">                                List&lt;String&gt; colors = highlightMap.get(key);</span>
@@ -298,7 +298,7 @@ import org.guanzon.appdriver.base.GRiderCAS;
 <span class="nc bnc" id="L298" title="All 2 branches missed.">                if (!&quot;0&quot;.equals(pair.getValue())) {</span>
 <span class="nc" id="L299">                    plFinal.add(new Pair&lt;&gt;(pair.getKey(), pair.getValue()));</span>
                 }
-<span class="nc" id="L301">            }</span>
+            }
         }
 
         //decide if to reset the temporary highlights made
@@ -311,7 +311,7 @@ import org.guanzon.appdriver.base.GRiderCAS;
 <span class="nc bnc" id="L311" title="All 2 branches missed.">            if (!&quot;0&quot;.equals(pair.getValue())) {</span>
 <span class="nc" id="L312">                highlightByKey(tblView, pair.getKey(), color, highlightedRows);</span>
             }
-<span class="nc" id="L314">        }</span>
+        }
 <span class="nc" id="L315">    }</span>
 
     /* Experimental function unused*/
@@ -321,14 +321,14 @@ import org.guanzon.appdriver.base.GRiderCAS;
 <span class="nc bnc" id="L321" title="All 2 branches missed.">                if (event.getCode() == KeyCode.ENTER) {</span>
 <span class="nc" id="L322">                    Node source = (Node) event.getSource();</span>
 <span class="nc" id="L323">                    source.fireEvent(new KeyEvent(</span>
-                            KeyEvent.KEY_PRESSED,
-                            &quot;&quot;,
-                            &quot;&quot;,
-                            KeyCode.TAB,
-                            false,
-                            false,
-                            false,
-                            false
+<span class="nc" id="L324">                            KeyEvent.KEY_PRESSED,</span>
+<span class="nc" id="L325">                            &quot;&quot;,</span>
+<span class="nc" id="L326">                            &quot;&quot;,</span>
+<span class="nc" id="L327">                            KeyCode.TAB,</span>
+<span class="nc" id="L328">                            false,</span>
+<span class="nc" id="L329">                            false,</span>
+<span class="nc" id="L330">                            false,</span>
+<span class="nc" id="L331">                            false</span>
                     ));
 <span class="nc" id="L333">                    event.consume();</span>
                 }
@@ -357,16 +357,16 @@ import org.guanzon.appdriver.base.GRiderCAS;
 <span class="nc bnc" id="L357" title="All 2 branches missed.">                            if (isSelected()) {</span>
                                 // hovering current selected item
 <span class="nc" id="L359">                                setStyle(&quot;-fx-background-color: &quot; + hexcolor + &quot;; -fx-text-fill: black;&quot;);</span>
-                            } else {
+<span class="nc" id="L360">                            } else {</span>
                                 // hovering other items
 <span class="nc" id="L362">                                setStyle(&quot;-fx-background-color: &quot; + hexcolor + &quot;; -fx-text-fill: white;&quot;);</span>
                             }
-                        } else {
+<span class="nc" id="L364">                        } else {</span>
 <span class="nc" id="L365">                            updateColor();</span>
                         }
                     }
 <span class="nc" id="L368">                });</span>
-<span class="nc" id="L369">            }</span>
+            }
 
             @Override
             protected void updateItem(T item, boolean empty) {
@@ -392,11 +392,11 @@ import org.guanzon.appdriver.base.GRiderCAS;
                 // For keyboard navigation or selection, always black text
 <span class="nc bnc" id="L393" title="All 4 branches missed.">                if (isSel || isFoc) {</span>
 <span class="nc" id="L394">                    setStyle(&quot;-fx-background-color: &quot; + hexcolor + &quot;; -fx-text-fill: black;&quot;);</span>
-                } else {
+<span class="nc" id="L395">                } else {</span>
 <span class="nc" id="L396">                    setStyle(&quot;-fx-background-color: transparent; -fx-text-fill: black;&quot;);</span>
                 }
 <span class="nc" id="L398">            }</span>
-        });
+<span class="nc" id="L399">        });</span>
 
         // Displayed value in the ComboBox (should look normal)
 <span class="nc" id="L402">        comboBox.setButtonCell(new ListCell&lt;T&gt;() {</span>
@@ -406,7 +406,7 @@ import org.guanzon.appdriver.base.GRiderCAS;
 <span class="nc bnc" id="L406" title="All 4 branches missed.">                if (empty || item == null) {</span>
 <span class="nc" id="L407">                    setText(null);</span>
 <span class="nc" id="L408">                    setStyle(&quot;&quot;);</span>
-                } else {
+<span class="nc" id="L409">                } else {</span>
 <span class="nc" id="L410">                    setText(item.toString());</span>
 <span class="nc" id="L411">                    setStyle(&quot;-fx-background-color: transparent; -fx-text-fill: black;&quot;);</span>
                 }
@@ -466,18 +466,18 @@ import org.guanzon.appdriver.base.GRiderCAS;
 <span class="nc" id="L466">            String text = textField.getText();</span>
 <span class="nc bnc" id="L467" title="All 4 branches missed.">            if (text != null &amp;&amp; !&quot;&quot;.equals(text)) {</span>
 <span class="nc" id="L468">                Pos alignment = textField.getAlignment();</span>
-<span class="nc bnc" id="L469" title="All 8 branches missed.">                if (alignment == Pos.CENTER_RIGHT || alignment == Pos.BASELINE_RIGHT</span>
-                        || alignment == Pos.TOP_RIGHT || alignment == Pos.BOTTOM_RIGHT) {
+<span class="nc bnc" id="L469" title="All 4 branches missed.">                if (alignment == Pos.CENTER_RIGHT || alignment == Pos.BASELINE_RIGHT</span>
+<span class="nc bnc" id="L470" title="All 4 branches missed.">                        || alignment == Pos.TOP_RIGHT || alignment == Pos.BOTTOM_RIGHT) {</span>
 <span class="nc" id="L471">                    textField.positionCaret(0); // Caret at start</span>
-                } else {
+<span class="nc" id="L472">                } else {</span>
 <span class="nc bnc" id="L473" title="All 2 branches missed.">                    if (textField.isFocused()) {</span>
 <span class="nc" id="L474">                        textField.positionCaret(text.length()); // Caret at end if focused</span>
-                    } else {
+<span class="nc" id="L475">                    } else {</span>
 <span class="nc" id="L476">                        textField.positionCaret(0); // Caret at start if not focused</span>
                     }
                 }
             }
-<span class="nc" id="L480">        }</span>
+        }
 <span class="nc" id="L481">    }</span>
 
     // private
@@ -495,7 +495,7 @@ import org.guanzon.appdriver.base.GRiderCAS;
 <span class="nc bnc" id="L495" title="All 2 branches missed.">            } else if (node instanceof Parent) {</span>
 <span class="nc" id="L496">                textFields.addAll(getAllTextFields((Parent) node));</span>
             }
-<span class="nc" id="L498">        }</span>
+        }
 <span class="nc" id="L499">        return textFields;</span>
     }
 
@@ -552,12 +552,12 @@ import org.guanzon.appdriver.base.GRiderCAS;
 <span class="nc" id="L552">                    FXCollections.observableArrayList(filteredData.subList(Math.min(fromIndex, minIndex), minIndex)));</span>
 <span class="nc" id="L553">            sortedData.comparatorProperty().bind(tbl.comparatorProperty());</span>
 <span class="nc" id="L554">        } catch (Exception e) {</span>
-<span class="nc" id="L555">        }</span>
+        }
         try {
 <span class="nc" id="L557">            tbl.setItems(FXCollections.observableArrayList(filteredData.subList(fromIndex, toIndex)));</span>
 <span class="nc" id="L558">        } catch (Exception e) {</span>
 
-<span class="nc" id="L560">        }</span>
+        }
 <span class="nc" id="L561">    }</span>
 
     /* used to display pop-up dialog form*/
@@ -770,7 +770,7 @@ import org.guanzon.appdriver.base.GRiderCAS;
 <span class="nc" id="L770">            pdfGroup.setOnMouseReleased(e -&gt; lastMouse.set(null));</span>
 <span class="nc" id="L771">        } catch (IOException ex) {</span>
 <span class="nc" id="L772">            Logger.getLogger(JFXUtil.class.getName()).log(Level.SEVERE, null, ex);</span>
-<span class="nc" id="L773">        }</span>
+        }
 <span class="nc" id="L774">    }</span>
 
     /* Used for displaying attachment */
@@ -779,10 +779,10 @@ import org.guanzon.appdriver.base.GRiderCAS;
 <span class="nc" id="L779">        Bounds clipBounds = stackPane.getClip().getBoundsInParent();</span>
 <span class="nc" id="L780">        Bounds imageBounds = imageView.getBoundsInParent();</span>
 
-<span class="nc bnc" id="L782" title="All 2 branches missed.">        return imageBounds.getMaxX() &lt; clipBounds.getMinX()</span>
+<span class="nc bnc" id="L782" title="All 4 branches missed.">        return imageBounds.getMaxX() &lt; clipBounds.getMinX()</span>
 <span class="nc bnc" id="L783" title="All 2 branches missed.">                || imageBounds.getMinX() &gt; clipBounds.getMaxX()</span>
 <span class="nc bnc" id="L784" title="All 2 branches missed.">                || imageBounds.getMaxY() &lt; clipBounds.getMinY()</span>
-<span class="nc bnc" id="L785" title="All 2 branches missed.">                || imageBounds.getMinY() &gt; clipBounds.getMaxY();</span>
+<span class="nc" id="L785">                || imageBounds.getMinY() &gt; clipBounds.getMaxY();</span>
     }
 
     /* Used for displaying attachment */
@@ -853,7 +853,7 @@ import org.guanzon.appdriver.base.GRiderCAS;
             // Image is wider than container → fit width
 <span class="nc" id="L854">            imageView.setFitWidth(ldstackPaneWidth);</span>
 <span class="nc" id="L855">            imageView.setFitHeight(ldstackPaneWidth / imageRatio);</span>
-        } else {
+<span class="nc" id="L856">        } else {</span>
             // Image is taller than container → fit height
 <span class="nc" id="L858">            imageView.setFitHeight(ldstackPaneHeight);</span>
 <span class="nc" id="L859">            imageView.setFitWidth(ldstackPaneHeight * imageRatio);</span>
@@ -908,7 +908,7 @@ import org.guanzon.appdriver.base.GRiderCAS;
 <span class="nc" id="L908">                            super.updateItem(item, empty);</span>
 <span class="nc bnc" id="L909" title="All 4 branches missed.">                            if (empty || item == null) {</span>
 <span class="nc" id="L910">                                setText(null);</span>
-                            } else {
+<span class="nc" id="L911">                            } else {</span>
 <span class="nc" id="L912">                                String text = item.toString().replaceAll(&quot;\\r?\\n&quot;, &quot;&quot;);</span>
 <span class="nc" id="L913">                                setText(text);</span>
                             }
@@ -919,7 +919,7 @@ import org.guanzon.appdriver.base.GRiderCAS;
 <span class="nc" id="L919">                    return cell;</span>
                 });
             }
-<span class="nc" id="L922">        }</span>
+        }
 
         // disable column reordering
 <span class="nc" id="L925">        keepColumnOrder(tableView);</span>
@@ -976,7 +976,7 @@ import org.guanzon.appdriver.base.GRiderCAS;
 <span class="nc bnc" id="L976" title="All 2 branches missed.">            } else if (node instanceof Parent) {</span>
 <span class="nc" id="L977">                clearTextInputsRecursive((Parent) node);</span>
             }
-<span class="nc" id="L979">        }</span>
+        }
 <span class="nc" id="L980">    }</span>
 
     public static void clearNodes(Node... nodes) {
@@ -1070,7 +1070,7 @@ import org.guanzon.appdriver.base.GRiderCAS;
 <span class="nc bnc" id="L1070" title="All 2 branches missed.">                    if (!tf.getStyleClass().contains(&quot;DisabledTextField&quot;)) {</span>
 <span class="nc" id="L1071">                        tf.getStyleClass().add(&quot;DisabledTextField&quot;);</span>
                     }
-                } else {
+<span class="nc" id="L1073">                } else {</span>
 <span class="nc" id="L1074">                    tf.getStyleClass().remove(&quot;DisabledTextField&quot;);</span>
                 }
 
@@ -1089,7 +1089,7 @@ import org.guanzon.appdriver.base.GRiderCAS;
 <span class="nc bnc" id="L1089" title="All 2 branches missed.">            } else if (obj instanceof Control) {</span>
 <span class="nc" id="L1090">                ((Control) obj).setDisable(disable);</span>
 
-            } else {
+<span class="nc" id="L1092">            } else {</span>
 <span class="nc" id="L1093">                System.out.println(&quot;Unsupported element type: &quot; + obj.getClass().getSimpleName());</span>
             }
         }
@@ -1134,7 +1134,7 @@ import org.guanzon.appdriver.base.GRiderCAS;
 <span class="nc bnc" id="L1134" title="All 2 branches missed.">            if (node instanceof Parent) {</span>
 <span class="nc" id="L1135">                disableRecursively((Parent) node, disable, exceptions);</span>
             }
-<span class="nc" id="L1137">        }</span>
+        }
 <span class="nc" id="L1138">    }</span>
 
     /*Sets a listener to any node*/
@@ -1152,8 +1152,8 @@ import org.guanzon.appdriver.base.GRiderCAS;
 <span class="nc bnc" id="L1152" title="All 2 branches missed.">        } else if (node instanceof AnchorPane) {</span>
 <span class="nc bnc" id="L1153" title="All 2 branches missed.">            for (Node child : ((AnchorPane) node).getChildren()) {</span>
 <span class="nc" id="L1154">                processNodeRecursive(child, listener);</span>
-<span class="nc" id="L1155">            }</span>
-        } else {
+            }
+<span class="nc" id="L1156">        } else {</span>
 <span class="nc bnc" id="L1157" title="All 2 branches missed.">            if (node instanceof Control) {</span>
 <span class="nc" id="L1158">                ((Control) node).focusedProperty().addListener(listener);</span>
             }
@@ -1172,7 +1172,7 @@ import org.guanzon.appdriver.base.GRiderCAS;
 <span class="nc bnc" id="L1172" title="All 2 branches missed.">        } else if (node instanceof Parent) {</span>
 <span class="nc bnc" id="L1173" title="All 2 branches missed.">            for (Node child : ((Parent) node).getChildrenUnmodifiable()) {</span>
 <span class="nc" id="L1174">                processNodeRecursive(child, listener);</span>
-<span class="nc" id="L1175">            }</span>
+            }
         }
 <span class="nc" id="L1177">    }</span>
 
@@ -1213,7 +1213,7 @@ import org.guanzon.appdriver.base.GRiderCAS;
 <span class="nc" id="L1213">                datePicker.getEditor().setText(formatter.format(parsedDate));</span>
 <span class="nc" id="L1214">                inputText = datePicker.getEditor().getText();</span>
 <span class="nc" id="L1215">            } catch (DateTimeParseException ignored) {</span>
-<span class="nc" id="L1216">            }</span>
+            }
         }
 
 <span class="nc bnc" id="L1219" title="All 4 branches missed.">        if (inputText != null &amp;&amp; !inputText.trim().isEmpty()) {</span>
@@ -1224,7 +1224,7 @@ import org.guanzon.appdriver.base.GRiderCAS;
 <span class="nc" id="L1224">                poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L1225">                poJSON.put(&quot;message&quot;, &quot;Invalid date format. Please use MM/dd/yyyy format.&quot;);</span>
 <span class="nc" id="L1226">                return new JFXUtilDateResult(&quot;&quot;, selectedDate, poJSON);</span>
-<span class="nc" id="L1227">            }</span>
+            }
         } else {
 <span class="nc" id="L1229">            selectedDate = datePicker.getValue();</span>
         }
@@ -1257,7 +1257,7 @@ import org.guanzon.appdriver.base.GRiderCAS;
                     // Recursively check for nested TextFields
 <span class="nc" id="L1258">                    applyListenerToNestedTextFields((Parent) node, listener);</span>
                 }
-<span class="nc" id="L1260">            }</span>
+            }
         }
 <span class="nc" id="L1262">    }</span>
 
@@ -1269,7 +1269,7 @@ import org.guanzon.appdriver.base.GRiderCAS;
 <span class="nc bnc" id="L1269" title="All 2 branches missed.">            } else if (child instanceof Parent) {</span>
 <span class="nc" id="L1270">                applyListenerToNestedTextFields((Parent) child, listener);</span>
             }
-<span class="nc" id="L1272">        }</span>
+        }
 <span class="nc" id="L1273">    }</span>
 
     public static List&lt;String&gt; getTextFieldsIDWithPrompt(String lsPromptMsg, AnchorPane... panes) {
@@ -1277,7 +1277,7 @@ import org.guanzon.appdriver.base.GRiderCAS;
 <span class="nc bnc" id="L1277" title="All 2 branches missed.">        for (AnchorPane pane : panes) {</span>
 <span class="nc bnc" id="L1278" title="All 2 branches missed.">            for (Node node : pane.getChildren()) {</span>
 <span class="nc" id="L1279">                collectTextFieldIDs(node, lsPromptMsg, results);</span>
-<span class="nc" id="L1280">            }</span>
+            }
         }
 <span class="nc" id="L1282">        return results;</span>
     }
@@ -1300,12 +1300,12 @@ import org.guanzon.appdriver.base.GRiderCAS;
 <span class="nc" id="L1300">            Pane pane = (Pane) node;</span>
 <span class="nc bnc" id="L1301" title="All 2 branches missed.">            for (Node child : pane.getChildren()) {</span>
 <span class="nc" id="L1302">                collectTextFieldIDs(child, lsprompt, results);</span>
-<span class="nc" id="L1303">            }</span>
+            }
 <span class="nc bnc" id="L1304" title="All 2 branches missed.">        } else if (node instanceof Group) {</span>
 <span class="nc" id="L1305">            Group group = (Group) node;</span>
 <span class="nc bnc" id="L1306" title="All 2 branches missed.">            for (Node child : group.getChildren()) {</span>
 <span class="nc" id="L1307">                collectTextFieldIDs(child, lsprompt, results);</span>
-<span class="nc" id="L1308">            }</span>
+            }
         }
 <span class="nc" id="L1310">    }</span>
 
@@ -1321,7 +1321,7 @@ import org.guanzon.appdriver.base.GRiderCAS;
 <span class="nc" id="L1321">        textArea.applyCss();</span>
 <span class="nc" id="L1322">        textArea.layout();</span>
 <span class="nc" id="L1323">        textArea.setStyle(</span>
-                &quot;-fx-font-size: 10pt;&quot;
+<span class="nc" id="L1324">                &quot;-fx-font-size: 10pt;&quot;</span>
                 + &quot;-fx-border-radius: 2px;&quot;
                 + &quot;-fx-opacity: 1.0;&quot;
                 + &quot;-fx-background-color: grey, white;&quot;
@@ -1333,7 +1333,7 @@ import org.guanzon.appdriver.base.GRiderCAS;
 <span class="nc" id="L1333">        ScrollPane scrollPane = (ScrollPane) textArea.lookup(&quot;.scroll-pane&quot;);</span>
 <span class="nc bnc" id="L1334" title="All 2 branches missed.">        if (scrollPane != null) {</span>
 <span class="nc" id="L1335">            scrollPane.setStyle(</span>
-                    &quot;-fx-focus-color: -fx-focus-color;&quot;
+<span class="nc" id="L1336">                    &quot;-fx-focus-color: -fx-focus-color;&quot;</span>
                     + &quot;-fx-vbar-policy: as-needed;&quot;
                     + &quot;-fx-background-color: transparent;&quot;
                     + &quot;-fx-opacity: 1.0;&quot;
@@ -1362,14 +1362,14 @@ import org.guanzon.appdriver.base.GRiderCAS;
 <span class="nc" id="L1362">            textArea.focusedProperty().addListener((obs, oldVal, isFocused) -&gt; {</span>
 <span class="nc bnc" id="L1363" title="All 2 branches missed.">                if (isFocused) {</span>
 <span class="nc" id="L1364">                    textArea.setStyle(</span>
-                            &quot;-fx-background-color: orange, white;&quot;
+<span class="nc" id="L1365">                            &quot;-fx-background-color: orange, white;&quot;</span>
                             + &quot;-fx-text-fill: black;&quot;
                             + &quot;-fx-border-color: orange;&quot;
                     );
 
-                } else {
+<span class="nc" id="L1370">                } else {</span>
 <span class="nc" id="L1371">                    textArea.setStyle(</span>
-                            &quot;-fx-background-color: grey, white;&quot;
+<span class="nc" id="L1372">                            &quot;-fx-background-color: grey, white;&quot;</span>
                             + &quot;-fx-text-fill: black;&quot;
                             + &quot;-fx-border-color: grey;&quot;
                     );
@@ -1507,7 +1507,7 @@ import org.guanzon.appdriver.base.GRiderCAS;
 <span class="nc" id="L1507">        loContainer.setMinSize(260, 130);</span>
 <span class="nc" id="L1508">        loContainer.setMaxSize(260, 130);</span>
 <span class="nc" id="L1509">        loContainer.setStyle(</span>
-                &quot;-fx-background-color: white;&quot;
+<span class="nc" id="L1510">                &quot;-fx-background-color: white;&quot;</span>
                 + &quot;-fx-background-radius: 5;&quot;
                 + &quot;-fx-border-radius: 5;&quot;
                 + &quot;-fx-border-color: #D8D8D8;&quot;
@@ -1574,7 +1574,7 @@ import org.guanzon.appdriver.base.GRiderCAS;
 <span class="nc" id="L1574">        title = title.trim();</span>
 
 <span class="nc" id="L1576">        String[] generalSuffixes = {</span>
-            &quot;Entry&quot;, &quot;Confirmation&quot;, &quot;History&quot;, &quot;Approval&quot;
+<span class="nc" id="L1577">            &quot;Entry&quot;, &quot;Confirmation&quot;, &quot;History&quot;, &quot;Approval&quot;</span>
         };
 
 <span class="nc bnc" id="L1580" title="All 2 branches missed.">        for (String suffix : generalSuffixes) {</span>
@@ -1798,11 +1798,11 @@ import org.guanzon.appdriver.base.GRiderCAS;
 <span class="nc" id="L1798">                            textField.positionCaret(data.newCaretPos);</span>
 <span class="nc" id="L1799">                        });</span>
 <span class="nc" id="L1800">                    } catch (Exception e) {</span>
-<span class="nc" id="L1801">                    }</span>
+                    }
 <span class="nc" id="L1802">                    data.isUpdating = false;</span>
 <span class="nc" id="L1803">                } catch (Exception e) {</span>
 <span class="nc" id="L1804">                    data.isUpdating = false;</span>
-<span class="nc" id="L1805">                }</span>
+                }
 
 <span class="nc" id="L1807">            });</span>
         }
@@ -1889,11 +1889,11 @@ import org.guanzon.appdriver.base.GRiderCAS;
 <span class="nc" id="L1889">                            textField.positionCaret(data.newCaretPos);</span>
 <span class="nc" id="L1890">                        });</span>
 <span class="nc" id="L1891">                    } catch (Exception e) {</span>
-<span class="nc" id="L1892">                    }</span>
+                    }
 <span class="nc" id="L1893">                    data.isUpdating = false;</span>
 <span class="nc" id="L1894">                } catch (Exception e) {</span>
 <span class="nc" id="L1895">                    data.isUpdating = false;</span>
-<span class="nc" id="L1896">                }</span>
+                }
 
 <span class="nc" id="L1898">            });</span>
         }
@@ -2061,7 +2061,7 @@ import org.guanzon.appdriver.base.GRiderCAS;
 <span class="nc" id="L2061">                            break;</span>
                         }
                     }
-<span class="nc" id="L2064">                }</span>
+                }
 <span class="nc" id="L2065">                yearLabel.setText(String.valueOf(selectedYear));</span>
 <span class="nc" id="L2066">            }</span>
 
@@ -2095,14 +2095,14 @@ import org.guanzon.appdriver.base.GRiderCAS;
 <span class="nc" id="L2095">            return;</span>
         }
 <span class="nc" id="L2097">        KeyEvent keyEvent = new KeyEvent(</span>
-                KeyEvent.KEY_PRESSED,
-                &quot;&quot;, // character
-                &quot;&quot;, // text
-                keyCode,
-                false, // shiftDown
-                false, // controlDown
-                false, // altDown
-                false // metaDown
+<span class="nc" id="L2098">                KeyEvent.KEY_PRESSED,</span>
+<span class="nc" id="L2099">                &quot;&quot;, // character</span>
+<span class="nc" id="L2100">                &quot;&quot;, // text</span>
+<span class="nc" id="L2101">                keyCode,</span>
+<span class="nc" id="L2102">                false, // shiftDown</span>
+<span class="nc" id="L2103">                false, // controlDown</span>
+<span class="nc" id="L2104">                false, // altDown</span>
+<span class="nc" id="L2105">                false // metaDown</span>
         );
 <span class="nc" id="L2107">        targetNode.fireEvent(keyEvent);</span>
 <span class="nc" id="L2108">    }</span>
@@ -2146,7 +2146,7 @@ import org.guanzon.appdriver.base.GRiderCAS;
 <span class="nc" id="L2146">                    return result;</span>
                 }
             }
-<span class="nc" id="L2149">        }</span>
+        }
 <span class="nc" id="L2150">        return null;</span>
     }
 
@@ -2184,14 +2184,14 @@ import org.guanzon.appdriver.base.GRiderCAS;
 <span class="nc" id="L2184">                checkBox.hoverProperty().addListener((obs, oldVal, newVal) -&gt; {</span>
 <span class="nc bnc" id="L2185" title="All 2 branches missed.">                    if (newVal) {</span>
 <span class="nc bnc" id="L2186" title="All 2 branches missed.">                        checkBox.setCursor(checkBox.isDisabled() ? Cursor.DEFAULT : Cursor.HAND);</span>
-                    } else {
+<span class="nc" id="L2187">                    } else {</span>
 <span class="nc" id="L2188">                        checkBox.setCursor(Cursor.DEFAULT);</span>
                     }
 <span class="nc" id="L2190">                });</span>
 <span class="nc bnc" id="L2191" title="All 2 branches missed.">            } else if (node instanceof Parent) {</span>
 <span class="nc" id="L2192">                applyToCheckBoxes((Parent) node); // recursively check inner containers</span>
             }
-<span class="nc" id="L2194">        }</span>
+        }
 <span class="nc" id="L2195">    }</span>
 
     @FunctionalInterface
@@ -2204,7 +2204,7 @@ import org.guanzon.appdriver.base.GRiderCAS;
     public static void executeConditional(boolean condition, Runnable trueAction, Runnable falseAction) {
 <span class="nc bnc" id="L2205" title="All 2 branches missed.">        if (condition) {</span>
 <span class="nc" id="L2206">            trueAction.run();</span>
-        } else {
+<span class="nc" id="L2207">        } else {</span>
 <span class="nc" id="L2208">            falseAction.run();</span>
         }
 <span class="nc" id="L2210">    }</span>
@@ -2231,7 +2231,7 @@ import org.guanzon.appdriver.base.GRiderCAS;
 <span class="nc" id="L2231">        colorProperty.addListener((obs, oldVal, newVal) -&gt; icon.setFill(newVal));</span>
 
 <span class="nc" id="L2233">        Timeline timeline = new Timeline(</span>
-                new KeyFrame(Duration.ZERO, new KeyValue(colorProperty, startColor)),
+<span class="nc" id="L2234">                new KeyFrame(Duration.ZERO, new KeyValue(colorProperty, startColor)),</span>
 <span class="nc" id="L2235">                new KeyFrame(Duration.millis(300), new KeyValue(colorProperty, endColor))</span>
         );
 
@@ -2244,7 +2244,7 @@ import org.guanzon.appdriver.base.GRiderCAS;
         }
 
 <span class="nc bnc" id="L2246" title="All 4 branches missed.">        final String baseStyle = (button.getStyle() == null || button.getStyle().trim().isEmpty())</span>
-                ? &quot;&quot;
+<span class="nc" id="L2247">                ? &quot;&quot;</span>
 <span class="nc bnc" id="L2248" title="All 2 branches missed.">                : button.getStyle().trim() + (button.getStyle().trim().endsWith(&quot;;&quot;) ? &quot;&quot; : &quot;;&quot;);</span>
 <span class="nc" id="L2249">        final Color accent = Color.web(colorHex);</span>
 <span class="nc" id="L2250">        final int red = (int) Math.round(accent.getRed() * 255);</span>
@@ -2257,12 +2257,12 @@ import org.guanzon.appdriver.base.GRiderCAS;
 <span class="nc" id="L2257">        ChangeListener&lt;Number&gt; styleUpdater = (obs, oldVal, newVal) -&gt; {</span>
 <span class="nc bnc" id="L2258" title="All 2 branches missed.">            boolean isTransparent = backgroundOpacity.get() &lt; 0.999;</span>
 <span class="nc" id="L2259">            button.setStyle(baseStyle + String.format(Locale.US,</span>
-                    &quot; -fx-background-color: rgba(%d,%d,%d,%.3f); -fx-text-fill: %s;&quot;,
+<span class="nc" id="L2260">                    &quot; -fx-background-color: rgba(%d,%d,%d,%.3f); -fx-text-fill: %s;&quot;,</span>
 <span class="nc" id="L2261">                    red,</span>
 <span class="nc" id="L2262">                    green,</span>
 <span class="nc" id="L2263">                    blue,</span>
-<span class="nc bnc" id="L2264" title="All 2 branches missed.">                    backgroundOpacity.get(),</span>
-<span class="nc" id="L2265">                    isTransparent ? String.format(Locale.US, &quot;rgba(%d,%d,%d,1.000)&quot;, red, green, blue) : &quot;rgba(255,255,255,1.000)&quot;</span>
+<span class="nc" id="L2264">                    backgroundOpacity.get(),</span>
+<span class="nc bnc" id="L2265" title="All 2 branches missed.">                    isTransparent ? String.format(Locale.US, &quot;rgba(%d,%d,%d,1.000)&quot;, red, green, blue) : &quot;rgba(255,255,255,1.000)&quot;</span>
             ));
 <span class="nc" id="L2267">        };</span>
 <span class="nc" id="L2268">        backgroundOpacity.addListener(styleUpdater);</span>
@@ -2315,7 +2315,7 @@ import org.guanzon.appdriver.base.GRiderCAS;
 <span class="nc" id="L2315">                toggleButton.selectedProperty().addListener((obs, wasSelected, isSelected) -&gt; {</span>
 <span class="nc bnc" id="L2316" title="All 2 branches missed.">                    if (isSelected) {</span>
 <span class="nc" id="L2317">                        playClickBounce(icon);</span>
-                    } else {
+<span class="nc" id="L2318">                    } else {</span>
 <span class="nc" id="L2319">                        scaleIcon(icon, 1.0, 150);</span>
                     }
 <span class="nc" id="L2321">                });</span>
@@ -2498,7 +2498,7 @@ import org.guanzon.appdriver.base.GRiderCAS;
 <span class="nc" id="L2498">                        row.setStyle(&quot;&quot;);</span>
 <span class="nc bnc" id="L2499" title="All 2 branches missed.">                    } else if (isTopHalf) {</span>
 <span class="nc" id="L2500">                        row.setStyle(&quot;-fx-border-color: #FF8201; -fx-border-width: 2px 0 0 0;&quot;);</span>
-                    } else {
+<span class="nc" id="L2501">                    } else {</span>
 <span class="nc" id="L2502">                        row.setStyle(&quot;-fx-border-color: #FF8201; -fx-border-width: 0 0 2px 0;&quot;);</span>
                     }
 
@@ -2528,7 +2528,7 @@ import org.guanzon.appdriver.base.GRiderCAS;
 <span class="nc bnc" id="L2528" title="All 2 branches missed.">                if (dropIndex &gt;= items.size()) {</span>
 <span class="nc" id="L2529">                    items.add(draggedItem);</span>
 <span class="nc" id="L2530">                    dropIndex = items.size() - 1;</span>
-                } else {
+<span class="nc" id="L2531">                } else {</span>
 <span class="nc" id="L2532">                    items.add(dropIndex, draggedItem);</span>
                 }
 
@@ -2573,9 +2573,9 @@ import org.guanzon.appdriver.base.GRiderCAS;
 <span class="nc" id="L2573">        String val3 = index03Getter.apply(item).get();</span>
 <span class="nc" id="L2574">        String val4 = index04Getter.apply(item).get();</span>
 
-<span class="nc bnc" id="L2576" title="All 6 branches missed.">        return val1 == null || val1.trim().isEmpty()</span>
+<span class="nc bnc" id="L2576" title="All 4 branches missed.">        return val1 == null || val1.trim().isEmpty()</span>
 <span class="nc bnc" id="L2577" title="All 4 branches missed.">                || val3 == null || val3.trim().isEmpty()</span>
-<span class="nc bnc" id="L2578" title="All 2 branches missed.">                || val4 == null || val4.trim().isEmpty();</span>
+<span class="nc bnc" id="L2578" title="All 4 branches missed.">                || val4 == null || val4.trim().isEmpty();</span>
     }
 
     /*Used in setComboBoxItems()*/
@@ -2591,26 +2591,32 @@ import org.guanzon.appdriver.base.GRiderCAS;
     }
 
     /*Shortened set of items in multiple comboboxes*/
-    public static &lt;T&gt; void setComboBoxItems(Pairs&lt;ObservableList&lt;T&gt;, ComboBox&lt;T&gt;&gt;... comboPairs) {
-<span class="nc bnc" id="L2595" title="All 2 branches missed.">        for (Pairs&lt;ObservableList&lt;T&gt;, ComboBox&lt;T&gt;&gt; pair : comboPairs) {</span>
-<span class="nc" id="L2596">            ObservableList&lt;T&gt; list = pair.key;</span>
-<span class="nc" id="L2597">            ComboBox&lt;T&gt; cb = pair.value;</span>
+    /*
+     * Each pair keeps its own item type (one String list for one combo box, another type for the next).
+     * The wildcards let javac and the Eclipse compiler (VS Code) accept pairs of different types in one call;
+     * the old single &lt;T&gt; made Eclipse refuse it (&quot;Cannot infer type arguments for Pairs&lt;&gt;&quot;).
+     */
+    @SuppressWarnings({&quot;unchecked&quot;, &quot;rawtypes&quot;})
+    public static void setComboBoxItems(Pairs&lt;? extends ObservableList, ? extends ComboBox&gt;... comboPairs) {
+<span class="nc bnc" id="L2601" title="All 2 branches missed.">        for (Pairs&lt;? extends ObservableList, ? extends ComboBox&gt; pair : comboPairs) {</span>
+<span class="nc" id="L2602">            ObservableList list = pair.key;</span>
+<span class="nc" id="L2603">            ComboBox cb = pair.value;</span>
 
-<span class="nc" id="L2599">            cb.getItems().clear();</span>
-<span class="nc" id="L2600">            cb.setItems(list);</span>
+<span class="nc" id="L2605">            cb.getItems().clear();</span>
+<span class="nc" id="L2606">            cb.setItems(list);</span>
 
-<span class="nc bnc" id="L2602" title="All 2 branches missed.">            if (!list.isEmpty()) {</span>
-<span class="nc" id="L2603">                cb.getSelectionModel().select(0); // selects the first item</span>
+<span class="nc bnc" id="L2608" title="All 2 branches missed.">            if (!list.isEmpty()) {</span>
+<span class="nc" id="L2609">                cb.getSelectionModel().select(0); // selects the first item</span>
             }
         }
-<span class="nc" id="L2606">    }</span>
+<span class="nc" id="L2612">    }</span>
 
     /*Sets combobox action listener*/
     public static void setComboBoxActionListener(EventHandler&lt;ActionEvent&gt; listener, ComboBox&lt;?&gt;... comboBoxes) {
-<span class="nc bnc" id="L2610" title="All 2 branches missed.">        for (ComboBox&lt;?&gt; cb : comboBoxes) {</span>
-<span class="nc" id="L2611">            cb.setOnAction(listener);</span>
+<span class="nc bnc" id="L2616" title="All 2 branches missed.">        for (ComboBox&lt;?&gt; cb : comboBoxes) {</span>
+<span class="nc" id="L2617">            cb.setOnAction(listener);</span>
         }
-<span class="nc" id="L2613">    }</span>
+<span class="nc" id="L2619">    }</span>
 //
 
     /*Shortened loadTable loader*/
@@ -2627,11 +2633,11 @@ import org.guanzon.appdriver.base.GRiderCAS;
         private final ObservableList&lt;?&gt; data;
         private final Runnable content;
 
-<span class="nc" id="L2630">        public ReloadableTableTask(TableView&lt;?&gt; tableView, ObservableList&lt;?&gt; data, Runnable content) {</span>
-<span class="nc" id="L2631">            this.tableView = tableView;</span>
-<span class="nc" id="L2632">            this.data = data;</span>
-<span class="nc" id="L2633">            this.content = content;</span>
-<span class="nc" id="L2634">        }</span>
+<span class="nc" id="L2636">        public ReloadableTableTask(TableView&lt;?&gt; tableView, ObservableList&lt;?&gt; data, Runnable content) {</span>
+<span class="nc" id="L2637">            this.tableView = tableView;</span>
+<span class="nc" id="L2638">            this.data = data;</span>
+<span class="nc" id="L2639">            this.content = content;</span>
+<span class="nc" id="L2640">        }</span>
 
         /**
          * Runs the table content on the JavaFX thread (cas-poqt: integsys ran it in a
@@ -2639,85 +2645,85 @@ import org.guanzon.appdriver.base.GRiderCAS;
          * models). The content's own Platform.runLater still runs after this, in order.
          */
         public void reload() {
-<span class="nc" id="L2642">            LoadScreenComponents loading = createLoadingComponents();</span>
-<span class="nc" id="L2643">            tableView.setPlaceholder(loading.loadingPane);</span>
-<span class="nc" id="L2644">            loading.progressIndicator.setVisible(true);</span>
+<span class="nc" id="L2648">            LoadScreenComponents loading = createLoadingComponents();</span>
+<span class="nc" id="L2649">            tableView.setPlaceholder(loading.loadingPane);</span>
+<span class="nc" id="L2650">            loading.progressIndicator.setVisible(true);</span>
 
-<span class="nc" id="L2646">            Runnable loRun = () -&gt; {</span>
+<span class="nc" id="L2652">            Runnable loRun = () -&gt; {</span>
                 try {
-<span class="nc bnc" id="L2648" title="All 2 branches missed.">                    if (content != null) {</span>
-<span class="nc" id="L2649">                        content.run();</span>
+<span class="nc bnc" id="L2654" title="All 2 branches missed.">                    if (content != null) {</span>
+<span class="nc" id="L2655">                        content.run();</span>
                     }
-<span class="nc" id="L2651">                } catch (RuntimeException ex) {</span>
-<span class="nc" id="L2652">                    Logger.getLogger(JFXUtil.class.getName()).log(Level.SEVERE, &quot;Table reload failed&quot;, ex);</span>
-<span class="nc" id="L2653">                }</span>
+<span class="nc" id="L2657">                } catch (RuntimeException ex) {</span>
+<span class="nc" id="L2658">                    Logger.getLogger(JFXUtil.class.getName()).log(Level.SEVERE, &quot;Table reload failed&quot;, ex);</span>
+                }
                 //after the content's own runLater (same queue, so it has filled the table)
-<span class="nc" id="L2655">                Platform.runLater(() -&gt; {</span>
-<span class="nc bnc" id="L2656" title="All 4 branches missed.">                    if (data == null || data.isEmpty()) {</span>
-<span class="nc" id="L2657">                        tableView.setPlaceholder(loading.placeholderLabel);</span>
-                    } else {
-<span class="nc" id="L2659">                        tableView.toFront();</span>
+<span class="nc" id="L2661">                Platform.runLater(() -&gt; {</span>
+<span class="nc bnc" id="L2662" title="All 4 branches missed.">                    if (data == null || data.isEmpty()) {</span>
+<span class="nc" id="L2663">                        tableView.setPlaceholder(loading.placeholderLabel);</span>
+<span class="nc" id="L2664">                    } else {</span>
+<span class="nc" id="L2665">                        tableView.toFront();</span>
                     }
-<span class="nc" id="L2661">                    loading.progressIndicator.setVisible(false);</span>
-<span class="nc" id="L2662">                });</span>
-<span class="nc" id="L2663">            };</span>
-<span class="nc bnc" id="L2664" title="All 2 branches missed.">            if (Platform.isFxApplicationThread()) {</span>
-<span class="nc" id="L2665">                loRun.run();</span>
-            } else {
-<span class="nc" id="L2667">                Platform.runLater(loRun);</span>
+<span class="nc" id="L2667">                    loading.progressIndicator.setVisible(false);</span>
+<span class="nc" id="L2668">                });</span>
+<span class="nc" id="L2669">            };</span>
+<span class="nc bnc" id="L2670" title="All 2 branches missed.">            if (Platform.isFxApplicationThread()) {</span>
+<span class="nc" id="L2671">                loRun.run();</span>
+<span class="nc" id="L2672">            } else {</span>
+<span class="nc" id="L2673">                Platform.runLater(loRun);</span>
             }
-<span class="nc" id="L2669">        }</span>
+<span class="nc" id="L2675">        }</span>
     }
 
     /*Requests focus in the node passed with 0.5 delay*/
     public static void textFieldMoveNext(Node node) {
-<span class="nc" id="L2674">        Platform.runLater(new Runnable() {</span>
+<span class="nc" id="L2680">        Platform.runLater(new Runnable() {</span>
             @Override
             public void run() {
-<span class="nc" id="L2677">                PauseTransition delay = new PauseTransition(Duration.seconds(0.5));</span>
-<span class="nc" id="L2678">                delay.setOnFinished(event -&gt; {</span>
-<span class="nc bnc" id="L2679" title="All 2 branches missed.">                    if (node instanceof DatePicker) {</span>
-<span class="nc" id="L2680">                        ((DatePicker) node).getEditor().requestFocus();</span>
-<span class="nc bnc" id="L2681" title="All 2 branches missed.">                    } else if (node instanceof TextInputControl) {</span>
-<span class="nc" id="L2682">                        ((TextInputControl) node).requestFocus();</span>
-                    } else {
-<span class="nc" id="L2684">                        node.requestFocus();</span>
+<span class="nc" id="L2683">                PauseTransition delay = new PauseTransition(Duration.seconds(0.5));</span>
+<span class="nc" id="L2684">                delay.setOnFinished(event -&gt; {</span>
+<span class="nc bnc" id="L2685" title="All 2 branches missed.">                    if (node instanceof DatePicker) {</span>
+<span class="nc" id="L2686">                        ((DatePicker) node).getEditor().requestFocus();</span>
+<span class="nc bnc" id="L2687" title="All 2 branches missed.">                    } else if (node instanceof TextInputControl) {</span>
+<span class="nc" id="L2688">                        ((TextInputControl) node).requestFocus();</span>
+<span class="nc" id="L2689">                    } else {</span>
+<span class="nc" id="L2690">                        node.requestFocus();</span>
                     }
-<span class="nc" id="L2686">                });</span>
-<span class="nc" id="L2687">                delay.play();</span>
-<span class="nc" id="L2688">            }</span>
+<span class="nc" id="L2692">                });</span>
+<span class="nc" id="L2693">                delay.play();</span>
+<span class="nc" id="L2694">            }</span>
         });
-<span class="nc" id="L2690">    }</span>
+<span class="nc" id="L2696">    }</span>
 
     /*Used particularly for btnSearch*/
  /*Referenced to pass data, basis for initateBtnSearch*/
     public static void initKeyClickObject(AnchorPane ap, AtomicReference&lt;Object&gt; lastFocusedTextField, AtomicReference&lt;Object&gt; previousSearchedTextField) {
-<span class="nc" id="L2695">        AnchorPane root = (AnchorPane) ap;</span>
-<span class="nc" id="L2696">        Scene scene = root.getScene();</span>
-<span class="nc bnc" id="L2697" title="All 2 branches missed.">        if (scene != null) {</span>
-<span class="nc" id="L2698">            setKeyEvent(scene, root, lastFocusedTextField, previousSearchedTextField);</span>
-        } else {
-<span class="nc" id="L2700">            root.sceneProperty().addListener((obs, oldScene, newScene) -&gt; {</span>
-<span class="nc bnc" id="L2701" title="All 2 branches missed.">                if (newScene != null) {</span>
-<span class="nc" id="L2702">                    setKeyEvent(newScene, root, lastFocusedTextField, previousSearchedTextField);</span>
+<span class="nc" id="L2701">        AnchorPane root = (AnchorPane) ap;</span>
+<span class="nc" id="L2702">        Scene scene = root.getScene();</span>
+<span class="nc bnc" id="L2703" title="All 2 branches missed.">        if (scene != null) {</span>
+<span class="nc" id="L2704">            setKeyEvent(scene, root, lastFocusedTextField, previousSearchedTextField);</span>
+<span class="nc" id="L2705">        } else {</span>
+<span class="nc" id="L2706">            root.sceneProperty().addListener((obs, oldScene, newScene) -&gt; {</span>
+<span class="nc bnc" id="L2707" title="All 2 branches missed.">                if (newScene != null) {</span>
+<span class="nc" id="L2708">                    setKeyEvent(newScene, root, lastFocusedTextField, previousSearchedTextField);</span>
                 }
-<span class="nc" id="L2704">            });</span>
+<span class="nc" id="L2710">            });</span>
         }
-<span class="nc" id="L2706">    }</span>
+<span class="nc" id="L2712">    }</span>
 
     //private
     private static void setKeyEvent(Scene scene, Node screenRoot, AtomicReference&lt;Object&gt; lastFocusedTextField, AtomicReference&lt;Object&gt; previousSearchedTextField) {
-<span class="nc" id="L2710">        scene.focusOwnerProperty().addListener((obs, oldNode, newNode) -&gt; {</span>
+<span class="nc" id="L2716">        scene.focusOwnerProperty().addListener((obs, oldNode, newNode) -&gt; {</span>
             //cas-poqt: several tabs share the window; only fields of this screen count
-<span class="nc bnc" id="L2712" title="All 4 branches missed.">            if (newNode != null &amp;&amp; isInside(newNode, screenRoot)) {</span>
-<span class="nc bnc" id="L2713" title="All 2 branches missed.">                if (newNode instanceof Button) {</span>
+<span class="nc bnc" id="L2718" title="All 4 branches missed.">            if (newNode != null &amp;&amp; isInside(newNode, screenRoot)) {</span>
+<span class="nc bnc" id="L2719" title="All 2 branches missed.">                if (newNode instanceof Button) {</span>
                 } else {
-<span class="nc" id="L2715">                    lastFocusedTextField.set(newNode);</span>
-<span class="nc" id="L2716">                    previousSearchedTextField.set(null);</span>
+<span class="nc" id="L2721">                    lastFocusedTextField.set(newNode);</span>
+<span class="nc" id="L2722">                    previousSearchedTextField.set(null);</span>
                 }
             }
-<span class="nc" id="L2719">        });</span>
-<span class="nc" id="L2720">    }</span>
+<span class="nc" id="L2725">        });</span>
+<span class="nc" id="L2726">    }</span>
 
     /*Used particularly for btnSearch, connected to initKeyClickObject*/
  /*Detects &amp; Validates if focused, identifies last focused node, and identifies if there is no focus in any textfield*/
@@ -2727,37 +2733,37 @@ import org.guanzon.appdriver.base.GRiderCAS;
             AtomicReference&lt;Object&gt; previousSearchedTextField,
             AnchorPane... anchorPanes
     ) {
-<span class="nc" id="L2730">        String lsMessage = &quot;Focus a searchable textfield to search&quot;;</span>
-<span class="nc" id="L2731">        Object lastNode = lastFocusedTextField.get();</span>
+<span class="nc" id="L2736">        String lsMessage = &quot;Focus a searchable textfield to search&quot;;</span>
+<span class="nc" id="L2737">        Object lastNode = lastFocusedTextField.get();</span>
 
-<span class="nc bnc" id="L2733" title="All 2 branches missed.">        if (lastNode instanceof TextField) {</span>
-<span class="nc" id="L2734">            TextField tf = (TextField) lastNode;</span>
+<span class="nc bnc" id="L2739" title="All 2 branches missed.">        if (lastNode instanceof TextField) {</span>
+<span class="nc" id="L2740">            TextField tf = (TextField) lastNode;</span>
 
-<span class="nc" id="L2736">            boolean isSearchable = false;</span>
-<span class="nc bnc" id="L2737" title="All 2 branches missed.">            for (AnchorPane ap : anchorPanes) {</span>
-<span class="nc bnc" id="L2738" title="All 2 branches missed.">                if (JFXUtil.getTextFieldsIDWithPrompt(&quot;Press F3: Search&quot;, ap).contains(tf.getId())) {</span>
-<span class="nc" id="L2739">                    isSearchable = true;</span>
-<span class="nc" id="L2740">                    break;</span>
+<span class="nc" id="L2742">            boolean isSearchable = false;</span>
+<span class="nc bnc" id="L2743" title="All 2 branches missed.">            for (AnchorPane ap : anchorPanes) {</span>
+<span class="nc bnc" id="L2744" title="All 2 branches missed.">                if (JFXUtil.getTextFieldsIDWithPrompt(&quot;Press F3: Search&quot;, ap).contains(tf.getId())) {</span>
+<span class="nc" id="L2745">                    isSearchable = true;</span>
+<span class="nc" id="L2746">                    break;</span>
                 }
             }
 
-<span class="nc bnc" id="L2744" title="All 2 branches missed.">            if (isSearchable) {</span>
-<span class="nc bnc" id="L2745" title="All 2 branches missed.">                if (lastNode == previousSearchedTextField.get()) {</span>
-<span class="nc" id="L2746">                    return;</span>
+<span class="nc bnc" id="L2750" title="All 2 branches missed.">            if (isSearchable) {</span>
+<span class="nc bnc" id="L2751" title="All 2 branches missed.">                if (lastNode == previousSearchedTextField.get()) {</span>
+<span class="nc" id="L2752">                    return;</span>
                 }
 
-<span class="nc" id="L2749">                previousSearchedTextField.set(lastNode);</span>
-<span class="nc" id="L2750">                JFXUtil.makeKeyPressed(tf, KeyCode.F3);</span>
-            } else {
-<span class="nc" id="L2752">                ShowMessageFX.Information(null, pxeModuleName, lsMessage);</span>
+<span class="nc" id="L2755">                previousSearchedTextField.set(lastNode);</span>
+<span class="nc" id="L2756">                JFXUtil.makeKeyPressed(tf, KeyCode.F3);</span>
+<span class="nc" id="L2757">            } else {</span>
+<span class="nc" id="L2758">                ShowMessageFX.Information(null, pxeModuleName, lsMessage);</span>
             }
 
-<span class="nc bnc" id="L2755" title="All 2 branches missed.">        } else if (lastNode != null) {</span>
-<span class="nc" id="L2756">            ShowMessageFX.Information(null, pxeModuleName, lsMessage);</span>
-        } else {
-<span class="nc" id="L2758">            ShowMessageFX.Information(null, pxeModuleName, lsMessage);</span>
+<span class="nc bnc" id="L2761" title="All 2 branches missed.">        } else if (lastNode != null) {</span>
+<span class="nc" id="L2762">            ShowMessageFX.Information(null, pxeModuleName, lsMessage);</span>
+<span class="nc" id="L2763">        } else {</span>
+<span class="nc" id="L2764">            ShowMessageFX.Information(null, pxeModuleName, lsMessage);</span>
         }
-<span class="nc" id="L2760">    }</span>
+<span class="nc" id="L2766">    }</span>
 
     /*Shortened Lost focus Listener*/
 // sample usage
@@ -2765,34 +2771,34 @@ import org.guanzon.appdriver.base.GRiderCAS;
 //            (lsID, lsValue) -&gt; {
 //            });
     public static ChangeListener&lt;Boolean&gt; FocusListener(Class&lt;? extends TextInputControl&gt; nodeType, BiConsumer&lt;String, String&gt; onLostFocus) {
-<span class="nc" id="L2768">        return (observable, oldValue, newValue) -&gt; {</span>
-<span class="nc" id="L2769">            Object bean = ((ReadOnlyBooleanPropertyBase) observable).getBean();</span>
-<span class="nc bnc" id="L2770" title="All 2 branches missed.">            if (!nodeType.isInstance(bean)) {</span>
-<span class="nc" id="L2771">                return;</span>
+<span class="nc" id="L2774">        return (observable, oldValue, newValue) -&gt; {</span>
+<span class="nc" id="L2775">            Object bean = ((ReadOnlyBooleanPropertyBase) observable).getBean();</span>
+<span class="nc bnc" id="L2776" title="All 2 branches missed.">            if (!nodeType.isInstance(bean)) {</span>
+<span class="nc" id="L2777">                return;</span>
             }
 
-<span class="nc" id="L2774">            TextInputControl control = nodeType.cast(bean);</span>
-<span class="nc" id="L2775">            String id = control.getId();</span>
-<span class="nc" id="L2776">            String value = control.getText();</span>
+<span class="nc" id="L2780">            TextInputControl control = nodeType.cast(bean);</span>
+<span class="nc" id="L2781">            String id = control.getId();</span>
+<span class="nc" id="L2782">            String value = control.getText();</span>
 
-<span class="nc bnc" id="L2778" title="All 2 branches missed.">            if (value == null) {</span>
-<span class="nc" id="L2779">                return;</span>
+<span class="nc bnc" id="L2784" title="All 2 branches missed.">            if (value == null) {</span>
+<span class="nc" id="L2785">                return;</span>
             }
 
-<span class="nc bnc" id="L2782" title="All 2 branches missed.">            if (!newValue) { // Lost focus</span>
-<span class="nc" id="L2783">                onLostFocus.accept(id, value.trim());</span>
+<span class="nc bnc" id="L2788" title="All 2 branches missed.">            if (!newValue) { // Lost focus</span>
+<span class="nc" id="L2789">                onLostFocus.accept(id, value.trim());</span>
             }
-<span class="nc" id="L2785">        };</span>
+<span class="nc" id="L2791">        };</span>
     }
 
     /*Disables up and down focus &amp; selection in a tableView*/
     public static &lt;T&gt; void disableArrowNavigation(TableView&lt;T&gt; table) {
-<span class="nc" id="L2790">        table.addEventFilter(KeyEvent.KEY_PRESSED, event -&gt; {</span>
-<span class="nc bnc" id="L2791" title="All 4 branches missed.">            if (event.getCode() == KeyCode.UP || event.getCode() == KeyCode.DOWN) {</span>
-<span class="nc" id="L2792">                event.consume(); // Prevents moving up/down between rows</span>
+<span class="nc" id="L2796">        table.addEventFilter(KeyEvent.KEY_PRESSED, event -&gt; {</span>
+<span class="nc bnc" id="L2797" title="All 4 branches missed.">            if (event.getCode() == KeyCode.UP || event.getCode() == KeyCode.DOWN) {</span>
+<span class="nc" id="L2798">                event.consume(); // Prevents moving up/down between rows</span>
             }
-<span class="nc" id="L2794">        });</span>
-<span class="nc" id="L2795">    }</span>
+<span class="nc" id="L2800">        });</span>
+<span class="nc" id="L2801">    }</span>
 
     /*Adds checkbox to any column, returns column index and row index, and check status*/
  /*Requires Table Model, tableView, boolean, and column int index/s that checkbox will be applied (e.g. 0,1,2)*/
@@ -2802,8 +2808,8 @@ import org.guanzon.appdriver.base.GRiderCAS;
             BooleanProperty disableAll,
             TriConsumer&lt;T, Integer, Integer, Boolean&gt; onChange,
             int... columnIndexes) {
-<span class="nc" id="L2805">        addCheckboxColumns(modelClass, table, disableAll, onChange, null, columnIndexes);</span>
-<span class="nc" id="L2806">    }</span>
+<span class="nc" id="L2811">        addCheckboxColumns(modelClass, table, disableAll, onChange, null, columnIndexes);</span>
+<span class="nc" id="L2812">    }</span>
 
     public static &lt;T&gt; void addCheckboxColumns(
             Class&lt;T&gt; modelClass,
@@ -2813,113 +2819,113 @@ import org.guanzon.appdriver.base.GRiderCAS;
             TriConsumer3&lt;T, Integer, Integer&gt; onDisabledClick,
             int... columnIndexes) {
 
-<span class="nc bnc" id="L2816" title="All 2 branches missed.">        for (int colIndex : columnIndexes) {</span>
+<span class="nc bnc" id="L2822" title="All 2 branches missed.">        for (int colIndex : columnIndexes) {</span>
             @SuppressWarnings(&quot;unchecked&quot;)
-<span class="nc" id="L2818">            TableColumn&lt;T, ?&gt; baseCol = table.getColumns().get(colIndex);</span>
+<span class="nc" id="L2824">            TableColumn&lt;T, ?&gt; baseCol = table.getColumns().get(colIndex);</span>
 
             @SuppressWarnings(&quot;unchecked&quot;)
-<span class="nc" id="L2821">            TableColumn&lt;T, Boolean&gt; column = (TableColumn&lt;T, Boolean&gt;) baseCol;</span>
+<span class="nc" id="L2827">            TableColumn&lt;T, Boolean&gt; column = (TableColumn&lt;T, Boolean&gt;) baseCol;</span>
 
-<span class="nc" id="L2823">            final int finalColIndex = colIndex;</span>
+<span class="nc" id="L2829">            final int finalColIndex = colIndex;</span>
 
-<span class="nc" id="L2825">            column.setCellValueFactory(cellData -&gt; {</span>
-<span class="nc" id="L2826">                T row = cellData.getValue();</span>
+<span class="nc" id="L2831">            column.setCellValueFactory(cellData -&gt; {</span>
+<span class="nc" id="L2832">                T row = cellData.getValue();</span>
                 try {
                     // Expect getters: getIndex01, getIndex02, etc.
-<span class="nc" id="L2829">                    String getterName = &quot;getIndex&quot; + String.format(&quot;%02d&quot;, colIndex + 1);</span>
-<span class="nc" id="L2830">                    Method getter = modelClass.getMethod(getterName);</span>
+<span class="nc" id="L2835">                    String getterName = &quot;getIndex&quot; + String.format(&quot;%02d&quot;, colIndex + 1);</span>
+<span class="nc" id="L2836">                    Method getter = modelClass.getMethod(getterName);</span>
 
-<span class="nc" id="L2832">                    String value = (String) getter.invoke(row);</span>
-<span class="nc" id="L2833">                    boolean boolVal = &quot;1&quot;.equals(value);</span>
-<span class="nc" id="L2834">                    return new javafx.beans.property.SimpleBooleanProperty(boolVal);</span>
+<span class="nc" id="L2838">                    String value = (String) getter.invoke(row);</span>
+<span class="nc" id="L2839">                    boolean boolVal = &quot;1&quot;.equals(value);</span>
+<span class="nc" id="L2840">                    return new javafx.beans.property.SimpleBooleanProperty(boolVal);</span>
 
-<span class="nc" id="L2836">                } catch (Exception e) {</span>
-<span class="nc" id="L2837">                    e.printStackTrace();</span>
-<span class="nc" id="L2838">                    return new javafx.beans.property.SimpleBooleanProperty(false);</span>
+<span class="nc" id="L2842">                } catch (Exception e) {</span>
+<span class="nc" id="L2843">                    e.printStackTrace();</span>
+<span class="nc" id="L2844">                    return new javafx.beans.property.SimpleBooleanProperty(false);</span>
                 }
             });
 
-<span class="nc" id="L2842">            column.setCellFactory(new Callback&lt;TableColumn&lt;T, Boolean&gt;, TableCell&lt;T, Boolean&gt;&gt;() {</span>
+<span class="nc" id="L2848">            column.setCellFactory(new Callback&lt;TableColumn&lt;T, Boolean&gt;, TableCell&lt;T, Boolean&gt;&gt;() {</span>
                 @Override
                 public TableCell&lt;T, Boolean&gt; call(TableColumn&lt;T, Boolean&gt; param) {
-<span class="nc" id="L2845">                    return new TableCell&lt;T, Boolean&gt;() {</span>
-<span class="nc" id="L2846">                        private final CheckBox checkBox = new CheckBox();</span>
+<span class="nc" id="L2851">                    return new TableCell&lt;T, Boolean&gt;() {</span>
+<span class="nc" id="L2852">                        private final CheckBox checkBox = new CheckBox();</span>
 
                         {
                             // Center checkbox
-<span class="nc" id="L2850">                            setStyle(&quot;-fx-alignment: CENTER;&quot;);</span>
+<span class="nc" id="L2856">                            setStyle(&quot;-fx-alignment: CENTER;&quot;);</span>
 //                            setCheckboxStyle(&quot;#7B8182&quot;, checkBox);
                             // Cursor binding
-<span class="nc" id="L2853">                            checkBox.cursorProperty().bind(</span>
-<span class="nc" id="L2854">                                    Bindings.when(disableAll)</span>
-<span class="nc" id="L2855">                                            .then(Cursor.DEFAULT)</span>
-<span class="nc" id="L2856">                                            .otherwise(Cursor.HAND)</span>
+<span class="nc" id="L2859">                            checkBox.cursorProperty().bind(</span>
+<span class="nc" id="L2860">                                    Bindings.when(disableAll)</span>
+<span class="nc" id="L2861">                                            .then(Cursor.DEFAULT)</span>
+<span class="nc" id="L2862">                                            .otherwise(Cursor.HAND)</span>
                             );
 
                             // Disable binding
-<span class="nc" id="L2860">                            checkBox.disableProperty().bind(disableAll);</span>
+<span class="nc" id="L2866">                            checkBox.disableProperty().bind(disableAll);</span>
 
                             // Only trigger on user click
-<span class="nc" id="L2863">                            checkBox.setOnAction(evt -&gt; {</span>
-<span class="nc bnc" id="L2864" title="All 4 branches missed.">                                if (getTableRow() != null &amp;&amp; getTableRow().getItem() != null) {</span>
+<span class="nc" id="L2869">                            checkBox.setOnAction(evt -&gt; {</span>
+<span class="nc bnc" id="L2870" title="All 4 branches missed.">                                if (getTableRow() != null &amp;&amp; getTableRow().getItem() != null) {</span>
                                     @SuppressWarnings(&quot;unchecked&quot;)
-<span class="nc" id="L2866">                                    T row = (T) getTableRow().getItem();</span>
-<span class="nc" id="L2867">                                    int rowIndex = getTableRow().getIndex();</span>
+<span class="nc" id="L2872">                                    T row = (T) getTableRow().getItem();</span>
+<span class="nc" id="L2873">                                    int rowIndex = getTableRow().getIndex();</span>
 
                                     try {
                                         // Reflect setter e.g. setIndex01
-<span class="nc" id="L2871">                                        String setterName = &quot;setIndex&quot; + String.format(&quot;%02d&quot;, finalColIndex + 1);</span>
-<span class="nc" id="L2872">                                        Method setter = modelClass.getMethod(setterName, String.class);</span>
-<span class="nc bnc" id="L2873" title="All 2 branches missed.">                                        setter.invoke(row, checkBox.isSelected() ? &quot;1&quot; : &quot;0&quot;);</span>
-<span class="nc" id="L2874">                                    } catch (Exception e) {</span>
-<span class="nc" id="L2875">                                        e.printStackTrace();</span>
-<span class="nc" id="L2876">                                    }</span>
+<span class="nc" id="L2877">                                        String setterName = &quot;setIndex&quot; + String.format(&quot;%02d&quot;, finalColIndex + 1);</span>
+<span class="nc" id="L2878">                                        Method setter = modelClass.getMethod(setterName, String.class);</span>
+<span class="nc bnc" id="L2879" title="All 2 branches missed.">                                        setter.invoke(row, checkBox.isSelected() ? &quot;1&quot; : &quot;0&quot;);</span>
+<span class="nc" id="L2880">                                    } catch (Exception e) {</span>
+<span class="nc" id="L2881">                                        e.printStackTrace();</span>
+                                    }
 
-<span class="nc bnc" id="L2878" title="All 2 branches missed.">                                    if (onChange != null) {</span>
-<span class="nc" id="L2879">                                        onChange.accept(row, rowIndex, finalColIndex, checkBox.isSelected());</span>
+<span class="nc bnc" id="L2884" title="All 2 branches missed.">                                    if (onChange != null) {</span>
+<span class="nc" id="L2885">                                        onChange.accept(row, rowIndex, finalColIndex, checkBox.isSelected());</span>
                                     }
                                 }
-<span class="nc" id="L2882">                            });</span>
+<span class="nc" id="L2888">                            });</span>
 
                             // Capture clicks while disabled so caller can react with row/column context.
-<span class="nc" id="L2885">                            setOnMouseClicked(evt -&gt; {</span>
-<span class="nc bnc" id="L2886" title="All 2 branches missed.">                                if (!disableAll.get()) {</span>
-<span class="nc" id="L2887">                                    return;</span>
+<span class="nc" id="L2891">                            setOnMouseClicked(evt -&gt; {</span>
+<span class="nc bnc" id="L2892" title="All 2 branches missed.">                                if (!disableAll.get()) {</span>
+<span class="nc" id="L2893">                                    return;</span>
                                 }
 
-<span class="nc bnc" id="L2890" title="All 2 branches missed.">                                if (onDisabledClick == null) {</span>
-<span class="nc" id="L2891">                                    return;</span>
+<span class="nc bnc" id="L2896" title="All 2 branches missed.">                                if (onDisabledClick == null) {</span>
+<span class="nc" id="L2897">                                    return;</span>
                                 }
 
-<span class="nc bnc" id="L2894" title="All 4 branches missed.">                                if (getTableRow() == null || getTableRow().getItem() == null) {</span>
-<span class="nc" id="L2895">                                    return;</span>
+<span class="nc bnc" id="L2900" title="All 4 branches missed.">                                if (getTableRow() == null || getTableRow().getItem() == null) {</span>
+<span class="nc" id="L2901">                                    return;</span>
                                 }
 
                                 @SuppressWarnings(&quot;unchecked&quot;)
-<span class="nc" id="L2899">                                T row = (T) getTableRow().getItem();</span>
-<span class="nc" id="L2900">                                int rowIndex = getTableRow().getIndex();</span>
+<span class="nc" id="L2905">                                T row = (T) getTableRow().getItem();</span>
+<span class="nc" id="L2906">                                int rowIndex = getTableRow().getIndex();</span>
 
-<span class="nc" id="L2902">                                onDisabledClick.accept(row, rowIndex, finalColIndex);</span>
+<span class="nc" id="L2908">                                onDisabledClick.accept(row, rowIndex, finalColIndex);</span>
 
-<span class="nc" id="L2904">                                evt.consume();</span>
-<span class="nc" id="L2905">                            });</span>
-<span class="nc" id="L2906">                        }</span>
+<span class="nc" id="L2910">                                evt.consume();</span>
+<span class="nc" id="L2911">                            });</span>
+                        }
 
                         @Override
                         protected void updateItem(Boolean item, boolean empty) {
-<span class="nc" id="L2910">                            super.updateItem(item, empty);</span>
-<span class="nc bnc" id="L2911" title="All 2 branches missed.">                            if (empty) {</span>
-<span class="nc" id="L2912">                                setGraphic(null);</span>
-                            } else {
-<span class="nc bnc" id="L2914" title="All 4 branches missed.">                                checkBox.setSelected(item != null &amp;&amp; item);</span>
-<span class="nc" id="L2915">                                setGraphic(checkBox);</span>
+<span class="nc" id="L2916">                            super.updateItem(item, empty);</span>
+<span class="nc bnc" id="L2917" title="All 2 branches missed.">                            if (empty) {</span>
+<span class="nc" id="L2918">                                setGraphic(null);</span>
+<span class="nc" id="L2919">                            } else {</span>
+<span class="nc bnc" id="L2920" title="All 4 branches missed.">                                checkBox.setSelected(item != null &amp;&amp; item);</span>
+<span class="nc" id="L2921">                                setGraphic(checkBox);</span>
                             }
-<span class="nc" id="L2917">                        }</span>
+<span class="nc" id="L2923">                        }</span>
                     };
                 }
             });
         }
-<span class="nc" id="L2922">    }</span>
+<span class="nc" id="L2928">    }</span>
 
     @FunctionalInterface
     public interface TriConsumer&lt;T, U, V, W&gt; {
@@ -2936,60 +2942,60 @@ import org.guanzon.appdriver.base.GRiderCAS;
     /*Programmatically clicks particular tab based on its title*/
  /*Requires Tabpane &amp; tab title*/
     public static void clickTabByTitleText(TabPane tabPane, String title) {
-<span class="nc bnc" id="L2939" title="All 2 branches missed.">        for (Tab tab : tabPane.getTabs()) {</span>
-<span class="nc bnc" id="L2940" title="All 2 branches missed.">            if (title.equals(tab.getText())) {</span>
-<span class="nc" id="L2941">                Tab current = tabPane.getSelectionModel().getSelectedItem();</span>
-<span class="nc bnc" id="L2942" title="All 4 branches missed.">                if (current == tab &amp;&amp; !tabPane.getTabs().isEmpty()) {</span>
+<span class="nc bnc" id="L2945" title="All 2 branches missed.">        for (Tab tab : tabPane.getTabs()) {</span>
+<span class="nc bnc" id="L2946" title="All 2 branches missed.">            if (title.equals(tab.getText())) {</span>
+<span class="nc" id="L2947">                Tab current = tabPane.getSelectionModel().getSelectedItem();</span>
+<span class="nc bnc" id="L2948" title="All 4 branches missed.">                if (current == tab &amp;&amp; !tabPane.getTabs().isEmpty()) {</span>
                     // Temporarily select the first tab (index 0) to force deselection
-<span class="nc" id="L2944">                    tabPane.getSelectionModel().select(0);</span>
+<span class="nc" id="L2950">                    tabPane.getSelectionModel().select(0);</span>
                 }
                 // Now select the target tab again
-<span class="nc" id="L2947">                tabPane.getSelectionModel().select(tab);</span>
-<span class="nc" id="L2948">                break;</span>
+<span class="nc" id="L2953">                tabPane.getSelectionModel().select(tab);</span>
+<span class="nc" id="L2954">                break;</span>
             }
-<span class="nc" id="L2950">        }</span>
-<span class="nc" id="L2951">    }</span>
+        }
+<span class="nc" id="L2957">    }</span>
 
     /*Alternative to Platform.runlater() added seconds delay before execution*/
     public static void runWithDelay(double seconds, Runnable action) {
-<span class="nc" id="L2955">        Platform.runLater(() -&gt; {</span>
-<span class="nc" id="L2956">            PauseTransition delay = new PauseTransition(Duration.seconds(seconds));</span>
-<span class="nc" id="L2957">            delay.setOnFinished(e -&gt; action.run());</span>
-<span class="nc" id="L2958">            delay.play();</span>
-<span class="nc" id="L2959">        });</span>
-<span class="nc" id="L2960">    }</span>
+<span class="nc" id="L2961">        Platform.runLater(() -&gt; {</span>
+<span class="nc" id="L2962">            PauseTransition delay = new PauseTransition(Duration.seconds(seconds));</span>
+<span class="nc" id="L2963">            delay.setOnFinished(e -&gt; action.run());</span>
+<span class="nc" id="L2964">            delay.play();</span>
+<span class="nc" id="L2965">        });</span>
+<span class="nc" id="L2966">    }</span>
 
-<span class="nc" id="L2962">    private static final Map&lt;Class&lt;?&gt;, Map&lt;String, String&gt;&gt; cache = new HashMap&lt;&gt;();</span>
+<span class="nc" id="L2968">    private static final Map&lt;Class&lt;?&gt;, Map&lt;String, String&gt;&gt; cache = new HashMap&lt;&gt;();</span>
 
     /*Sets value to a label, textField, textArea, or button from class various variable name w/ value*/
  /*Ideally used for set Status label of Transaction*/
  /*Compares Status Class variables Values (2nd parameter) to String value from (3rd parameter)*/
  /*Requires Node, Status Class, and a String value*/
     public static String setStatusValue(Node node, Class&lt;?&gt; clazz, String value) {
-<span class="nc" id="L2969">        String text = getNameByValue(clazz, value);</span>
+<span class="nc" id="L2975">        String text = getNameByValue(clazz, value);</span>
 
-<span class="nc" id="L2971">        Platform.runLater(() -&gt; {</span>
-<span class="nc bnc" id="L2972" title="All 2 branches missed.">            if (node instanceof Label) {</span>
-<span class="nc" id="L2973">                ((Label) node).setText(text);</span>
-<span class="nc bnc" id="L2974" title="All 2 branches missed.">            } else if (node instanceof TextField) {</span>
-<span class="nc" id="L2975">                ((TextField) node).setText(text);</span>
-<span class="nc bnc" id="L2976" title="All 2 branches missed.">            } else if (node instanceof TextArea) {</span>
-<span class="nc" id="L2977">                ((TextArea) node).setText(text);</span>
-<span class="nc bnc" id="L2978" title="All 2 branches missed.">            } else if (node instanceof Button) {</span>
-<span class="nc" id="L2979">                ((Button) node).setText(text);</span>
+<span class="nc" id="L2977">        Platform.runLater(() -&gt; {</span>
+<span class="nc bnc" id="L2978" title="All 2 branches missed.">            if (node instanceof Label) {</span>
+<span class="nc" id="L2979">                ((Label) node).setText(text);</span>
+<span class="nc bnc" id="L2980" title="All 2 branches missed.">            } else if (node instanceof TextField) {</span>
+<span class="nc" id="L2981">                ((TextField) node).setText(text);</span>
+<span class="nc bnc" id="L2982" title="All 2 branches missed.">            } else if (node instanceof TextArea) {</span>
+<span class="nc" id="L2983">                ((TextArea) node).setText(text);</span>
+<span class="nc bnc" id="L2984" title="All 2 branches missed.">            } else if (node instanceof Button) {</span>
+<span class="nc" id="L2985">                ((Button) node).setText(text);</span>
             } else {
                 //if null
             }
-<span class="nc" id="L2983">        });</span>
-<span class="nc" id="L2984">        return text;</span>
+<span class="nc" id="L2989">        });</span>
+<span class="nc" id="L2990">        return text;</span>
     }
 
     //private
     private static String getNameByValue(Class&lt;?&gt; clazz, String value) {
-<span class="nc bnc" id="L2989" title="All 4 branches missed.">        if (&quot;-1&quot;.equals(value) || JFXUtil.isObjectEqualTo(value, null, &quot;&quot;)) {</span>
-<span class="nc" id="L2990">            return &quot;UNKNOWN&quot;;</span>
+<span class="nc bnc" id="L2995" title="All 4 branches missed.">        if (&quot;-1&quot;.equals(value) || JFXUtil.isObjectEqualTo(value, null, &quot;&quot;)) {</span>
+<span class="nc" id="L2996">            return &quot;UNKNOWN&quot;;</span>
         }
-<span class="nc" id="L2992">        return buildValueToNameMap(clazz).getOrDefault(value, &quot;UNKNOWN&quot;);</span>
+<span class="nc" id="L2998">        return buildValueToNameMap(clazz).getOrDefault(value, &quot;UNKNOWN&quot;);</span>
     }
 
     //private
@@ -2997,35 +3003,35 @@ import org.guanzon.appdriver.base.GRiderCAS;
 //        if (cache.containsKey(clazz)) {
 //            return cache.get(clazz);
 //        }
-<span class="nc" id="L3000">        Map&lt;String, String&gt; valueToNameMap = new HashMap&lt;&gt;();</span>
-<span class="nc bnc" id="L3001" title="All 2 branches missed.">        for (Field field : clazz.getDeclaredFields()) {</span>
-<span class="nc bnc" id="L3002" title="All 2 branches missed.">            if (Modifier.isStatic(field.getModifiers())) {</span>
+<span class="nc" id="L3006">        Map&lt;String, String&gt; valueToNameMap = new HashMap&lt;&gt;();</span>
+<span class="nc bnc" id="L3007" title="All 2 branches missed.">        for (Field field : clazz.getDeclaredFields()) {</span>
+<span class="nc bnc" id="L3008" title="All 2 branches missed.">            if (Modifier.isStatic(field.getModifiers())) {</span>
                 try {
-<span class="nc" id="L3004">                    Object value = field.get(null);</span>
-<span class="nc bnc" id="L3005" title="All 2 branches missed.">                    if (value instanceof String) {</span>
-<span class="nc" id="L3006">                        String fieldName = field.getName();</span>
-<span class="nc bnc" id="L3007" title="All 2 branches missed.">                        if (fieldName != null) {</span>
-<span class="nc" id="L3008">                            fieldName = fieldName.replace(&quot;_&quot;, &quot; &quot;);</span>
+<span class="nc" id="L3010">                    Object value = field.get(null);</span>
+<span class="nc bnc" id="L3011" title="All 2 branches missed.">                    if (value instanceof String) {</span>
+<span class="nc" id="L3012">                        String fieldName = field.getName();</span>
+<span class="nc bnc" id="L3013" title="All 2 branches missed.">                        if (fieldName != null) {</span>
+<span class="nc" id="L3014">                            fieldName = fieldName.replace(&quot;_&quot;, &quot; &quot;);</span>
                         }
                         // Special handling: if field name is VOID, change to VOIDED
-<span class="nc bnc" id="L3011" title="All 2 branches missed.">                        if (&quot;VOID&quot;.equals(fieldName)) {</span>
-<span class="nc" id="L3012">                            fieldName = &quot;VOIDED&quot;;</span>
+<span class="nc bnc" id="L3017" title="All 2 branches missed.">                        if (&quot;VOID&quot;.equals(fieldName)) {</span>
+<span class="nc" id="L3018">                            fieldName = &quot;VOIDED&quot;;</span>
                         }
 //                        if (&quot;DIGITAL PAYMENT&quot;.equals(fieldName)) {
 //                            fieldName = &quot;E-WALLET&quot;;
 //                        }
-<span class="nc bnc" id="L3017" title="All 2 branches missed.">                        if (&quot;WIRED&quot;.equals(fieldName)) {</span>
-<span class="nc" id="L3018">                            fieldName = &quot;BANK TRANSFER&quot;;</span>
+<span class="nc bnc" id="L3023" title="All 2 branches missed.">                        if (&quot;WIRED&quot;.equals(fieldName)) {</span>
+<span class="nc" id="L3024">                            fieldName = &quot;BANK TRANSFER&quot;;</span>
                         }
-<span class="nc" id="L3020">                        valueToNameMap.putIfAbsent((String) value, fieldName);</span>
+<span class="nc" id="L3026">                        valueToNameMap.putIfAbsent((String) value, fieldName);</span>
                     }
-<span class="nc" id="L3022">                } catch (IllegalAccessException e) {</span>
-<span class="nc" id="L3023">                    e.printStackTrace();</span>
-<span class="nc" id="L3024">                }</span>
+<span class="nc" id="L3028">                } catch (IllegalAccessException e) {</span>
+<span class="nc" id="L3029">                    e.printStackTrace();</span>
+                }
             }
         }
-<span class="nc" id="L3027">        cache.put(clazz, valueToNameMap);</span>
-<span class="nc" id="L3028">        return valueToNameMap;</span>
+<span class="nc" id="L3033">        cache.put(clazz, valueToNameMap);</span>
+<span class="nc" id="L3034">        return valueToNameMap;</span>
     }
 
     /*Alternative ComboboxListener*/
@@ -3035,22 +3041,22 @@ import org.guanzon.appdriver.base.GRiderCAS;
 //            }
 //    );
     public static &lt;T&gt; EventHandler&lt;ActionEvent&gt; CmbActionListener(ComboBoxListener&lt;T&gt; listener) {
-<span class="nc" id="L3038">        return event -&gt; {</span>
+<span class="nc" id="L3044">        return event -&gt; {</span>
             @SuppressWarnings(&quot;unchecked&quot;)
-<span class="nc" id="L3040">            ComboBox&lt;T&gt; comboBox = (ComboBox&lt;T&gt;) event.getSource();</span>
-<span class="nc" id="L3041">            Platform.runLater(() -&gt; {</span>
+<span class="nc" id="L3046">            ComboBox&lt;T&gt; comboBox = (ComboBox&lt;T&gt;) event.getSource();</span>
+<span class="nc" id="L3047">            Platform.runLater(() -&gt; {</span>
                 // Ignore programmatic changes (like setValue/select in code)
-<span class="nc bnc" id="L3043" title="All 2 branches missed.">                if (!comboBox.isFocused()) {</span>
-<span class="nc" id="L3044">                    return;</span>
+<span class="nc bnc" id="L3049" title="All 2 branches missed.">                if (!comboBox.isFocused()) {</span>
+<span class="nc" id="L3050">                    return;</span>
                 }
 
-<span class="nc bnc" id="L3047" title="All 2 branches missed.">                String comboId = comboBox.getId() != null ? comboBox.getId() : &quot;NO_ID&quot;;</span>
-<span class="nc" id="L3048">                int selectedIndex = comboBox.getSelectionModel().getSelectedIndex();</span>
-<span class="nc" id="L3049">                T selectedValue = comboBox.getSelectionModel().getSelectedItem();</span>
+<span class="nc bnc" id="L3053" title="All 2 branches missed.">                String comboId = comboBox.getId() != null ? comboBox.getId() : &quot;NO_ID&quot;;</span>
+<span class="nc" id="L3054">                int selectedIndex = comboBox.getSelectionModel().getSelectedIndex();</span>
+<span class="nc" id="L3055">                T selectedValue = comboBox.getSelectionModel().getSelectedItem();</span>
 
-<span class="nc" id="L3051">                listener.onChange(comboId, selectedIndex, selectedValue);</span>
-<span class="nc" id="L3052">            });</span>
-<span class="nc" id="L3053">        };</span>
+<span class="nc" id="L3057">                listener.onChange(comboId, selectedIndex, selectedValue);</span>
+<span class="nc" id="L3058">            });</span>
+<span class="nc" id="L3059">        };</span>
     }
 
     @FunctionalInterface
@@ -3061,194 +3067,194 @@ import org.guanzon.appdriver.base.GRiderCAS;
 
     /*Requests focus on a textfield, only if its object condition is null or blank*/
     public static void requestFocusNullField(Object[][] checks, TextInputControl fallback) {
-<span class="nc" id="L3064">        TextInputControl target = Stream.of(checks)</span>
-<span class="nc" id="L3065">                .filter(c -&gt; {</span>
+<span class="nc" id="L3070">        TextInputControl target = Stream.of(checks)</span>
+<span class="nc" id="L3071">                .filter(c -&gt; {</span>
                     try {
-<span class="nc" id="L3067">                        return isObjectEqualTo(c[0], null, &quot;&quot;);</span>
-<span class="nc" id="L3068">                    } catch (Exception e) {</span>
-<span class="nc" id="L3069">                        return false;</span>
+<span class="nc" id="L3073">                        return isObjectEqualTo(c[0], null, &quot;&quot;);</span>
+<span class="nc" id="L3074">                    } catch (Exception e) {</span>
+<span class="nc" id="L3075">                        return false;</span>
                     }
                 })
-<span class="nc" id="L3072">                .map(c -&gt; (TextInputControl) c[1])</span>
-<span class="nc bnc" id="L3073" title="All 4 branches missed.">                .filter(ctrl -&gt; ctrl != null &amp;&amp; !ctrl.isDisabled())</span>
-<span class="nc" id="L3074">                .findFirst()</span>
-<span class="nc" id="L3075">                .orElse(null);</span>
+<span class="nc" id="L3078">                .map(c -&gt; (TextInputControl) c[1])</span>
+<span class="nc bnc" id="L3079" title="All 4 branches missed.">                .filter(ctrl -&gt; ctrl != null &amp;&amp; !ctrl.isDisabled())</span>
+<span class="nc" id="L3080">                .findFirst()</span>
+<span class="nc" id="L3081">                .orElse(null);</span>
 
         // focus result
-<span class="nc bnc" id="L3078" title="All 2 branches missed.">        if (target != null) {</span>
-<span class="nc" id="L3079">            target.requestFocus();</span>
-<span class="nc bnc" id="L3080" title="All 4 branches missed.">        } else if (fallback != null &amp;&amp; !fallback.isDisabled()) {</span>
-<span class="nc" id="L3081">            fallback.requestFocus();</span>
+<span class="nc bnc" id="L3084" title="All 2 branches missed.">        if (target != null) {</span>
+<span class="nc" id="L3085">            target.requestFocus();</span>
+<span class="nc bnc" id="L3086" title="All 4 branches missed.">        } else if (fallback != null &amp;&amp; !fallback.isDisabled()) {</span>
+<span class="nc" id="L3087">            fallback.requestFocus();</span>
         }
-<span class="nc" id="L3083">    }</span>
+<span class="nc" id="L3089">    }</span>
 
     /*Compares an object to any object if equal*/
     public static boolean isObjectEqualTo(Object source, Object... others) {
-<span class="nc bnc" id="L3087" title="All 4 branches missed.">        if (source == null &amp;&amp; others != null) {</span>
-<span class="nc bnc" id="L3088" title="All 2 branches missed.">            for (Object other : others) {</span>
-<span class="nc bnc" id="L3089" title="All 2 branches missed.">                if (other == null) {</span>
-<span class="nc" id="L3090">                    return true;</span>
+<span class="nc bnc" id="L3093" title="All 4 branches missed.">        if (source == null &amp;&amp; others != null) {</span>
+<span class="nc bnc" id="L3094" title="All 2 branches missed.">            for (Object other : others) {</span>
+<span class="nc bnc" id="L3095" title="All 2 branches missed.">                if (other == null) {</span>
+<span class="nc" id="L3096">                    return true;</span>
                 }
             }
-<span class="nc" id="L3093">            return false;</span>
+<span class="nc" id="L3099">            return false;</span>
         }
 
-<span class="nc bnc" id="L3096" title="All 2 branches missed.">        for (Object other : others) {</span>
-<span class="nc bnc" id="L3097" title="All 4 branches missed.">            if (source != null &amp;&amp; source.equals(other)) {</span>
-<span class="nc" id="L3098">                return true;</span>
+<span class="nc bnc" id="L3102" title="All 2 branches missed.">        for (Object other : others) {</span>
+<span class="nc bnc" id="L3103" title="All 4 branches missed.">            if (source != null &amp;&amp; source.equals(other)) {</span>
+<span class="nc" id="L3104">                return true;</span>
             }
         }
-<span class="nc" id="L3101">        return false;</span>
+<span class="nc" id="L3107">        return false;</span>
     }
 
     /*Returns title from class*/
     public static AbstractMap.SimpleEntry&lt;String, Class&lt;? extends ScreenInterface&gt;&gt; returnData(
             Class&lt;? extends ScreenInterface&gt; clazz) {
-<span class="nc" id="L3107">        return new AbstractMap.SimpleEntry&lt;&gt;(getFormattedClassTitle(clazz), clazz);</span>
+<span class="nc" id="L3113">        return new AbstractMap.SimpleEntry&lt;&gt;(getFormattedClassTitle(clazz), clazz);</span>
     }
 
     /*Alternative to break*/
  /*Throws similar break functionality*/
-<span class="nc" id="L3112">    public static class BreakLoopException extends RuntimeException {</span>
+<span class="nc" id="L3118">    public static class BreakLoopException extends RuntimeException {</span>
     }
 
     /*Experimental*/
     public static void ifError(boolean isError, TextField txtField, JSONObject poJSON, String pxeModuleName, Runnable orElse) {
-<span class="nc bnc" id="L3117" title="All 2 branches missed.">        if (isError) {</span>
-<span class="nc" id="L3118">            ShowMessageFX.Warning(null, pxeModuleName, (String) poJSON.get(&quot;message&quot;));</span>
-<span class="nc" id="L3119">            txtField.setText(&quot;&quot;);</span>
-<span class="nc" id="L3120">            throw new BreakLoopException();</span>
+<span class="nc bnc" id="L3123" title="All 2 branches missed.">        if (isError) {</span>
+<span class="nc" id="L3124">            ShowMessageFX.Warning(null, pxeModuleName, (String) poJSON.get(&quot;message&quot;));</span>
+<span class="nc" id="L3125">            txtField.setText(&quot;&quot;);</span>
+<span class="nc" id="L3126">            throw new BreakLoopException();</span>
         } else {
-<span class="nc" id="L3122">            orElse.run();</span>
+<span class="nc" id="L3128">            orElse.run();</span>
         }
-<span class="nc" id="L3124">    }</span>
+<span class="nc" id="L3130">    }</span>
 
     /*Used when Reverse is applied*/
  /*Requires Table's Observable list, pnDetail, and column index number that contains original index of the item from xml (e.g. 7 as index07-based on Model)*/
     public static int getDetailRow(ObservableList&lt;?&gt; dataList, int lnpn, int columnIndex) {
-<span class="nc" id="L3129">        int result = lnpn - 1;</span>
+<span class="nc" id="L3135">        int result = lnpn - 1;</span>
         try {
-<span class="nc bnc" id="L3131" title="All 2 branches missed.">            for (int lnCtr = 0; lnCtr &lt; dataList.size(); lnCtr++) {</span>
-<span class="nc" id="L3132">                Object item = dataList.get(lnCtr);</span>
+<span class="nc bnc" id="L3137" title="All 2 branches missed.">            for (int lnCtr = 0; lnCtr &lt; dataList.size(); lnCtr++) {</span>
+<span class="nc" id="L3138">                Object item = dataList.get(lnCtr);</span>
                 // Build dynamic getter name like &quot;getIndex07&quot;
-<span class="nc" id="L3134">                String getterName = String.format(&quot;getIndex%02d&quot;, columnIndex);</span>
-<span class="nc" id="L3135">                String value = (String) item.getClass().getMethod(getterName).invoke(item);</span>
+<span class="nc" id="L3140">                String getterName = String.format(&quot;getIndex%02d&quot;, columnIndex);</span>
+<span class="nc" id="L3141">                String value = (String) item.getClass().getMethod(getterName).invoke(item);</span>
 
-<span class="nc bnc" id="L3137" title="All 2 branches missed.">                if (String.valueOf(lnpn).equals(value)) { // (compares pnDetail &amp; value of column)</span>
+<span class="nc bnc" id="L3143" title="All 2 branches missed.">                if (String.valueOf(lnpn).equals(value)) { // (compares pnDetail &amp; value of column)</span>
                     // Always get index01
-<span class="nc" id="L3139">                    String index01 = (String) item.getClass().getMethod(&quot;getIndex01&quot;).invoke(item);</span>
-<span class="nc" id="L3140">                    result = Integer.parseInt(index01) - 1;</span>
-<span class="nc" id="L3141">                    break;</span>
+<span class="nc" id="L3145">                    String index01 = (String) item.getClass().getMethod(&quot;getIndex01&quot;).invoke(item);</span>
+<span class="nc" id="L3146">                    result = Integer.parseInt(index01) - 1;</span>
+<span class="nc" id="L3147">                    break;</span>
                 }
             }
-<span class="nc" id="L3144">        } catch (Exception e) {</span>
-<span class="nc" id="L3145">            e.printStackTrace();</span>
-<span class="nc" id="L3146">        }</span>
-<span class="nc" id="L3147">        return result;</span>
+<span class="nc" id="L3150">        } catch (Exception e) {</span>
+<span class="nc" id="L3151">            e.printStackTrace();</span>
+        }
+<span class="nc" id="L3153">        return result;</span>
     }
 
     /*Used when Reverse is applied*/
  /*Requires Table's Observable list, Temporary Row No (RowNo visible in table), 
     and column index number that contains original index of the item from xml (e.g. 7 as index07-based on Model)*/
     public static int getDetailTempRow(ObservableList&lt;?&gt; dataList, int lnpn, int columnIndex) {
-<span class="nc" id="L3154">        int result = 0;</span>
+<span class="nc" id="L3160">        int result = 0;</span>
         try {
-<span class="nc bnc" id="L3156" title="All 2 branches missed.">            for (int lnCtr = 0; lnCtr &lt; dataList.size(); lnCtr++) {</span>
-<span class="nc" id="L3157">                Object item = dataList.get(lnCtr);</span>
+<span class="nc bnc" id="L3162" title="All 2 branches missed.">            for (int lnCtr = 0; lnCtr &lt; dataList.size(); lnCtr++) {</span>
+<span class="nc" id="L3163">                Object item = dataList.get(lnCtr);</span>
                 // Always search using Index01
-<span class="nc" id="L3159">                String index01 = (String) item.getClass().getMethod(&quot;getIndex01&quot;).invoke(item);</span>
+<span class="nc" id="L3165">                String index01 = (String) item.getClass().getMethod(&quot;getIndex01&quot;).invoke(item);</span>
 
-<span class="nc bnc" id="L3161" title="All 2 branches missed.">                if (String.valueOf(lnpn).equals(index01)) { // (compares temp Row No &amp; value of column 1 or row 1)</span>
+<span class="nc bnc" id="L3167" title="All 2 branches missed.">                if (String.valueOf(lnpn).equals(index01)) { // (compares temp Row No &amp; value of column 1 or row 1)</span>
                     // Build dynamic getter name for return field sample index07
-<span class="nc" id="L3163">                    String getterName = String.format(&quot;getIndex%02d&quot;, columnIndex); // gets the original index from columnIndex (e.g. 7)</span>
-<span class="nc" id="L3164">                    String value = (String) item.getClass().getMethod(getterName).invoke(item);</span>
-<span class="nc" id="L3165">                    result = Integer.parseInt(value);</span>
-<span class="nc" id="L3166">                    break;</span>
+<span class="nc" id="L3169">                    String getterName = String.format(&quot;getIndex%02d&quot;, columnIndex); // gets the original index from columnIndex (e.g. 7)</span>
+<span class="nc" id="L3170">                    String value = (String) item.getClass().getMethod(getterName).invoke(item);</span>
+<span class="nc" id="L3171">                    result = Integer.parseInt(value);</span>
+<span class="nc" id="L3172">                    break;</span>
                 }
             }
-<span class="nc" id="L3169">        } catch (Exception e) {</span>
-<span class="nc" id="L3170">            e.printStackTrace();</span>
-<span class="nc" id="L3171">        }</span>
-<span class="nc" id="L3172">        return result;</span>
+<span class="nc" id="L3175">        } catch (Exception e) {</span>
+<span class="nc" id="L3176">            e.printStackTrace();</span>
+        }
+<span class="nc" id="L3178">        return result;</span>
     }
 
     /*Checks if the folder exists from path, creates if there is none */
  /*Requires JSONObject and folder path */
     public static JSONObject checkIfFolderExists(JSONObject poJSON, String lsExportPath) {
-<span class="nc" id="L3178">        File folder = new File(lsExportPath);</span>
-<span class="nc bnc" id="L3179" title="All 2 branches missed.">        if (!folder.exists()) {</span>
-<span class="nc bnc" id="L3180" title="All 2 branches missed.">            if (folder.mkdirs()) {</span>
+<span class="nc" id="L3184">        File folder = new File(lsExportPath);</span>
+<span class="nc bnc" id="L3185" title="All 2 branches missed.">        if (!folder.exists()) {</span>
+<span class="nc bnc" id="L3186" title="All 2 branches missed.">            if (folder.mkdirs()) {</span>
                 // Folder successfully created
-<span class="nc" id="L3182">                System.out.println(&quot;Folder created at: &quot; + folder.getAbsolutePath());</span>
-            } else {
+<span class="nc" id="L3188">                System.out.println(&quot;Folder created at: &quot; + folder.getAbsolutePath());</span>
+<span class="nc" id="L3189">            } else {</span>
                 // Failed to create folder
-<span class="nc" id="L3185">                poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
-<span class="nc" id="L3186">                poJSON.put(&quot;message&quot;, &quot;Failed to create folder. \n\nEnsure the application has write permissions \&quot;&quot;);</span>
-<span class="nc" id="L3187">                return poJSON;</span>
+<span class="nc" id="L3191">                poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L3192">                poJSON.put(&quot;message&quot;, &quot;Failed to create folder. \n\nEnsure the application has write permissions \&quot;&quot;);</span>
+<span class="nc" id="L3193">                return poJSON;</span>
             }
         }
-<span class="nc" id="L3190">        return poJSON;</span>
+<span class="nc" id="L3196">        return poJSON;</span>
     }
 
     /*Removes TextField listener*/
     public static void removeTextFieldListener(ChangeListener&lt;String&gt; searchListener, TextField textField) {
-<span class="nc bnc" id="L3195" title="All 2 branches missed.">        if (searchListener != null) {</span>
+<span class="nc bnc" id="L3201" title="All 2 branches missed.">        if (searchListener != null) {</span>
             // Remove the listener if already attached
-<span class="nc" id="L3197">            textField.textProperty().removeListener(searchListener);</span>
+<span class="nc" id="L3203">            textField.textProperty().removeListener(searchListener);</span>
         }
-<span class="nc" id="L3199">    }</span>
+<span class="nc" id="L3205">    }</span>
 
     /*Gets Node id and returns string English format of the id*/
     public static String IDToWord(String id) {
-<span class="nc bnc" id="L3203" title="All 4 branches missed.">        if (id == null || id.isEmpty()) {</span>
-<span class="nc" id="L3204">            return &quot;&quot;;</span>
+<span class="nc bnc" id="L3209" title="All 4 branches missed.">        if (id == null || id.isEmpty()) {</span>
+<span class="nc" id="L3210">            return &quot;&quot;;</span>
         }
         // Remove known common prefixes like tf, dp, cb, btn, etc.
-<span class="nc" id="L3207">        String cleaned = id.replaceFirst(&quot;^(tf|dp|cb|btn|lbl|txt|cmb|ap|rb)&quot;, &quot;&quot;);</span>
+<span class="nc" id="L3213">        String cleaned = id.replaceFirst(&quot;^(tf|dp|cb|btn|lbl|txt|cmb|ap|rb)&quot;, &quot;&quot;);</span>
         // Insert spaces before capital letters but not between consecutive capitals (e.g., &quot;SI&quot;)
-<span class="nc" id="L3209">        String withSpaces = cleaned.replaceAll(&quot;(?&lt;=[a-z])(?=[A-Z])&quot;, &quot; &quot;);</span>
+<span class="nc" id="L3215">        String withSpaces = cleaned.replaceAll(&quot;(?&lt;=[a-z])(?=[A-Z])&quot;, &quot; &quot;);</span>
         // Capitalize first character if needed
-<span class="nc bnc" id="L3211" title="All 2 branches missed.">        if (!withSpaces.isEmpty()) {</span>
-<span class="nc" id="L3212">            withSpaces = withSpaces.substring(0, 1).toUpperCase() + withSpaces.substring(1);</span>
+<span class="nc bnc" id="L3217" title="All 2 branches missed.">        if (!withSpaces.isEmpty()) {</span>
+<span class="nc" id="L3218">            withSpaces = withSpaces.substring(0, 1).toUpperCase() + withSpaces.substring(1);</span>
         }
-<span class="nc" id="L3214">        return withSpaces.trim();</span>
+<span class="nc" id="L3220">        return withSpaces.trim();</span>
     }
 
     /*ComboBox value setter; Prevents listener to trigger while setting value*/
  /*requires combobox id and index value to be selected*/
     public static &lt;T&gt; void setCmbValue(ComboBox&lt;T&gt; comboBox, Object value) {
-<span class="nc bnc" id="L3220" title="All 2 branches missed.">        if (comboBox == null) {</span>
-<span class="nc" id="L3221">            return;</span>
+<span class="nc bnc" id="L3226" title="All 2 branches missed.">        if (comboBox == null) {</span>
+<span class="nc" id="L3227">            return;</span>
         }
 
-<span class="nc" id="L3224">        EventHandler&lt;ActionEvent&gt; originalHandler = comboBox.getOnAction();</span>
-<span class="nc" id="L3225">        comboBox.setOnAction(null);</span>
+<span class="nc" id="L3230">        EventHandler&lt;ActionEvent&gt; originalHandler = comboBox.getOnAction();</span>
+<span class="nc" id="L3231">        comboBox.setOnAction(null);</span>
 
         // ✅ If null or -1 → select index -1
-<span class="nc bnc" id="L3228" title="All 6 branches missed.">        if (value == null || (value instanceof Integer &amp;&amp; (Integer) value == -1)) {</span>
-<span class="nc" id="L3229">            comboBox.getSelectionModel().select(-1);</span>
-<span class="nc" id="L3230">            comboBox.setOnAction(originalHandler);</span>
-<span class="nc" id="L3231">            return;</span>
+<span class="nc bnc" id="L3234" title="All 6 branches missed.">        if (value == null || (value instanceof Integer &amp;&amp; (Integer) value == -1)) {</span>
+<span class="nc" id="L3235">            comboBox.getSelectionModel().select(-1);</span>
+<span class="nc" id="L3236">            comboBox.setOnAction(originalHandler);</span>
+<span class="nc" id="L3237">            return;</span>
         }
 
-<span class="nc bnc" id="L3234" title="All 2 branches missed.">        if (value instanceof Integer) {</span>
-<span class="nc" id="L3235">            int index = (Integer) value;</span>
-<span class="nc bnc" id="L3236" title="All 4 branches missed.">            if (index &gt;= 0 &amp;&amp; index &lt; comboBox.getItems().size()) {</span>
-<span class="nc" id="L3237">                comboBox.getSelectionModel().select(index);</span>
+<span class="nc bnc" id="L3240" title="All 2 branches missed.">        if (value instanceof Integer) {</span>
+<span class="nc" id="L3241">            int index = (Integer) value;</span>
+<span class="nc bnc" id="L3242" title="All 4 branches missed.">            if (index &gt;= 0 &amp;&amp; index &lt; comboBox.getItems().size()) {</span>
+<span class="nc" id="L3243">                comboBox.getSelectionModel().select(index);</span>
             }
 
-<span class="nc bnc" id="L3240" title="All 2 branches missed.">        } else if (value instanceof String) {</span>
-<span class="nc" id="L3241">            String title = (String) value;</span>
-<span class="nc bnc" id="L3242" title="All 2 branches missed.">            for (T item : comboBox.getItems()) {</span>
-<span class="nc bnc" id="L3243" title="All 2 branches missed.">                if (title.equals(String.valueOf(item))) {</span>
-<span class="nc" id="L3244">                    comboBox.getSelectionModel().select(item);</span>
-<span class="nc" id="L3245">                    break;</span>
+<span class="nc bnc" id="L3246" title="All 2 branches missed.">        } else if (value instanceof String) {</span>
+<span class="nc" id="L3247">            String title = (String) value;</span>
+<span class="nc bnc" id="L3248" title="All 2 branches missed.">            for (T item : comboBox.getItems()) {</span>
+<span class="nc bnc" id="L3249" title="All 2 branches missed.">                if (title.equals(String.valueOf(item))) {</span>
+<span class="nc" id="L3250">                    comboBox.getSelectionModel().select(item);</span>
+<span class="nc" id="L3251">                    break;</span>
                 }
-<span class="nc" id="L3247">            }</span>
+            }
         }
 
-<span class="nc" id="L3250">        comboBox.setOnAction(originalHandler);</span>
-<span class="nc" id="L3251">    }</span>
+<span class="nc" id="L3256">        comboBox.setOnAction(originalHandler);</span>
+<span class="nc" id="L3257">    }</span>
 
 
     /*Returns description or code of the source type*/
@@ -3286,37 +3292,37 @@ import org.guanzon.appdriver.base.GRiderCAS;
 //    }
     /*Sets Value in datepicker without triggering the Action Listener*/
     public static void setDateValue(DatePicker datePicker, LocalDate value) {
-<span class="nc bnc" id="L3289" title="All 2 branches missed.">        if (datePicker == null) {</span>
-<span class="nc" id="L3290">            return;</span>
+<span class="nc bnc" id="L3295" title="All 2 branches missed.">        if (datePicker == null) {</span>
+<span class="nc" id="L3296">            return;</span>
         }
-<span class="nc" id="L3292">        EventHandler&lt;ActionEvent&gt; originalHandler = datePicker.getOnAction();</span>
+<span class="nc" id="L3298">        EventHandler&lt;ActionEvent&gt; originalHandler = datePicker.getOnAction();</span>
         try {
-<span class="nc" id="L3294">            datePicker.setOnAction(null);</span>
-<span class="nc" id="L3295">            datePicker.setValue(value);</span>
-        } finally {
-<span class="nc" id="L3297">            datePicker.setOnAction(originalHandler);</span>
+<span class="nc" id="L3300">            datePicker.setOnAction(null);</span>
+<span class="nc" id="L3301">            datePicker.setValue(value);</span>
+<span class="nc" id="L3302">        } finally {</span>
+<span class="nc" id="L3303">            datePicker.setOnAction(originalHandler);</span>
         }
-<span class="nc" id="L3299">    }</span>
+<span class="nc" id="L3305">    }</span>
 
     /*Shortcut for detecting up and down of tableview*/
-<span class="nc" id="L3302">    public abstract static class TableKeyEvent implements EventHandler&lt;KeyEvent&gt; {</span>
+<span class="nc" id="L3308">    public abstract static class TableKeyEvent implements EventHandler&lt;KeyEvent&gt; {</span>
 
         @Override
         public void handle(KeyEvent event) {
-<span class="nc" id="L3306">            TableView&lt;?&gt; currentTable = (TableView&lt;?&gt;) event.getSource();</span>
-<span class="nc" id="L3307">            TablePosition&lt;?, ?&gt; focusedCell = currentTable.getFocusModel().getFocusedCell();</span>
-<span class="nc bnc" id="L3308" title="All 2 branches missed.">            if (focusedCell == null) {</span>
-<span class="nc" id="L3309">                return;</span>
+<span class="nc" id="L3312">            TableView&lt;?&gt; currentTable = (TableView&lt;?&gt;) event.getSource();</span>
+<span class="nc" id="L3313">            TablePosition&lt;?, ?&gt; focusedCell = currentTable.getFocusModel().getFocusedCell();</span>
+<span class="nc bnc" id="L3314" title="All 2 branches missed.">            if (focusedCell == null) {</span>
+<span class="nc" id="L3315">                return;</span>
             }
 
-<span class="nc bnc" id="L3312" title="All 4 branches missed.">            boolean moveDown = event.getCode() == KeyCode.TAB || event.getCode() == KeyCode.DOWN;</span>
-<span class="nc bnc" id="L3313" title="All 2 branches missed.">            boolean moveUp = event.getCode() == KeyCode.UP;</span>
+<span class="nc bnc" id="L3318" title="All 4 branches missed.">            boolean moveDown = event.getCode() == KeyCode.TAB || event.getCode() == KeyCode.DOWN;</span>
+<span class="nc bnc" id="L3319" title="All 2 branches missed.">            boolean moveUp = event.getCode() == KeyCode.UP;</span>
 
-<span class="nc bnc" id="L3315" title="All 4 branches missed.">            if (moveDown || moveUp) {</span>
-<span class="nc" id="L3316">                onRowMove(currentTable, currentTable.getId(), moveDown);</span>
-<span class="nc" id="L3317">                event.consume();</span>
+<span class="nc bnc" id="L3321" title="All 4 branches missed.">            if (moveDown || moveUp) {</span>
+<span class="nc" id="L3322">                onRowMove(currentTable, currentTable.getId(), moveDown);</span>
+<span class="nc" id="L3323">                event.consume();</span>
             }
-<span class="nc" id="L3319">        }</span>
+<span class="nc" id="L3325">        }</span>
 
         protected abstract void onRowMove(TableView&lt;?&gt; currentTable, String currentTableID, boolean moveDown);
     }
@@ -3324,379 +3330,379 @@ import org.guanzon.appdriver.base.GRiderCAS;
     /*Detect clicks in disabled Nodes and returns IDs in callback*/
  /*Requires parent Anchorpane of the Node and pnEditMode*/
     public static void handleDisabledNodeClick(AnchorPane parent, Object editMode, Consumer&lt;String&gt; callback) {
-<span class="nc bnc" id="L3327" title="All 4 branches missed.">        if (parent == null || callback == null) {</span>
-<span class="nc" id="L3328">            return;</span>
+<span class="nc bnc" id="L3333" title="All 4 branches missed.">        if (parent == null || callback == null) {</span>
+<span class="nc" id="L3334">            return;</span>
         }
-<span class="nc" id="L3330">        parent.addEventFilter(MouseEvent.MOUSE_CLICKED, event -&gt; {</span>
+<span class="nc" id="L3336">        parent.addEventFilter(MouseEvent.MOUSE_CLICKED, event -&gt; {</span>
             // Validate edit mode
-<span class="nc bnc" id="L3332" title="All 2 branches missed.">            if (!JFXUtil.isObjectEqualTo(editMode, EditMode.ADDNEW, EditMode.UPDATE)) {</span>
-<span class="nc" id="L3333">                return;</span>
+<span class="nc bnc" id="L3338" title="All 2 branches missed.">            if (!JFXUtil.isObjectEqualTo(editMode, EditMode.ADDNEW, EditMode.UPDATE)) {</span>
+<span class="nc" id="L3339">                return;</span>
             }
             // Collect nodes
-<span class="nc" id="L3336">            Set&lt;Node&gt; nodes = new HashSet&lt;&gt;();</span>
-<span class="nc" id="L3337">            nodes.addAll(parent.lookupAll(&quot;.text-field&quot;));</span>
-<span class="nc" id="L3338">            nodes.addAll(parent.lookupAll(&quot;.combo-box&quot;));</span>
-<span class="nc" id="L3339">            nodes.addAll(parent.lookupAll(&quot;.check-box&quot;));</span>
-<span class="nc" id="L3340">            nodes.addAll(parent.lookupAll(&quot;.text-area&quot;));</span>
-<span class="nc" id="L3341">            nodes.addAll(parent.lookupAll(&quot;.date-picker&quot;));</span>
-<span class="nc" id="L3342">            nodes.addAll(parent.lookupAll(&quot;.button&quot;));</span>
-<span class="nc bnc" id="L3343" title="All 2 branches missed.">            if (nodes.isEmpty()) {</span>
-<span class="nc" id="L3344">                return; // nothing to check</span>
+<span class="nc" id="L3342">            Set&lt;Node&gt; nodes = new HashSet&lt;&gt;();</span>
+<span class="nc" id="L3343">            nodes.addAll(parent.lookupAll(&quot;.text-field&quot;));</span>
+<span class="nc" id="L3344">            nodes.addAll(parent.lookupAll(&quot;.combo-box&quot;));</span>
+<span class="nc" id="L3345">            nodes.addAll(parent.lookupAll(&quot;.check-box&quot;));</span>
+<span class="nc" id="L3346">            nodes.addAll(parent.lookupAll(&quot;.text-area&quot;));</span>
+<span class="nc" id="L3347">            nodes.addAll(parent.lookupAll(&quot;.date-picker&quot;));</span>
+<span class="nc" id="L3348">            nodes.addAll(parent.lookupAll(&quot;.button&quot;));</span>
+<span class="nc bnc" id="L3349" title="All 2 branches missed.">            if (nodes.isEmpty()) {</span>
+<span class="nc" id="L3350">                return; // nothing to check</span>
             }
-<span class="nc bnc" id="L3346" title="All 2 branches missed.">            for (Node node : nodes) {</span>
+<span class="nc bnc" id="L3352" title="All 2 branches missed.">            for (Node node : nodes) {</span>
 
-<span class="nc" id="L3348">                boolean inactive = node.isDisabled();</span>
+<span class="nc" id="L3354">                boolean inactive = node.isDisabled();</span>
 
                 // Also treat non-editable text controls as disabled
-<span class="nc bnc" id="L3351" title="All 2 branches missed.">                if (node instanceof TextInputControl) {</span>
-<span class="nc" id="L3352">                    TextInputControl textInput = (TextInputControl) node;</span>
-<span class="nc bnc" id="L3353" title="All 2 branches missed.">                    inactive |= !textInput.isEditable();</span>
+<span class="nc bnc" id="L3357" title="All 2 branches missed.">                if (node instanceof TextInputControl) {</span>
+<span class="nc" id="L3358">                    TextInputControl textInput = (TextInputControl) node;</span>
+<span class="nc bnc" id="L3359" title="All 2 branches missed.">                    inactive |= !textInput.isEditable();</span>
                 }
 
-<span class="nc bnc" id="L3356" title="All 2 branches missed.">                if (!inactive) {</span>
-<span class="nc" id="L3357">                    continue;</span>
+<span class="nc bnc" id="L3362" title="All 2 branches missed.">                if (!inactive) {</span>
+<span class="nc" id="L3363">                    continue;</span>
                 }
 
-<span class="nc" id="L3360">                String nodeId = node.getId();</span>
-<span class="nc bnc" id="L3361" title="All 4 branches missed.">                if (nodeId == null || nodeId.trim().isEmpty()) {</span>
-<span class="nc" id="L3362">                    continue;</span>
+<span class="nc" id="L3366">                String nodeId = node.getId();</span>
+<span class="nc bnc" id="L3367" title="All 4 branches missed.">                if (nodeId == null || nodeId.trim().isEmpty()) {</span>
+<span class="nc" id="L3368">                    continue;</span>
                 }
 
-<span class="nc" id="L3365">                Bounds boundsInScene = node.localToScene(node.getBoundsInLocal());</span>
+<span class="nc" id="L3371">                Bounds boundsInScene = node.localToScene(node.getBoundsInLocal());</span>
 
-<span class="nc bnc" id="L3367" title="All 2 branches missed.">                if (boundsInScene.contains(event.getSceneX(), event.getSceneY())) {</span>
-<span class="nc" id="L3368">                    callback.accept(nodeId);</span>
-<span class="nc" id="L3369">                    return;</span>
+<span class="nc bnc" id="L3373" title="All 2 branches missed.">                if (boundsInScene.contains(event.getSceneX(), event.getSceneY())) {</span>
+<span class="nc" id="L3374">                    callback.accept(nodeId);</span>
+<span class="nc" id="L3375">                    return;</span>
                 }
-<span class="nc" id="L3371">            }</span>
+            }
             // No disabled node detected → callback is NOT called
-<span class="nc" id="L3373">        });</span>
-<span class="nc" id="L3374">    }</span>
+<span class="nc" id="L3379">        });</span>
+<span class="nc" id="L3380">    }</span>
 
     /*Enables glow effect around a Node*/
  /*Requires Node Id and hex Color (e.g. #H1H1H1)*/
     public static void glowOnce(Node node, String hexColor) {
-<span class="nc" id="L3379">        Color glowColor = Color.web(hexColor); // convert hex to Color</span>
+<span class="nc" id="L3385">        Color glowColor = Color.web(hexColor); // convert hex to Color</span>
 
-<span class="nc" id="L3381">        DropShadow glow = new DropShadow();</span>
-<span class="nc" id="L3382">        glow.setColor(glowColor);</span>
-<span class="nc" id="L3383">        glow.setRadius(0);</span>
-<span class="nc" id="L3384">        glow.setSpread(0);</span>
+<span class="nc" id="L3387">        DropShadow glow = new DropShadow();</span>
+<span class="nc" id="L3388">        glow.setColor(glowColor);</span>
+<span class="nc" id="L3389">        glow.setRadius(0);</span>
+<span class="nc" id="L3390">        glow.setSpread(0);</span>
 
-<span class="nc" id="L3386">        node.setEffect(glow);</span>
+<span class="nc" id="L3392">        node.setEffect(glow);</span>
 
-<span class="nc" id="L3388">        Timeline timeline = new Timeline(</span>
-                new KeyFrame(Duration.ZERO,
-<span class="nc" id="L3390">                        new KeyValue(glow.radiusProperty(), 0),</span>
-<span class="nc" id="L3391">                        new KeyValue(glow.spreadProperty(), 0)</span>
+<span class="nc" id="L3394">        Timeline timeline = new Timeline(</span>
+<span class="nc" id="L3395">                new KeyFrame(Duration.ZERO,</span>
+<span class="nc" id="L3396">                        new KeyValue(glow.radiusProperty(), 0),</span>
+<span class="nc" id="L3397">                        new KeyValue(glow.spreadProperty(), 0)</span>
                 ),
-<span class="nc" id="L3393">                new KeyFrame(Duration.millis(500),</span>
-<span class="nc" id="L3394">                        new KeyValue(glow.radiusProperty(), 25),</span>
-<span class="nc" id="L3395">                        new KeyValue(glow.spreadProperty(), 0.35)</span>
+<span class="nc" id="L3399">                new KeyFrame(Duration.millis(500),</span>
+<span class="nc" id="L3400">                        new KeyValue(glow.radiusProperty(), 25),</span>
+<span class="nc" id="L3401">                        new KeyValue(glow.spreadProperty(), 0.35)</span>
                 ),
-<span class="nc" id="L3397">                new KeyFrame(Duration.millis(1000),</span>
-<span class="nc" id="L3398">                        new KeyValue(glow.radiusProperty(), 0),</span>
-<span class="nc" id="L3399">                        new KeyValue(glow.spreadProperty(), 0)</span>
+<span class="nc" id="L3403">                new KeyFrame(Duration.millis(1000),</span>
+<span class="nc" id="L3404">                        new KeyValue(glow.radiusProperty(), 0),</span>
+<span class="nc" id="L3405">                        new KeyValue(glow.spreadProperty(), 0)</span>
                 )
         );
 
-<span class="nc" id="L3403">        timeline.setOnFinished(e -&gt; node.setEffect(null));</span>
-<span class="nc" id="L3404">        timeline.play();</span>
-<span class="nc" id="L3405">    }</span>
+<span class="nc" id="L3409">        timeline.setOnFinished(e -&gt; node.setEffect(null));</span>
+<span class="nc" id="L3410">        timeline.play();</span>
+<span class="nc" id="L3411">    }</span>
 
     /*Displays customized tooltip for Node hover*/
  /*Requires message &amp; any count of nodes*/
     public static void applyHoverTooltip(String message, Node... nodes) {
-<span class="nc bnc" id="L3410" title="All 4 branches missed.">        if (message == null || nodes == null) {</span>
-<span class="nc" id="L3411">            return;</span>
+<span class="nc bnc" id="L3416" title="All 4 branches missed.">        if (message == null || nodes == null) {</span>
+<span class="nc" id="L3417">            return;</span>
         }
 
-<span class="nc bnc" id="L3414" title="All 2 branches missed.">        for (Node node : nodes) {</span>
-<span class="nc bnc" id="L3415" title="All 2 branches missed.">            if (node != null) {</span>
-<span class="nc" id="L3416">                Tooltip tooltip = new Tooltip(message);</span>
-<span class="nc" id="L3417">                tooltip.setStyle(</span>
-                        &quot;-fx-font-size: 10px;&quot;
+<span class="nc bnc" id="L3420" title="All 2 branches missed.">        for (Node node : nodes) {</span>
+<span class="nc bnc" id="L3421" title="All 2 branches missed.">            if (node != null) {</span>
+<span class="nc" id="L3422">                Tooltip tooltip = new Tooltip(message);</span>
+<span class="nc" id="L3423">                tooltip.setStyle(</span>
+<span class="nc" id="L3424">                        &quot;-fx-font-size: 10px;&quot;</span>
                         + &quot;-fx-padding: 6 10 6 10;&quot;
                 );
 
-<span class="nc" id="L3422">                Tooltip.install(node, tooltip);</span>
+<span class="nc" id="L3428">                Tooltip.install(node, tooltip);</span>
             }
         }
-<span class="nc" id="L3425">    }</span>
+<span class="nc" id="L3431">    }</span>
 
     /*Displays customized tooltip for Node hover with delay*/
  /*Requires double type number, message &amp; any count of nodes*/
     public static void applyHoverTooltipDelay(double delay, String message, Node... nodes) {
-<span class="nc bnc" id="L3430" title="All 4 branches missed.">        if (message == null || nodes == null) {</span>
-<span class="nc" id="L3431">            return;</span>
+<span class="nc bnc" id="L3436" title="All 4 branches missed.">        if (message == null || nodes == null) {</span>
+<span class="nc" id="L3437">            return;</span>
         }
 
-<span class="nc bnc" id="L3434" title="All 2 branches missed.">        for (Node node : nodes) {</span>
-<span class="nc bnc" id="L3435" title="All 2 branches missed.">            if (node != null) {</span>
-<span class="nc" id="L3436">                Tooltip tooltip = new Tooltip(message);</span>
+<span class="nc bnc" id="L3440" title="All 2 branches missed.">        for (Node node : nodes) {</span>
+<span class="nc bnc" id="L3441" title="All 2 branches missed.">            if (node != null) {</span>
+<span class="nc" id="L3442">                Tooltip tooltip = new Tooltip(message);</span>
 
                 //tooltip.setShowDelay(Duration.seconds(delay));
-<span class="nc" id="L3439">                tooltip.setStyle(</span>
-                        &quot;-fx-font-size: 10px;&quot;
+<span class="nc" id="L3445">                tooltip.setStyle(</span>
+<span class="nc" id="L3446">                        &quot;-fx-font-size: 10px;&quot;</span>
                         + &quot;-fx-padding: 6 10 6 10;&quot;
                 );
 
-<span class="nc" id="L3444">                Tooltip.install(node, tooltip);</span>
+<span class="nc" id="L3450">                Tooltip.install(node, tooltip);</span>
             }
         }
-<span class="nc" id="L3447">    }</span>
+<span class="nc" id="L3453">    }</span>
 
     public static void setVisibility(boolean visible, Node... nodes) {
-<span class="nc bnc" id="L3450" title="All 2 branches missed.">        if (nodes == null) {</span>
-<span class="nc" id="L3451">            return;</span>
+<span class="nc bnc" id="L3456" title="All 2 branches missed.">        if (nodes == null) {</span>
+<span class="nc" id="L3457">            return;</span>
         }
 
-<span class="nc bnc" id="L3454" title="All 2 branches missed.">        for (Node node : nodes) {</span>
-<span class="nc bnc" id="L3455" title="All 2 branches missed.">            if (node != null) {</span>
-<span class="nc" id="L3456">                node.setVisible(visible);</span>
+<span class="nc bnc" id="L3460" title="All 2 branches missed.">        for (Node node : nodes) {</span>
+<span class="nc bnc" id="L3461" title="All 2 branches missed.">            if (node != null) {</span>
+<span class="nc" id="L3462">                node.setVisible(visible);</span>
             }
         }
-<span class="nc" id="L3459">    }</span>
+<span class="nc" id="L3465">    }</span>
 
     /*Alternative to switch case, code lines saver*/
     public static void altSwitch(String key, Object[][] cases) {
-<span class="nc bnc" id="L3463" title="All 2 branches missed.">        for (Object[] c : cases) {</span>
-<span class="nc" id="L3464">            String[] keys = (String[]) c[0];</span>
-<span class="nc" id="L3465">            Runnable action = (Runnable) c[1];</span>
+<span class="nc bnc" id="L3469" title="All 2 branches missed.">        for (Object[] c : cases) {</span>
+<span class="nc" id="L3470">            String[] keys = (String[]) c[0];</span>
+<span class="nc" id="L3471">            Runnable action = (Runnable) c[1];</span>
 
-<span class="nc bnc" id="L3467" title="All 2 branches missed.">            for (String k : keys) {</span>
-<span class="nc bnc" id="L3468" title="All 2 branches missed.">                if (k.equals(key)) {</span>
-<span class="nc" id="L3469">                    action.run();</span>
-<span class="nc" id="L3470">                    return;</span>
+<span class="nc bnc" id="L3473" title="All 2 branches missed.">            for (String k : keys) {</span>
+<span class="nc bnc" id="L3474" title="All 2 branches missed.">                if (k.equals(key)) {</span>
+<span class="nc" id="L3475">                    action.run();</span>
+<span class="nc" id="L3476">                    return;</span>
                 }
             }
         }
-<span class="nc" id="L3474">    }</span>
+<span class="nc" id="L3480">    }</span>
 
     /*Detects particular disabled tabs*/
     public static void checkDisabledTabs(TabPane tabPane, Consumer&lt;Tab&gt; action) {
-<span class="nc" id="L3478">        tabPane.addEventFilter(MouseEvent.MOUSE_PRESSED, event -&gt; {</span>
-<span class="nc bnc" id="L3479" title="All 2 branches missed.">            for (Node node : tabPane.lookupAll(&quot;.tab&quot;)) {</span>
-<span class="nc" id="L3480">                if (node.localToScene(node.getBoundsInLocal())</span>
-<span class="nc bnc" id="L3481" title="All 2 branches missed.">                        .contains(event.getSceneX(), event.getSceneY())) {</span>
+<span class="nc" id="L3484">        tabPane.addEventFilter(MouseEvent.MOUSE_PRESSED, event -&gt; {</span>
+<span class="nc bnc" id="L3485" title="All 2 branches missed.">            for (Node node : tabPane.lookupAll(&quot;.tab&quot;)) {</span>
+<span class="nc" id="L3486">                if (node.localToScene(node.getBoundsInLocal())</span>
+<span class="nc bnc" id="L3487" title="All 2 branches missed.">                        .contains(event.getSceneX(), event.getSceneY())) {</span>
 
-<span class="nc" id="L3483">                    Label label = (Label) node.lookup(&quot;.tab-label&quot;);</span>
-<span class="nc bnc" id="L3484" title="All 2 branches missed.">                    if (label == null) {</span>
-<span class="nc" id="L3485">                        return;</span>
+<span class="nc" id="L3489">                    Label label = (Label) node.lookup(&quot;.tab-label&quot;);</span>
+<span class="nc bnc" id="L3490" title="All 2 branches missed.">                    if (label == null) {</span>
+<span class="nc" id="L3491">                        return;</span>
                     }
-<span class="nc" id="L3487">                    String tabText = label.getText();</span>
-<span class="nc bnc" id="L3488" title="All 2 branches missed.">                    for (Tab tab : tabPane.getTabs()) {</span>
-<span class="nc bnc" id="L3489" title="All 4 branches missed.">                        if (tab.isDisable() &amp;&amp; tabText.equals(tab.getText())) {</span>
-<span class="nc" id="L3490">                            action.accept(tab);</span>
-<span class="nc" id="L3491">                            event.consume();</span>
-<span class="nc" id="L3492">                            return;</span>
+<span class="nc" id="L3493">                    String tabText = label.getText();</span>
+<span class="nc bnc" id="L3494" title="All 2 branches missed.">                    for (Tab tab : tabPane.getTabs()) {</span>
+<span class="nc bnc" id="L3495" title="All 4 branches missed.">                        if (tab.isDisable() &amp;&amp; tabText.equals(tab.getText())) {</span>
+<span class="nc" id="L3496">                            action.accept(tab);</span>
+<span class="nc" id="L3497">                            event.consume();</span>
+<span class="nc" id="L3498">                            return;</span>
                         }
-<span class="nc" id="L3494">                    }</span>
+                    }
                 }
-<span class="nc" id="L3496">            }</span>
-<span class="nc" id="L3497">        });</span>
-<span class="nc" id="L3498">    }</span>
+            }
+<span class="nc" id="L3503">        });</span>
+<span class="nc" id="L3504">    }</span>
 
     /*Detects tab selected returns id*/
  /*Used to enhance readability*/
     public static void onTabSelected(TabPane tabPane, Consumer&lt;String&gt; onTabTitleSelected) {
-<span class="nc" id="L3503">        tabPane.getSelectionModel()</span>
-<span class="nc" id="L3504">                .selectedItemProperty()</span>
-<span class="nc" id="L3505">                .addListener((obs, oldTab, newTab) -&gt; {</span>
-<span class="nc bnc" id="L3506" title="All 2 branches missed.">                    if (newTab != null) {</span>
-<span class="nc" id="L3507">                        onTabTitleSelected.accept(newTab.getText());</span>
+<span class="nc" id="L3509">        tabPane.getSelectionModel()</span>
+<span class="nc" id="L3510">                .selectedItemProperty()</span>
+<span class="nc" id="L3511">                .addListener((obs, oldTab, newTab) -&gt; {</span>
+<span class="nc bnc" id="L3512" title="All 2 branches missed.">                    if (newTab != null) {</span>
+<span class="nc" id="L3513">                        onTabTitleSelected.accept(newTab.getText());</span>
                     }
-<span class="nc" id="L3509">                });</span>
-<span class="nc" id="L3510">    }</span>
+<span class="nc" id="L3515">                });</span>
+<span class="nc" id="L3516">    }</span>
 
     /*Validator for confirmation for selection in lists*/
     public static boolean loadValidation(int pnEditMode, String pxeModuleName, String lsCurrentTransNo, String lsTransactionNo) {
 
-<span class="nc bnc" id="L3515" title="All 2 branches missed.">        if (pnEditMode == EditMode.UPDATE) {</span>
-<span class="nc bnc" id="L3516" title="All 2 branches missed.">            if (lsCurrentTransNo.equals(lsTransactionNo)) {</span>
-<span class="nc bnc" id="L3517" title="All 2 branches missed.">                if (!ShowMessageFX.YesNo(null, pxeModuleName, &quot;Transaction is currently in update mode.\n&quot;</span>
-                        + &quot;Reload the transaction?&quot;)) {
-<span class="nc" id="L3519">                    return false;</span>
+<span class="nc bnc" id="L3521" title="All 2 branches missed.">        if (pnEditMode == EditMode.UPDATE) {</span>
+<span class="nc bnc" id="L3522" title="All 2 branches missed.">            if (lsCurrentTransNo.equals(lsTransactionNo)) {</span>
+<span class="nc" id="L3523">                if (!ShowMessageFX.YesNo(null, pxeModuleName, &quot;Transaction is currently in update mode.\n&quot;</span>
+<span class="nc bnc" id="L3524" title="All 2 branches missed.">                        + &quot;Reload the transaction?&quot;)) {</span>
+<span class="nc" id="L3525">                    return false;</span>
                 }
             } else {
-<span class="nc bnc" id="L3522" title="All 2 branches missed.">                if (!ShowMessageFX.YesNo(null, pxeModuleName, &quot;Transaction is currently in update mode.\n&quot;</span>
-                        + &quot;Are you sure you want to select another transaction?&quot;)) {
-<span class="nc" id="L3524">                    return false;</span>
+<span class="nc" id="L3528">                if (!ShowMessageFX.YesNo(null, pxeModuleName, &quot;Transaction is currently in update mode.\n&quot;</span>
+<span class="nc bnc" id="L3529" title="All 2 branches missed.">                        + &quot;Are you sure you want to select another transaction?&quot;)) {</span>
+<span class="nc" id="L3530">                    return false;</span>
                 }
             }
         }
-<span class="nc" id="L3528">        return true;</span>
+<span class="nc" id="L3534">        return true;</span>
     }
 
     /*Validator for entry for selection in lists*/
     public static boolean loadValidation2(int pnEditMode, String pxeModuleName, String lsCurrentTransNo, String lsTransactionNo, double lnTotal) {
-<span class="nc bnc" id="L3533" title="All 4 branches missed.">        if (pnEditMode == EditMode.UPDATE || pnEditMode == EditMode.ADDNEW) {</span>
-<span class="nc bnc" id="L3534" title="All 2 branches missed.">            String lsTrans = pnEditMode == EditMode.UPDATE ? &quot;update mode.&quot; : &quot;edit mode.&quot;;</span>
-<span class="nc bnc" id="L3535" title="All 2 branches missed.">            if (lsCurrentTransNo.equals(lsTransactionNo)) {</span>
-<span class="nc bnc" id="L3536" title="All 2 branches missed.">                if (!ShowMessageFX.YesNo(null, pxeModuleName, &quot;Transaction is currently in &quot; + lsTrans + &quot;\n&quot;</span>
-                        + &quot;Reload the transaction?&quot;)) {
-<span class="nc" id="L3538">                    return false;</span>
+<span class="nc bnc" id="L3539" title="All 4 branches missed.">        if (pnEditMode == EditMode.UPDATE || pnEditMode == EditMode.ADDNEW) {</span>
+<span class="nc bnc" id="L3540" title="All 2 branches missed.">            String lsTrans = pnEditMode == EditMode.UPDATE ? &quot;update mode.&quot; : &quot;edit mode.&quot;;</span>
+<span class="nc bnc" id="L3541" title="All 2 branches missed.">            if (lsCurrentTransNo.equals(lsTransactionNo)) {</span>
+<span class="nc" id="L3542">                if (!ShowMessageFX.YesNo(null, pxeModuleName, &quot;Transaction is currently in &quot; + lsTrans + &quot;\n&quot;</span>
+<span class="nc bnc" id="L3543" title="All 2 branches missed.">                        + &quot;Reload the transaction?&quot;)) {</span>
+<span class="nc" id="L3544">                    return false;</span>
                 }
             } else {
-<span class="nc bnc" id="L3541" title="All 2 branches missed.">                if (!isObjectEqualTo(lsCurrentTransNo, null, &quot;&quot;)) {</span>
-<span class="nc bnc" id="L3542" title="All 2 branches missed.">                    if (!ShowMessageFX.YesNo(null, pxeModuleName, &quot;Transaction is currently in &quot; + lsTrans + &quot;\n&quot;</span>
-                            + &quot;Are you sure you want to select another transaction?&quot;)) {
-<span class="nc" id="L3544">                        return false;</span>
+<span class="nc bnc" id="L3547" title="All 2 branches missed.">                if (!isObjectEqualTo(lsCurrentTransNo, null, &quot;&quot;)) {</span>
+<span class="nc" id="L3548">                    if (!ShowMessageFX.YesNo(null, pxeModuleName, &quot;Transaction is currently in &quot; + lsTrans + &quot;\n&quot;</span>
+<span class="nc bnc" id="L3549" title="All 2 branches missed.">                            + &quot;Are you sure you want to select another transaction?&quot;)) {</span>
+<span class="nc" id="L3550">                        return false;</span>
                     }
                 } else {
                     //if has No SourceNo
-<span class="nc bnc" id="L3548" title="All 2 branches missed.">                    if (lnTotal &gt; 0) {</span>
-<span class="nc bnc" id="L3549" title="All 2 branches missed.">                        if (pnEditMode == EditMode.UPDATE) {</span>
-<span class="nc bnc" id="L3550" title="All 2 branches missed.">                            if (!ShowMessageFX.YesNo(null, pxeModuleName, &quot;Transaction is currently in &quot; + lsTrans + &quot;\n&quot;</span>
-                                    + &quot;Are you sure you want to select another transaction?&quot;)) {
-<span class="nc" id="L3552">                                return false;</span>
+<span class="nc bnc" id="L3554" title="All 2 branches missed.">                    if (lnTotal &gt; 0) {</span>
+<span class="nc bnc" id="L3555" title="All 2 branches missed.">                        if (pnEditMode == EditMode.UPDATE) {</span>
+<span class="nc" id="L3556">                            if (!ShowMessageFX.YesNo(null, pxeModuleName, &quot;Transaction is currently in &quot; + lsTrans + &quot;\n&quot;</span>
+<span class="nc bnc" id="L3557" title="All 2 branches missed.">                                    + &quot;Are you sure you want to select another transaction?&quot;)) {</span>
+<span class="nc" id="L3558">                                return false;</span>
                             }
                         } else {
-<span class="nc bnc" id="L3555" title="All 2 branches missed.">                            if (!ShowMessageFX.YesNo(null, pxeModuleName, &quot;Transaction details are not empty.\n&quot;</span>
-                                    + &quot;Proceeding will replace all existing details.\nWould you like to proceed?&quot;)) {
-<span class="nc" id="L3557">                                return false;</span>
+<span class="nc" id="L3561">                            if (!ShowMessageFX.YesNo(null, pxeModuleName, &quot;Transaction details are not empty.\n&quot;</span>
+<span class="nc bnc" id="L3562" title="All 2 branches missed.">                                    + &quot;Proceeding will replace all existing details.\nWould you like to proceed?&quot;)) {</span>
+<span class="nc" id="L3563">                                return false;</span>
                             }
                         }
                     }
                 }
             }
         }
-<span class="nc" id="L3564">        return true;</span>
+<span class="nc" id="L3570">        return true;</span>
     }
 
     /*Creates fade in and moving up simultaneously animation*/
     public static void fadeInFromBottom(double seconds, Node... nodes) {
-<span class="nc bnc" id="L3569" title="All 2 branches missed.">        for (Node node : nodes) {</span>
+<span class="nc bnc" id="L3575" title="All 2 branches missed.">        for (Node node : nodes) {</span>
 
             // store original translateY (important for layouts)
-<span class="nc" id="L3572">            double originalTranslateY = node.getTranslateY();</span>
+<span class="nc" id="L3578">            double originalTranslateY = node.getTranslateY();</span>
 
-<span class="nc" id="L3574">            node.setOpacity(0);</span>
-<span class="nc" id="L3575">            node.setVisible(true);</span>
-<span class="nc" id="L3576">            node.setTranslateY(originalTranslateY + 20); // start lower</span>
+<span class="nc" id="L3580">            node.setOpacity(0);</span>
+<span class="nc" id="L3581">            node.setVisible(true);</span>
+<span class="nc" id="L3582">            node.setTranslateY(originalTranslateY + 20); // start lower</span>
 
-<span class="nc" id="L3578">            FadeTransition fade = new FadeTransition(Duration.seconds(seconds), node);</span>
-<span class="nc" id="L3579">            fade.setFromValue(0);</span>
-<span class="nc" id="L3580">            fade.setToValue(1);</span>
+<span class="nc" id="L3584">            FadeTransition fade = new FadeTransition(Duration.seconds(seconds), node);</span>
+<span class="nc" id="L3585">            fade.setFromValue(0);</span>
+<span class="nc" id="L3586">            fade.setToValue(1);</span>
 
-<span class="nc" id="L3582">            TranslateTransition moveUp = new TranslateTransition(Duration.seconds(seconds), node);</span>
-<span class="nc" id="L3583">            moveUp.setFromY(originalTranslateY + 20);</span>
-<span class="nc" id="L3584">            moveUp.setToY(originalTranslateY);</span>
+<span class="nc" id="L3588">            TranslateTransition moveUp = new TranslateTransition(Duration.seconds(seconds), node);</span>
+<span class="nc" id="L3589">            moveUp.setFromY(originalTranslateY + 20);</span>
+<span class="nc" id="L3590">            moveUp.setToY(originalTranslateY);</span>
 
-<span class="nc" id="L3586">            ParallelTransition animation</span>
-                    = new ParallelTransition(node, fade, moveUp);
+<span class="nc" id="L3592">            ParallelTransition animation</span>
+<span class="nc" id="L3593">                    = new ParallelTransition(node, fade, moveUp);</span>
 
-<span class="nc" id="L3589">            animation.play();</span>
+<span class="nc" id="L3595">            animation.play();</span>
         }
-<span class="nc" id="L3591">    }</span>
+<span class="nc" id="L3597">    }</span>
 
     /*Adds fades in effect in node*/
     public static void fadeIn(double seconds, Node... nodes) {
-<span class="nc bnc" id="L3595" title="All 2 branches missed.">        for (Node node : nodes) {</span>
-<span class="nc" id="L3596">            node.setOpacity(0); // start invisible</span>
-<span class="nc" id="L3597">            node.setVisible(true); // ensure node is visible</span>
-<span class="nc" id="L3598">            FadeTransition ft = new FadeTransition(Duration.seconds(seconds), node);</span>
-<span class="nc" id="L3599">            ft.setFromValue(0);</span>
-<span class="nc" id="L3600">            ft.setToValue(1);</span>
-<span class="nc" id="L3601">            ft.play();</span>
+<span class="nc bnc" id="L3601" title="All 2 branches missed.">        for (Node node : nodes) {</span>
+<span class="nc" id="L3602">            node.setOpacity(0); // start invisible</span>
+<span class="nc" id="L3603">            node.setVisible(true); // ensure node is visible</span>
+<span class="nc" id="L3604">            FadeTransition ft = new FadeTransition(Duration.seconds(seconds), node);</span>
+<span class="nc" id="L3605">            ft.setFromValue(0);</span>
+<span class="nc" id="L3606">            ft.setToValue(1);</span>
+<span class="nc" id="L3607">            ft.play();</span>
         }
-<span class="nc" id="L3603">    }</span>
+<span class="nc" id="L3609">    }</span>
 
     /*Displays 5 secs tooltip to a particular node*/
     public static void showTooltip(String message, Node... nodes) {
-<span class="nc bnc" id="L3607" title="All 8 branches missed.">        if (message == null || message.trim().isEmpty() || nodes == null || nodes.length == 0) {</span>
-<span class="nc" id="L3608">            return;</span>
+<span class="nc bnc" id="L3613" title="All 8 branches missed.">        if (message == null || message.trim().isEmpty() || nodes == null || nodes.length == 0) {</span>
+<span class="nc" id="L3614">            return;</span>
         }
 
-<span class="nc" id="L3611">        Platform.runLater(() -&gt; {</span>
-<span class="nc" id="L3612">            Tooltip tooltip = new Tooltip(message);</span>
-<span class="nc" id="L3613">            tooltip.setStyle(</span>
-                    &quot;-fx-font-size: 12px;&quot;
+<span class="nc" id="L3617">        Platform.runLater(() -&gt; {</span>
+<span class="nc" id="L3618">            Tooltip tooltip = new Tooltip(message);</span>
+<span class="nc" id="L3619">            tooltip.setStyle(</span>
+<span class="nc" id="L3620">                    &quot;-fx-font-size: 12px;&quot;</span>
                     + &quot;-fx-padding: 6 10 6 10;&quot;
             );
 
-<span class="nc bnc" id="L3618" title="All 2 branches missed.">            for (Node node : nodes) {</span>
-<span class="nc bnc" id="L3619" title="All 4 branches missed.">                if (node == null || node.getScene() == null) {</span>
-<span class="nc" id="L3620">                    continue;</span>
+<span class="nc bnc" id="L3624" title="All 2 branches missed.">            for (Node node : nodes) {</span>
+<span class="nc bnc" id="L3625" title="All 4 branches missed.">                if (node == null || node.getScene() == null) {</span>
+<span class="nc" id="L3626">                    continue;</span>
                 }
 
-<span class="nc" id="L3623">                double x = node.localToScreen(node.getBoundsInLocal()).getMinX();</span>
-<span class="nc" id="L3624">                double y = node.localToScreen(node.getBoundsInLocal()).getMaxY();</span>
+<span class="nc" id="L3629">                double x = node.localToScreen(node.getBoundsInLocal()).getMinX();</span>
+<span class="nc" id="L3630">                double y = node.localToScreen(node.getBoundsInLocal()).getMaxY();</span>
 
-<span class="nc" id="L3626">                tooltip.show(node, x, y);</span>
+<span class="nc" id="L3632">                tooltip.show(node, x, y);</span>
 
-<span class="nc" id="L3628">                PauseTransition delay = new PauseTransition(Duration.seconds(5));</span>
-<span class="nc" id="L3629">                delay.setOnFinished(e -&gt; {</span>
-<span class="nc bnc" id="L3630" title="All 2 branches missed.">                    if (tooltip.isShowing()) {</span>
-<span class="nc" id="L3631">                        tooltip.hide();</span>
+<span class="nc" id="L3634">                PauseTransition delay = new PauseTransition(Duration.seconds(5));</span>
+<span class="nc" id="L3635">                delay.setOnFinished(e -&gt; {</span>
+<span class="nc bnc" id="L3636" title="All 2 branches missed.">                    if (tooltip.isShowing()) {</span>
+<span class="nc" id="L3637">                        tooltip.hide();</span>
                     }
-<span class="nc" id="L3633">                });</span>
-<span class="nc" id="L3634">                delay.play();</span>
+<span class="nc" id="L3639">                });</span>
+<span class="nc" id="L3640">                delay.play();</span>
             }
-<span class="nc" id="L3636">        });</span>
-<span class="nc" id="L3637">    }</span>
+<span class="nc" id="L3642">        });</span>
+<span class="nc" id="L3643">    }</span>
 
     public static void animateFontAwesomeIcons(double timeSeconds, int direction, ToggleButton... buttons) {
-<span class="nc bnc" id="L3640" title="All 4 branches missed.">        if (buttons == null || buttons.length == 0) {</span>
-<span class="nc" id="L3641">            return;</span>
+<span class="nc bnc" id="L3646" title="All 4 branches missed.">        if (buttons == null || buttons.length == 0) {</span>
+<span class="nc" id="L3647">            return;</span>
         }
 
-<span class="nc bnc" id="L3644" title="All 2 branches missed.">        for (ToggleButton button : buttons) {</span>
-<span class="nc" id="L3645">            Node icon = button.getGraphic();</span>
-<span class="nc bnc" id="L3646" title="All 2 branches missed.">            if (icon == null) {</span>
-<span class="nc" id="L3647">                continue;</span>
+<span class="nc bnc" id="L3650" title="All 2 branches missed.">        for (ToggleButton button : buttons) {</span>
+<span class="nc" id="L3651">            Node icon = button.getGraphic();</span>
+<span class="nc bnc" id="L3652" title="All 2 branches missed.">            if (icon == null) {</span>
+<span class="nc" id="L3653">                continue;</span>
             }
 
-<span class="nc" id="L3650">            double offset = 12;</span>
-<span class="nc bnc" id="L3651" title="All 2 branches missed.">            double fromX = (direction == 0) ? -offset : offset;</span>
+<span class="nc" id="L3656">            double offset = 12;</span>
+<span class="nc bnc" id="L3657" title="All 2 branches missed.">            double fromX = (direction == 0) ? -offset : offset;</span>
 
             // Initial state
-<span class="nc" id="L3654">            icon.setOpacity(0);</span>
-<span class="nc" id="L3655">            icon.setTranslateX(fromX);</span>
+<span class="nc" id="L3660">            icon.setOpacity(0);</span>
+<span class="nc" id="L3661">            icon.setTranslateX(fromX);</span>
 
-<span class="nc" id="L3657">            FadeTransition fade = new FadeTransition(</span>
-<span class="nc" id="L3658">                    Duration.seconds(1), icon</span>
+<span class="nc" id="L3663">            FadeTransition fade = new FadeTransition(</span>
+<span class="nc" id="L3664">                    Duration.seconds(1), icon</span>
             );
-<span class="nc" id="L3660">            fade.setFromValue(0);</span>
-<span class="nc" id="L3661">            fade.setToValue(1);</span>
+<span class="nc" id="L3666">            fade.setFromValue(0);</span>
+<span class="nc" id="L3667">            fade.setToValue(1);</span>
 
-<span class="nc" id="L3663">            TranslateTransition slide = new TranslateTransition(</span>
-<span class="nc" id="L3664">                    Duration.seconds(timeSeconds), icon</span>
+<span class="nc" id="L3669">            TranslateTransition slide = new TranslateTransition(</span>
+<span class="nc" id="L3670">                    Duration.seconds(timeSeconds), icon</span>
             );
-<span class="nc" id="L3666">            slide.setFromX(fromX);</span>
-<span class="nc" id="L3667">            slide.setToX(0);</span>
+<span class="nc" id="L3672">            slide.setFromX(fromX);</span>
+<span class="nc" id="L3673">            slide.setToX(0);</span>
 
-<span class="nc" id="L3669">            ParallelTransition animation</span>
-                    = new ParallelTransition(fade, slide);
+<span class="nc" id="L3675">            ParallelTransition animation</span>
+<span class="nc" id="L3676">                    = new ParallelTransition(fade, slide);</span>
 
-<span class="nc" id="L3672">            animation.play();</span>
+<span class="nc" id="L3678">            animation.play();</span>
         }
-<span class="nc" id="L3674">    }</span>
+<span class="nc" id="L3680">    }</span>
 
     public static void playUpwardFadeOut(double delaySeconds, double durationSeconds, Node... nodes) {
-<span class="nc bnc" id="L3677" title="All 2 branches missed.">        for (Node node : nodes) {</span>
-<span class="nc bnc" id="L3678" title="All 2 branches missed.">            if (node == null) {</span>
-<span class="nc" id="L3679">                continue;</span>
+<span class="nc bnc" id="L3683" title="All 2 branches missed.">        for (Node node : nodes) {</span>
+<span class="nc bnc" id="L3684" title="All 2 branches missed.">            if (node == null) {</span>
+<span class="nc" id="L3685">                continue;</span>
             }
 
-<span class="nc" id="L3682">            FadeTransition fade = new FadeTransition(</span>
-<span class="nc" id="L3683">                    Duration.seconds(durationSeconds), node</span>
-            );
-<span class="nc" id="L3685">            fade.setFromValue(1.0);</span>
-<span class="nc" id="L3686">            fade.setToValue(0.0);</span>
-
-<span class="nc" id="L3688">            TranslateTransition moveUp = new TranslateTransition(</span>
+<span class="nc" id="L3688">            FadeTransition fade = new FadeTransition(</span>
 <span class="nc" id="L3689">                    Duration.seconds(durationSeconds), node</span>
             );
-<span class="nc" id="L3691">            moveUp.setFromY(0);</span>
-<span class="nc" id="L3692">            moveUp.setToY(-20); // upward movement (adjust as needed)</span>
+<span class="nc" id="L3691">            fade.setFromValue(1.0);</span>
+<span class="nc" id="L3692">            fade.setToValue(0.0);</span>
 
-<span class="nc" id="L3694">            ParallelTransition animation</span>
-                    = new ParallelTransition(node, fade, moveUp);
-<span class="nc" id="L3696">            animation.setDelay(Duration.seconds(delaySeconds));</span>
-<span class="nc" id="L3697">            animation.play();</span>
+<span class="nc" id="L3694">            TranslateTransition moveUp = new TranslateTransition(</span>
+<span class="nc" id="L3695">                    Duration.seconds(durationSeconds), node</span>
+            );
+<span class="nc" id="L3697">            moveUp.setFromY(0);</span>
+<span class="nc" id="L3698">            moveUp.setToY(-20); // upward movement (adjust as needed)</span>
+
+<span class="nc" id="L3700">            ParallelTransition animation</span>
+<span class="nc" id="L3701">                    = new ParallelTransition(node, fade, moveUp);</span>
+<span class="nc" id="L3702">            animation.setDelay(Duration.seconds(delaySeconds));</span>
+<span class="nc" id="L3703">            animation.play();</span>
         }
-<span class="nc" id="L3699">    }</span>
+<span class="nc" id="L3705">    }</span>
 
     @FunctionalInterface
     public interface DatePickerCommand {
@@ -3713,175 +3719,175 @@ import org.guanzon.appdriver.base.GRiderCAS;
 
     //alternative datepicker action event listener to lessen code line in ui controllers
     public static EventHandler&lt;ActionEvent&gt; DatePickerAction(DatePickerCommand command) {
-<span class="nc" id="L3716">        return event -&gt; {</span>
+<span class="nc" id="L3722">        return event -&gt; {</span>
 
-<span class="nc" id="L3718">            JSONObject poJSON = new JSONObject();</span>
-<span class="nc" id="L3719">            JFXUtil.setJSONSuccess(poJSON, &quot;success&quot;);</span>
+<span class="nc" id="L3724">            JSONObject poJSON = new JSONObject();</span>
+<span class="nc" id="L3725">            JFXUtil.setJSONSuccess(poJSON, &quot;success&quot;);</span>
 
-<span class="nc" id="L3721">            Object source = event.getSource();</span>
-<span class="nc bnc" id="L3722" title="All 2 branches missed.">            if (source instanceof DatePicker) {</span>
-<span class="nc" id="L3723">                Platform.runLater(() -&gt; {</span>
+<span class="nc" id="L3727">            Object source = event.getSource();</span>
+<span class="nc bnc" id="L3728" title="All 2 branches missed.">            if (source instanceof DatePicker) {</span>
+<span class="nc" id="L3729">                Platform.runLater(() -&gt; {</span>
                     try {
-<span class="nc" id="L3725">                        DatePicker datePicker = (DatePicker) source;</span>
-<span class="nc" id="L3726">                        String inputText = datePicker.getEditor().getText();</span>
-<span class="nc" id="L3727">                        SimpleDateFormat sdfFormat = new SimpleDateFormat(SQLUtil.FORMAT_SHORT_DATE);</span>
-<span class="nc" id="L3728">                        LocalDate ldCurrentDate = null, ldSelectedDate = null;</span>
-<span class="nc" id="L3729">                        String lsServerDate = &quot;&quot;, lsTransDate = &quot;&quot;, lsSelectedDate = &quot;&quot;;</span>
-<span class="nc bnc" id="L3730" title="All 6 branches missed.">                        if (inputText == null || &quot;&quot;.equals(inputText) || &quot;01/01/1900&quot;.equals(inputText)) {</span>
-<span class="nc" id="L3731">                            return;</span>
+<span class="nc" id="L3731">                        DatePicker datePicker = (DatePicker) source;</span>
+<span class="nc" id="L3732">                        String inputText = datePicker.getEditor().getText();</span>
+<span class="nc" id="L3733">                        SimpleDateFormat sdfFormat = new SimpleDateFormat(SQLUtil.FORMAT_SHORT_DATE);</span>
+<span class="nc" id="L3734">                        LocalDate ldCurrentDate = null, ldSelectedDate = null;</span>
+<span class="nc" id="L3735">                        String lsServerDate = &quot;&quot;, lsTransDate = &quot;&quot;, lsSelectedDate = &quot;&quot;;</span>
+<span class="nc bnc" id="L3736" title="All 6 branches missed.">                        if (inputText == null || &quot;&quot;.equals(inputText) || &quot;01/01/1900&quot;.equals(inputText)) {</span>
+<span class="nc" id="L3737">                            return;</span>
                         }
-<span class="nc bnc" id="L3733" title="All 2 branches missed.">                        lsServerDate = sdfFormat.format(oApp == null ? new java.util.Date() : oApp.getServerDate());</span>
-<span class="nc" id="L3734">                        ldCurrentDate = LocalDate.parse(</span>
-                                lsServerDate,
-<span class="nc" id="L3736">                                DateTimeFormatter.ofPattern(SQLUtil.FORMAT_SHORT_DATE)</span>
+<span class="nc bnc" id="L3739" title="All 2 branches missed.">                        lsServerDate = sdfFormat.format(oApp == null ? new java.util.Date() : oApp.getServerDate());</span>
+<span class="nc" id="L3740">                        ldCurrentDate = LocalDate.parse(</span>
+<span class="nc" id="L3741">                                lsServerDate,</span>
+<span class="nc" id="L3742">                                DateTimeFormatter.ofPattern(SQLUtil.FORMAT_SHORT_DATE)</span>
                         );
-<span class="nc" id="L3738">                        lsSelectedDate = sdfFormat.format(</span>
-<span class="nc" id="L3739">                                SQLUtil.toDate(</span>
-<span class="nc" id="L3740">                                        JFXUtil.convertToIsoFormat(inputText),</span>
-                                        SQLUtil.FORMAT_SHORT_DATE
+<span class="nc" id="L3744">                        lsSelectedDate = sdfFormat.format(</span>
+<span class="nc" id="L3745">                                SQLUtil.toDate(</span>
+<span class="nc" id="L3746">                                        JFXUtil.convertToIsoFormat(inputText),</span>
+<span class="nc" id="L3747">                                        SQLUtil.FORMAT_SHORT_DATE</span>
                                 )
                         );
-<span class="nc" id="L3744">                        ldSelectedDate = LocalDate.parse(</span>
-                                lsSelectedDate,
-<span class="nc" id="L3746">                                DateTimeFormatter.ofPattern(SQLUtil.FORMAT_SHORT_DATE)</span>
+<span class="nc" id="L3750">                        ldSelectedDate = LocalDate.parse(</span>
+<span class="nc" id="L3751">                                lsSelectedDate,</span>
+<span class="nc" id="L3752">                                DateTimeFormatter.ofPattern(SQLUtil.FORMAT_SHORT_DATE)</span>
                         );  // your custom command here
-<span class="nc bnc" id="L3748" title="All 2 branches missed.">                        if (command != null) {</span>
-<span class="nc" id="L3749">                            command.run(</span>
-                                    datePicker,
-                                    sdfFormat,
-                                    lsServerDate,
-                                    ldCurrentDate,
-                                    lsSelectedDate,
-                                    ldSelectedDate
+<span class="nc bnc" id="L3754" title="All 2 branches missed.">                        if (command != null) {</span>
+<span class="nc" id="L3755">                            command.run(</span>
+<span class="nc" id="L3756">                                    datePicker,</span>
+<span class="nc" id="L3757">                                    sdfFormat,</span>
+<span class="nc" id="L3758">                                    lsServerDate,</span>
+<span class="nc" id="L3759">                                    ldCurrentDate,</span>
+<span class="nc" id="L3760">                                    lsSelectedDate,</span>
+<span class="nc" id="L3761">                                    ldSelectedDate</span>
                             );
                         }
-<span class="nc" id="L3758">                    } catch (SQLException ex) {</span>
-<span class="nc" id="L3759">                        Logger.getLogger(JFXUtil.class.getName()).log(Level.SEVERE, null, ex);</span>
-<span class="nc" id="L3760">                    }</span>
-<span class="nc" id="L3761">                });</span>
+<span class="nc" id="L3764">                    } catch (SQLException ex) {</span>
+<span class="nc" id="L3765">                        Logger.getLogger(JFXUtil.class.getName()).log(Level.SEVERE, null, ex);</span>
+                    }
+<span class="nc" id="L3767">                });</span>
             }
-<span class="nc" id="L3763">        };</span>
+<span class="nc" id="L3769">        };</span>
     }
 
     private static Timeline radialTimeline;
 
     /*Anim used in login*/
     public static void applyClockwiseFillAnimation(AnchorPane targetPane, double speed) {
-<span class="nc" id="L3770">        Platform.runLater(() -&gt; {</span>
-<span class="nc" id="L3771">            double width = targetPane.getPrefWidth();</span>
-<span class="nc" id="L3772">            double height = targetPane.getPrefHeight();</span>
+<span class="nc" id="L3776">        Platform.runLater(() -&gt; {</span>
+<span class="nc" id="L3777">            double width = targetPane.getPrefWidth();</span>
+<span class="nc" id="L3778">            double height = targetPane.getPrefHeight();</span>
 
             // Stop previous animation if exists
-<span class="nc bnc" id="L3775" title="All 2 branches missed.">            if (radialTimeline != null) {</span>
-<span class="nc" id="L3776">                radialTimeline.stop();</span>
+<span class="nc bnc" id="L3781" title="All 2 branches missed.">            if (radialTimeline != null) {</span>
+<span class="nc" id="L3782">                radialTimeline.stop();</span>
             }
 
             // Clip for rounded rectangle
-<span class="nc" id="L3780">            Rectangle clip = new Rectangle(width, height);</span>
-<span class="nc" id="L3781">            clip.setArcWidth(40);</span>
-<span class="nc" id="L3782">            clip.setArcHeight(40);</span>
-<span class="nc" id="L3783">            targetPane.setClip(clip);</span>
+<span class="nc" id="L3786">            Rectangle clip = new Rectangle(width, height);</span>
+<span class="nc" id="L3787">            clip.setArcWidth(40);</span>
+<span class="nc" id="L3788">            clip.setArcHeight(40);</span>
+<span class="nc" id="L3789">            targetPane.setClip(clip);</span>
 
             // Check if canvas already exists (avoid stacking)
             Canvas canvas;
-<span class="nc bnc" id="L3787" title="All 4 branches missed.">            if (!targetPane.getChildren().isEmpty() &amp;&amp; targetPane.getChildren().get(0) instanceof Canvas) {</span>
-<span class="nc" id="L3788">                canvas = (Canvas) targetPane.getChildren().get(0);</span>
-            } else {
-<span class="nc" id="L3790">                canvas = new Canvas(width, height);</span>
-<span class="nc" id="L3791">                targetPane.getChildren().add(0, canvas);</span>
+<span class="nc bnc" id="L3793" title="All 4 branches missed.">            if (!targetPane.getChildren().isEmpty() &amp;&amp; targetPane.getChildren().get(0) instanceof Canvas) {</span>
+<span class="nc" id="L3794">                canvas = (Canvas) targetPane.getChildren().get(0);</span>
+<span class="nc" id="L3795">            } else {</span>
+<span class="nc" id="L3796">                canvas = new Canvas(width, height);</span>
+<span class="nc" id="L3797">                targetPane.getChildren().add(0, canvas);</span>
             }
 
-<span class="nc" id="L3794">            GraphicsContext gc = canvas.getGraphicsContext2D();</span>
+<span class="nc" id="L3800">            GraphicsContext gc = canvas.getGraphicsContext2D();</span>
 
             // Reset angle
-<span class="nc" id="L3797">            final double[] angle = {0};</span>
+<span class="nc" id="L3803">            final double[] angle = {0};</span>
 
-<span class="nc" id="L3799">            radialTimeline = new Timeline(new KeyFrame(Duration.millis(15), event -&gt; {</span>
+<span class="nc" id="L3805">            radialTimeline = new Timeline(new KeyFrame(Duration.millis(15), event -&gt; {</span>
 
-<span class="nc" id="L3801">                angle[0] += speed; // 🔥 speed now controls rotation increment</span>
+<span class="nc" id="L3807">                angle[0] += speed; // 🔥 speed now controls rotation increment</span>
 
-<span class="nc bnc" id="L3803" title="All 2 branches missed.">                if (angle[0] &gt; 360) {</span>
-<span class="nc" id="L3804">                    angle[0] = 360;</span>
-<span class="nc" id="L3805">                    radialTimeline.stop(); // stop when fully filled (optional)</span>
+<span class="nc bnc" id="L3809" title="All 2 branches missed.">                if (angle[0] &gt; 360) {</span>
+<span class="nc" id="L3810">                    angle[0] = 360;</span>
+<span class="nc" id="L3811">                    radialTimeline.stop(); // stop when fully filled (optional)</span>
                 }
 
                 // redraw background
-<span class="nc" id="L3809">                gc.setFill(Color.web(&quot;#F4F4F4&quot;));</span>
-<span class="nc" id="L3810">                gc.fillRoundRect(0, 0, width, height, 40, 40);</span>
+<span class="nc" id="L3815">                gc.setFill(Color.web(&quot;#F4F4F4&quot;));</span>
+<span class="nc" id="L3816">                gc.fillRoundRect(0, 0, width, height, 40, 40);</span>
 
                 // draw arc
-<span class="nc" id="L3813">                gc.setFill(Color.web(&quot;#FF8201&quot;));</span>
-<span class="nc" id="L3814">                gc.fillArc(-100, -100, width + 200, height + 200, 90, -angle[0], javafx.scene.shape.ArcType.ROUND);</span>
-<span class="nc" id="L3815">            }));</span>
+<span class="nc" id="L3819">                gc.setFill(Color.web(&quot;#FF8201&quot;));</span>
+<span class="nc" id="L3820">                gc.fillArc(-100, -100, width + 200, height + 200, 90, -angle[0], javafx.scene.shape.ArcType.ROUND);</span>
+<span class="nc" id="L3821">            }));</span>
 
-<span class="nc" id="L3817">            radialTimeline.setCycleCount(Timeline.INDEFINITE);</span>
-<span class="nc" id="L3818">            radialTimeline.playFromStart();</span>
-<span class="nc" id="L3819">        });</span>
-<span class="nc" id="L3820">    }</span>
+<span class="nc" id="L3823">            radialTimeline.setCycleCount(Timeline.INDEFINITE);</span>
+<span class="nc" id="L3824">            radialTimeline.playFromStart();</span>
+<span class="nc" id="L3825">        });</span>
+<span class="nc" id="L3826">    }</span>
     /*Reserved values for cmdButton purposes*/
-<span class="nc" id="L3822">    public static String[] buttonPackArray1 = {&quot;btnSave&quot;, &quot;btnCancel&quot;, &quot;btnApprove&quot;, &quot;btnDisapprove&quot;, &quot;btnVoid&quot;, &quot;btnConfirm&quot;, &quot;btnPost&quot;, &quot;btnActivate&quot;, &quot;btnDeactivate&quot;};</span>
-<span class="nc" id="L3823">    public static String[] buttonPackArray2 = {&quot;btnRetrieve&quot;, &quot;btnSearch&quot;, &quot;btnUndo&quot;, &quot;btnArrowRight&quot;, &quot;btnArrowLeft&quot;, &quot;btnHistory&quot;, &quot;btnPrint&quot;, &quot;btnRemoveAttachment&quot;, &quot;btnAddAttachment&quot;};</span>
+<span class="nc" id="L3828">    public static String[] buttonPackArray1 = {&quot;btnSave&quot;, &quot;btnCancel&quot;, &quot;btnApprove&quot;, &quot;btnDisapprove&quot;, &quot;btnVoid&quot;, &quot;btnConfirm&quot;, &quot;btnPost&quot;, &quot;btnActivate&quot;, &quot;btnDeactivate&quot;};</span>
+<span class="nc" id="L3829">    public static String[] buttonPackArray2 = {&quot;btnRetrieve&quot;, &quot;btnSearch&quot;, &quot;btnUndo&quot;, &quot;btnArrowRight&quot;, &quot;btnArrowLeft&quot;, &quot;btnHistory&quot;, &quot;btnPrint&quot;, &quot;btnRemoveAttachment&quot;, &quot;btnAddAttachment&quot;};</span>
 
     /*Detects if a string is pure number*/
  /*Returns boolean*/
     public static boolean isNumeric(String str) {
-<span class="nc bnc" id="L3828" title="All 4 branches missed.">        if (str == null || str.trim().isEmpty()) {</span>
-<span class="nc" id="L3829">            return false;</span>
+<span class="nc bnc" id="L3834" title="All 4 branches missed.">        if (str == null || str.trim().isEmpty()) {</span>
+<span class="nc" id="L3835">            return false;</span>
         }
         try {
-<span class="nc" id="L3832">            Double.parseDouble(str);</span>
-<span class="nc" id="L3833">            return true;</span>
-<span class="nc" id="L3834">        } catch (NumberFormatException e) {</span>
-<span class="nc" id="L3835">            return false;</span>
+<span class="nc" id="L3838">            Double.parseDouble(str);</span>
+<span class="nc" id="L3839">            return true;</span>
+<span class="nc" id="L3840">        } catch (NumberFormatException e) {</span>
+<span class="nc" id="L3841">            return false;</span>
         }
     }
 
     /*Text reveal anim*/
     public static void runTextReveal(double duration, TextField textField) {
-<span class="nc" id="L3841">        String fullText = textField.getText();</span>
+<span class="nc" id="L3847">        String fullText = textField.getText();</span>
 
-<span class="nc" id="L3843">        textField.setText(&quot;&quot;); // hide first</span>
+<span class="nc" id="L3849">        textField.setText(&quot;&quot;); // hide first</span>
 
-<span class="nc" id="L3845">        Timeline timeline = new Timeline();</span>
+<span class="nc" id="L3851">        Timeline timeline = new Timeline();</span>
 
-<span class="nc bnc" id="L3847" title="All 2 branches missed.">        for (int i = 0; i &lt;= fullText.length(); i++) {</span>
-<span class="nc" id="L3848">            final int index = i;</span>
+<span class="nc bnc" id="L3853" title="All 2 branches missed.">        for (int i = 0; i &lt;= fullText.length(); i++) {</span>
+<span class="nc" id="L3854">            final int index = i;</span>
 
-<span class="nc" id="L3850">            KeyFrame keyFrame = new KeyFrame(</span>
-<span class="nc" id="L3851">                    Duration.millis(i * duration),</span>
-<span class="nc" id="L3852">                    e -&gt; textField.setText(fullText.substring(0, index))</span>
+<span class="nc" id="L3856">            KeyFrame keyFrame = new KeyFrame(</span>
+<span class="nc" id="L3857">                    Duration.millis(i * duration),</span>
+<span class="nc" id="L3858">                    e -&gt; textField.setText(fullText.substring(0, index))</span>
             );
 
-<span class="nc" id="L3855">            timeline.getKeyFrames().add(keyFrame);</span>
+<span class="nc" id="L3861">            timeline.getKeyFrames().add(keyFrame);</span>
         }
 
-<span class="nc" id="L3858">        timeline.setOnFinished(e -&gt; {</span>
-<span class="nc" id="L3859">            Platform.runLater(() -&gt; {</span>
-<span class="nc" id="L3860">                textField.requestFocus();</span>
-<span class="nc" id="L3861">                textField.positionCaret(textField.getText().length());</span>
-<span class="nc" id="L3862">            });</span>
-<span class="nc" id="L3863">        });</span>
+<span class="nc" id="L3864">        timeline.setOnFinished(e -&gt; {</span>
+<span class="nc" id="L3865">            Platform.runLater(() -&gt; {</span>
+<span class="nc" id="L3866">                textField.requestFocus();</span>
+<span class="nc" id="L3867">                textField.positionCaret(textField.getText().length());</span>
+<span class="nc" id="L3868">            });</span>
+<span class="nc" id="L3869">        });</span>
 
-<span class="nc" id="L3865">        timeline.play();</span>
-<span class="nc" id="L3866">    }</span>
+<span class="nc" id="L3871">        timeline.play();</span>
+<span class="nc" id="L3872">    }</span>
 
     /*Gets the first day of Month, returns a Date type*/
     public static Date getFirstDayOfMonth(Date date) {
-<span class="nc bnc" id="L3870" title="All 2 branches missed.">        if (date == null) {</span>
-<span class="nc" id="L3871">            return null;</span>
+<span class="nc bnc" id="L3876" title="All 2 branches missed.">        if (date == null) {</span>
+<span class="nc" id="L3877">            return null;</span>
         }
 
-<span class="nc" id="L3874">        Calendar calendar = Calendar.getInstance();</span>
-<span class="nc" id="L3875">        calendar.setTime(date);</span>
+<span class="nc" id="L3880">        Calendar calendar = Calendar.getInstance();</span>
+<span class="nc" id="L3881">        calendar.setTime(date);</span>
         // Set to first day of the same month and year
-<span class="nc" id="L3877">        calendar.set(Calendar.DAY_OF_MONTH, 1);</span>
+<span class="nc" id="L3883">        calendar.set(Calendar.DAY_OF_MONTH, 1);</span>
         // Optional: Reset time to start of the day
-<span class="nc" id="L3879">        calendar.set(Calendar.HOUR_OF_DAY, 0);</span>
-<span class="nc" id="L3880">        calendar.set(Calendar.MINUTE, 0);</span>
-<span class="nc" id="L3881">        calendar.set(Calendar.SECOND, 0);</span>
-<span class="nc" id="L3882">        calendar.set(Calendar.MILLISECOND, 0);</span>
+<span class="nc" id="L3885">        calendar.set(Calendar.HOUR_OF_DAY, 0);</span>
+<span class="nc" id="L3886">        calendar.set(Calendar.MINUTE, 0);</span>
+<span class="nc" id="L3887">        calendar.set(Calendar.SECOND, 0);</span>
+<span class="nc" id="L3888">        calendar.set(Calendar.MILLISECOND, 0);</span>
 
-<span class="nc" id="L3884">        return calendar.getTime();</span>
+<span class="nc" id="L3890">        return calendar.getTime();</span>
     }
 
     //For combobox when basis value are two
@@ -3890,69 +3896,69 @@ import org.guanzon.appdriver.base.GRiderCAS;
         private final String code;
         private final String description;
 
-<span class="nc" id="L3893">        public Status(String code, String description) {</span>
-<span class="nc" id="L3894">            this.code = code;</span>
-<span class="nc" id="L3895">            this.description = description;</span>
-<span class="nc" id="L3896">        }</span>
+<span class="nc" id="L3899">        public Status(String code, String description) {</span>
+<span class="nc" id="L3900">            this.code = code;</span>
+<span class="nc" id="L3901">            this.description = description;</span>
+<span class="nc" id="L3902">        }</span>
 
         public String getCode() {
-<span class="nc" id="L3899">            return code;</span>
+<span class="nc" id="L3905">            return code;</span>
         }
 
         public String getDescription() {
-<span class="nc" id="L3903">            return description;</span>
+<span class="nc" id="L3909">            return description;</span>
         }
 
         @Override
         public String toString() {
-<span class="nc" id="L3908">            return description; // what ComboBox displays</span>
+<span class="nc" id="L3914">            return description; // what ComboBox displays</span>
         }
     }
 
     public static String formatDateToString(Date foDateValue) {
-<span class="nc bnc" id="L3913" title="All 2 branches missed.">        if (foDateValue == null) {</span>
-<span class="nc" id="L3914">            return &quot;&quot;;</span>
+<span class="nc bnc" id="L3919" title="All 2 branches missed.">        if (foDateValue == null) {</span>
+<span class="nc" id="L3920">            return &quot;&quot;;</span>
         }
 
-<span class="nc" id="L3917">        SimpleDateFormat sdf = new SimpleDateFormat(&quot;yyyy-MM-dd&quot;);</span>
-<span class="nc" id="L3918">        return sdf.format(foDateValue);</span>
+<span class="nc" id="L3923">        SimpleDateFormat sdf = new SimpleDateFormat(&quot;yyyy-MM-dd&quot;);</span>
+<span class="nc" id="L3924">        return sdf.format(foDateValue);</span>
     }
 
     public static String formatTimeToString(Date foDateValue) {
-<span class="nc bnc" id="L3922" title="All 2 branches missed.">        if (foDateValue == null) {</span>
-<span class="nc" id="L3923">            return &quot;&quot;;</span>
+<span class="nc bnc" id="L3928" title="All 2 branches missed.">        if (foDateValue == null) {</span>
+<span class="nc" id="L3929">            return &quot;&quot;;</span>
         }
 
-<span class="nc" id="L3926">        SimpleDateFormat sdf = new SimpleDateFormat(&quot;hh:mm a&quot;);</span>
-<span class="nc" id="L3927">        return sdf.format(foDateValue);</span>
+<span class="nc" id="L3932">        SimpleDateFormat sdf = new SimpleDateFormat(&quot;hh:mm a&quot;);</span>
+<span class="nc" id="L3933">        return sdf.format(foDateValue);</span>
     }
 
     public static boolean areAllDisabled(Node... nodes) {
-<span class="nc bnc" id="L3931" title="All 4 branches missed.">        if (nodes == null || nodes.length == 0) {</span>
-<span class="nc" id="L3932">            return false;</span>
+<span class="nc bnc" id="L3937" title="All 4 branches missed.">        if (nodes == null || nodes.length == 0) {</span>
+<span class="nc" id="L3938">            return false;</span>
         }
-<span class="nc bnc" id="L3934" title="All 2 branches missed.">        for (Node node : nodes) {</span>
-<span class="nc bnc" id="L3935" title="All 4 branches missed.">            if (node == null || !node.isDisable()) {</span>
-<span class="nc" id="L3936">                return false;</span>
+<span class="nc bnc" id="L3940" title="All 2 branches missed.">        for (Node node : nodes) {</span>
+<span class="nc bnc" id="L3941" title="All 4 branches missed.">            if (node == null || !node.isDisable()) {</span>
+<span class="nc" id="L3942">                return false;</span>
             }
         }
-<span class="nc" id="L3939">        return true;</span>
+<span class="nc" id="L3945">        return true;</span>
     }
 
     public static void setNextBusinessDate(DatePicker... datePickers) {
 
-<span class="nc" id="L3944">        LocalDate nextDate = LocalDate.now().plusDays(1);</span>
+<span class="nc" id="L3950">        LocalDate nextDate = LocalDate.now().plusDays(1);</span>
 
-<span class="nc bnc" id="L3946" title="All 2 branches missed.">        if (LocalDate.now().getDayOfWeek() == DayOfWeek.SATURDAY) {</span>
-<span class="nc" id="L3947">            nextDate = LocalDate.now().plusDays(2); // Monday</span>
-<span class="nc bnc" id="L3948" title="All 2 branches missed.">        } else if (LocalDate.now().getDayOfWeek() == DayOfWeek.SUNDAY) {</span>
-<span class="nc" id="L3949">            nextDate = LocalDate.now().plusDays(1); // Monday</span>
+<span class="nc bnc" id="L3952" title="All 2 branches missed.">        if (LocalDate.now().getDayOfWeek() == DayOfWeek.SATURDAY) {</span>
+<span class="nc" id="L3953">            nextDate = LocalDate.now().plusDays(2); // Monday</span>
+<span class="nc bnc" id="L3954" title="All 2 branches missed.">        } else if (LocalDate.now().getDayOfWeek() == DayOfWeek.SUNDAY) {</span>
+<span class="nc" id="L3955">            nextDate = LocalDate.now().plusDays(1); // Monday</span>
         }
 
-<span class="nc bnc" id="L3952" title="All 2 branches missed.">        for (DatePicker datePicker : datePickers) {</span>
-<span class="nc" id="L3953">            datePicker.setValue(nextDate);</span>
+<span class="nc bnc" id="L3958" title="All 2 branches missed.">        for (DatePicker datePicker : datePickers) {</span>
+<span class="nc" id="L3959">            datePicker.setValue(nextDate);</span>
         }
-<span class="nc" id="L3955">    }</span>
+<span class="nc" id="L3961">    }</span>
 
     public static class Data {
 
@@ -3962,37 +3968,37 @@ import org.guanzon.appdriver.base.GRiderCAS;
         public String value4;
         public String value5;
 
-        public Data(String value1, String value2, String value3,
-<span class="nc" id="L3966">                String value4, String value5) {</span>
-<span class="nc" id="L3967">            this.value1 = value1;</span>
-<span class="nc" id="L3968">            this.value2 = value2;</span>
-<span class="nc" id="L3969">            this.value3 = value3;</span>
-<span class="nc" id="L3970">            this.value4 = value4;</span>
-<span class="nc" id="L3971">            this.value5 = value5;</span>
-<span class="nc" id="L3972">        }</span>
+<span class="nc" id="L3971">        public Data(String value1, String value2, String value3,</span>
+                String value4, String value5) {
+<span class="nc" id="L3973">            this.value1 = value1;</span>
+<span class="nc" id="L3974">            this.value2 = value2;</span>
+<span class="nc" id="L3975">            this.value3 = value3;</span>
+<span class="nc" id="L3976">            this.value4 = value4;</span>
+<span class="nc" id="L3977">            this.value5 = value5;</span>
+<span class="nc" id="L3978">        }</span>
     }
 
 
     /** BufferedImage to a JavaFX image (what SwingFXUtils.toFXImage does). */
     public static Image toFXImage(BufferedImage foImage) {
-<span class="nc" id="L3978">        javafx.scene.image.WritableImage loImage = new javafx.scene.image.WritableImage(foImage.getWidth(), foImage.getHeight());</span>
-<span class="nc" id="L3979">        javafx.scene.image.PixelWriter loWriter = loImage.getPixelWriter();</span>
-<span class="nc bnc" id="L3980" title="All 2 branches missed.">        for (int y = 0; y &lt; foImage.getHeight(); y++) {</span>
-<span class="nc bnc" id="L3981" title="All 2 branches missed.">            for (int x = 0; x &lt; foImage.getWidth(); x++) {</span>
-<span class="nc" id="L3982">                loWriter.setArgb(x, y, foImage.getRGB(x, y));</span>
+<span class="nc" id="L3984">        javafx.scene.image.WritableImage loImage = new javafx.scene.image.WritableImage(foImage.getWidth(), foImage.getHeight());</span>
+<span class="nc" id="L3985">        javafx.scene.image.PixelWriter loWriter = loImage.getPixelWriter();</span>
+<span class="nc bnc" id="L3986" title="All 2 branches missed.">        for (int y = 0; y &lt; foImage.getHeight(); y++) {</span>
+<span class="nc bnc" id="L3987" title="All 2 branches missed.">            for (int x = 0; x &lt; foImage.getWidth(); x++) {</span>
+<span class="nc" id="L3988">                loWriter.setArgb(x, y, foImage.getRGB(x, y));</span>
             }
         }
-<span class="nc" id="L3985">        return loImage;</span>
+<span class="nc" id="L3991">        return loImage;</span>
     }
 
     /** The node is the root or inside it. */
     private static boolean isInside(Node foNode, Node foRoot) {
-<span class="nc bnc" id="L3990" title="All 2 branches missed.">        for (Node loNode = foNode; loNode != null; loNode = loNode.getParent()) {</span>
-<span class="nc bnc" id="L3991" title="All 2 branches missed.">            if (loNode == foRoot) {</span>
-<span class="nc" id="L3992">                return true;</span>
+<span class="nc bnc" id="L3996" title="All 2 branches missed.">        for (Node loNode = foNode; loNode != null; loNode = loNode.getParent()) {</span>
+<span class="nc bnc" id="L3997" title="All 2 branches missed.">            if (loNode == foRoot) {</span>
+<span class="nc" id="L3998">                return true;</span>
             }
         }
-<span class="nc" id="L3995">        return false;</span>
+<span class="nc" id="L4001">        return false;</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>
